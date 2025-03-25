@@ -15,5 +15,3 @@ public class DigGame extends JFrame{
         setVisible(true);
     }
 }
-
-//adding line
