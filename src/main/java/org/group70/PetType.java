@@ -18,10 +18,10 @@ public enum PetType {
     private final String name;
     private final int maxHealth;
     private final int maxHappiness;
-    private final int maxFullness;
+    private final int maxHunger;
     private final int maxSleep;
     private final double happinessDecayRate;
-    private final double fullnessDecayRate;
+    private final double hungerDecayRate;
     private final double sleepDecayRate;
 
     /**
@@ -40,10 +40,10 @@ public enum PetType {
         this.name = name;
         this.maxHealth = health;
         this.maxHappiness = happiness;
-        this.maxFullness = fullness;
+        this.maxHunger = fullness;
         this.maxSleep = sleep;
         this.happinessDecayRate = happinessDecayRate;
-        this.fullnessDecayRate = fullnessDecayRate;
+        this.hungerDecayRate = fullnessDecayRate;
         this.sleepDecayRate = sleepDecayRate;
     }
 
@@ -52,5 +52,34 @@ public enum PetType {
      */
     public String getName() {
         return name;
+    }
+
+    // Rest of Getters
+    public int getMaxHealth() {
+        return maxHealth;
+    }
+
+    public int getMaxHappiness() {
+        return maxHappiness;
+    }
+
+    public int getMaxHunger() {
+        return maxHunger;
+    }
+
+    public int getMaxSleep() {
+        return maxSleep;
+    }
+
+    public double getHappinessDecayRate() {
+        return happinessDecayRate;
+    }
+
+    public double getHungerDecayRate() {
+        return hungerDecayRate;
+    }
+
+    public double getSleepDecayRate() {
+        return sleepDecayRate;
     }
 }
