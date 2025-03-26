@@ -32,7 +32,7 @@ public class Pet {
 
     // Event stats
     private PetState state;
-    public int vetAvailable;
+    public boolean vetAvailable;
 
     // Game stats
     private int score;
@@ -70,8 +70,62 @@ public class Pet {
         this.sleep = maxSleep;
         this.hunger = maxHunger;
         this.happiness = maxHappiness;
+        vetAvailable = true;
     }
 
+    /**
+     * Updates the pet's state based on current statistics.
+     */
+    private void updateState() {
+        // Amount of health to decrease by
+        final int healthPenalty = 10;
+
+        // Handle death first (highest priority)
+        if (health <= 0) {
+            setState(PetState.DEAD);
+            return;
+        }
+
+        // Check sleep
+        if (sleep <= 0 && state != PetState.SLEEPING) {
+            // Apply health penalty and enter sleep state
+            health -= healthPenalty;
+            if (health <= 0) {
+                setState(PetState.DEAD);
+                return;
+            }
+            setState(PetState.SLEEPING);
+            return;
+        }
+
+        // Check if pet is hungry
+        if (state != PetState.SLEEPING && hunger <= 0) {
+            setState(PetState.HUNGRY);
+            // Decrease health while hungry
+            health -= healthPenalty;
+            if (health <= 0) {
+                setState(PetState.DEAD);
+                return;
+            }
+            return;
+        }
+
+        // Check if pet should be angry
+        if (happiness <= 0 && state != PetState.SLEEPING) {
+            setState(PetState.ANGRY);
+            return;
+        }
+
+        // Exit hunger state if fullness above zero
+        if (state == PetState.HUNGRY && hunger > 0) {
+            setState(PetState.NORMAL);
+        }
+
+        // Exit angry state if happiness above half max
+        if (state == PetState.ANGRY && happiness > (maxHappiness / 2)) {
+            setState(PetState.NORMAL);
+        }
+    }
 
     /**
      * Changes the state of the pet.
@@ -79,7 +133,7 @@ public class Pet {
      */
     private void setState(PetState newState) {
         this.state = newState;
-    }
+    }  
 
     /**
      * Changes the pet state to sleeping.
@@ -195,4 +249,13 @@ public class Pet {
     public PetState getState() {
         return state;
     }
+
+    public int getScore() {
+        return score;
+    }
+
+    public void setScore(int score) {
+        this.score = score;
+    }
+
 }
