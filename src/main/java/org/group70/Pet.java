@@ -3,7 +3,8 @@ package org.group70;
 /**
  * Stores the attributes of the virtual pet.
  * <p>
- *
+ * This class operates on the attributes using various methods.
+ * Pet actions can be invoked by calling on these methods.
  * </p>
  */
 public class Pet {
@@ -188,6 +189,17 @@ public class Pet {
         health += healthGain;
         if(health > maxHealth) health = maxHealth;
 
+    }
+
+    /**
+     * Takes the pet to the vet to increase health.
+     *
+     * @return true if command was successful, false otherwise
+     */
+    public void takeToVet() {
+        final int healValue = 50;
+        health += healValue;
+        if (health > maxHealth) health = maxHealth;
     }
 
     /**
