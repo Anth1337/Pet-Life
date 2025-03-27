@@ -1,3 +1,5 @@
+package org.group70;
+
 /**
  * Implementation of the item interface, used to restore a pet's hunger and health
  * <p>
@@ -8,12 +10,11 @@
  * @param hungerRestore Amount of hunger stored after consumption.
  */
 public record Food(String name, int healthRestore, int hungerRestore) implements Item {
-
- /**
-  * {@inheritDoc}
-  */
- @Override
- public int happinessRestore() {
-  return 0; // Foods don't affect happiness
- }
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public int happinessRestore() {
+        return 0; // Foods don't affect happiness
+    }
 }

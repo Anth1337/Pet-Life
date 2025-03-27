@@ -1,3 +1,5 @@
+package org.group70;
+
 /**
  * Implementation of the item interface, used to restore a pet's happiness.
  * <p>
@@ -24,3 +26,4 @@ public record Gift(String name, int happinessRestore) implements Item {
         return 0; // Gifts don't affect hunger
     }
 }
+

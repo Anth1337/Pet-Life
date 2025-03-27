@@ -1,3 +1,5 @@
+package org.group70;
+
 /**
  * Interface for create of items used to restore pet stats.
  * Items will alter a combination oof health, hunger, and happiness depending on their given values.
@@ -27,3 +29,5 @@ public interface Item {
      */
     int happinessRestore();
 }
+
+
