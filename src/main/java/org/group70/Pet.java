@@ -270,4 +270,8 @@ public class Pet {
         this.score = score;
     }
 
+    public void setHappiness(int happiness) {
+        this.happiness = happiness;
+    }
+
 }
