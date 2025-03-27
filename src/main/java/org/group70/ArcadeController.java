@@ -10,7 +10,7 @@ public interface ArcadeController {
      * Return the item reward from the game (e.g. Food or Gift).
      * This can be null if the game gives no item.
      */
-    void reward();
+    Item reward();
 
     /**
      * Increase the pet’s happiness as a result of playing the game.

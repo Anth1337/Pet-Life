@@ -13,7 +13,7 @@ import java.util.Random;
 public class DiceGame implements ArcadeController {
     private int[] dealerDice = new int[2];
     private int[] playerDice = new int[2];
-    // private Item reward;
+    private Item reward;
     private Pet playerPet;
 
     private String betItemName;
@@ -50,7 +50,7 @@ public class DiceGame implements ArcadeController {
             System.out.println("You win! You get double your bet as a reward.");
 
             int rewardCount = betAmount * 2;
-            // reward = generateItem(betItemName, rewardCount, bettingFood);
+            reward = generateItem(betItemName, rewardCount, bettingFood);
 
             increasePetHappiness(10); // Optional reward for winning
         } else {
@@ -59,19 +59,15 @@ public class DiceGame implements ArcadeController {
         }
     }
 
-    /*
+
     private Item generateItem(String name, int count, boolean isFood) {
-        // Placeholder logic – actual game would use item factory or inventory ref
-        if (isFood) {
-            return new Food(name, 10 * count);  // 10 heal per item
-        } else {
-            return new Gift(name, 8 * count);   // 8 joy per item
-        }
+        // inventory logic needed
+        return new Gift("", 0);
     }
-    */
+
     @Override
-    public void reward() {
-        return;
+    public Item reward() {
+        return new Gift("", 0);
     }
 
     @Override
