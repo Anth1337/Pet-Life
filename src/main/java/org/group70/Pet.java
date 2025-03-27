@@ -144,26 +144,21 @@ public class Pet {
     }
 
     /**
-     * Feeds the pet, increasing its fullness.
-     * @param food The type of food.
+     * Gives a item to the pet, increasing one or various stats.
+     * @param item The type of item(food or gift).
      */
-    /*
-    public void feed(Food food) {
-        hunger += food.getValue();
-        if(hunger > maxHunger) hunger = haxHunger;
-    }
-     */
+    public void useItem(Item item) {
+        // Update stats based on item type
+        health += item.healthRestore();
+        hunger += item.hungerRestore();
+        happiness += item.happinessRestore();
 
-    /**
-     * Gives a gift to the pet, increasing its happiness.
-     * @param gift The type of gift.
-     */
-    /*
-    public void gift(Gift gift) {
-        happiness += gift.getValue();
-        if(happiness > maxHappiness) happiness = maxHappiness;
+        if (health > maxHealth) health = maxHealth;
+        if (hunger > maxHunger) hunger = maxHunger;
+        if (happiness > maxHappiness) happiness = maxHappiness;
+
+        updateState();
     }
-     */
 
     /*
     public void play() {
