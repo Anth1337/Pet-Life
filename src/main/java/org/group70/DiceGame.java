@@ -12,104 +12,124 @@ import java.awt.*;
  * </p>
  */
 public class DiceGame implements ArcadeController {
-    private int[] dealerDice = new int[2];
-    private int[] playerDice = new int[2];
-    private Item reward;
-    private Pet playerPet;
+    private final Random random = new Random();
+    private final JFrame gameFrame;
+    private int playerWins = 0;
+    private int dealerWins = 0;
+    private final int ROUNDS_TO_WIN = 3;
 
-    private String betItemName;
-    private int betAmount;
-    private boolean bettingFood;
-
-    private final Random rand = new Random();
-
-    /**
-     * Constructor. Calls on the player's pet.
-     * @param pet The player's pet.
-     */
-    public DiceGame(Pet pet) {
-        this.playerPet = pet;
+    public DiceGame() {
+        gameFrame = new JFrame("Dice Game");
+        gameFrame.setSize(400, 400);
+        gameFrame.setLocationRelativeTo(null);
     }
 
-    /**
-     * Places a bet specified by the user.
-     * @param itemName The name of the item.
-     * @param amount The amount of the item in the bet.
-     * @param isFood Determines whether the item is food or a gift.
-     */
-    public void placeBet(String itemName, int amount, boolean isFood) {
-        this.betItemName = itemName;
-        this.betAmount = amount;
-        this.bettingFood = isFood;
-    }
-
-    /**
-     * Rolls dice and stores the reward in the pet's inventory.
-     */
     @Override
-    public void playGame() {
-        // Roll dice
-        dealerDice[0] = rand.nextInt(6) + 1;
-        dealerDice[1] = rand.nextInt(6) + 1;
-        playerDice[0] = rand.nextInt(6) + 1;
-        playerDice[1] = rand.nextInt(6) + 1;
-
-        int dealerTotal = dealerDice[0] + dealerDice[1];
-        int playerTotal = playerDice[0] + playerDice[1];
-
-        System.out.println("Dealer rolled: " + dealerTotal);
-        System.out.println("You rolled: " + playerTotal);
-
-        if (playerTotal > dealerTotal) {
-            System.out.println("You win! You get double your bet as a reward.");
-
-            int rewardCount = betAmount * 2;
-            reward = generateItem(betItemName, rewardCount, bettingFood);
-
-            increasePetHappiness(10); // Optional reward for winning
-        } else {
-            System.out.println("You lose! Better luck next time.");
-            // reward = null;
-        }
+    public String getGameName() {
+        return "Dice Game";
     }
 
-
-    /**
-     * Interacts the inventory to select an item from it.
-     * @param name The name of the item.
-     * @param count The number of the selected item.
-     * @param isFood Determines if the item is a gift or food.
-     * @return The item to be used.
-     */
-    private Item generateItem(String name, int count, boolean isFood) {
-        // inventory logic needed
-        return new Gift("", 0);
-    }
-
-    /**
-     * @return The reward for winning the dice game.
-     */
     @Override
-    public Item reward() {
-        return new Gift("", 0);
+    public String getGameDescription() {
+        return "Roll two dice against the dealer. First to win " + ROUNDS_TO_WIN + " rounds wins the game!";
     }
 
-    /**
-     * Changes the pets happiness if the player wins
-     * @param amount How much to increase.
-     */
     @Override
-    public void increasePetHappiness(int amount) {
-        playerPet.setHappiness(amount);
+    public void playGame(Pet pet) {
+        gameFrame.getContentPane().removeAll();
+        playerWins = 0;
+        dealerWins = 0;
+
+        JPanel mainPanel = new JPanel();
+        mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
+
+        // Score panel
+        JPanel scorePanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        JLabel winsLabel = new JLabel("Player Wins: 0 | Dealer Wins: 0");
+        scorePanel.add(winsLabel);
+
+        // Dice results panel
+        JPanel dicePanel = new JPanel();
+        dicePanel.setLayout(new BoxLayout(dicePanel, BoxLayout.Y_AXIS));
+        JLabel playerDiceLabel = new JLabel("Your dice: ");
+        JLabel dealerDiceLabel = new JLabel("Dealer dice: ");
+        JLabel resultLabel = new JLabel("");
+
+        playerDiceLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        dealerDiceLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        resultLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        dicePanel.add(playerDiceLabel);
+        dicePanel.add(Box.createVerticalStrut(10));
+        dicePanel.add(dealerDiceLabel);
+        dicePanel.add(Box.createVerticalStrut(10));
+        dicePanel.add(resultLabel);
+
+        // Roll button
+        JButton rollButton = new JButton("Roll Dice");
+        rollButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        rollButton.addActionListener(e -> {
+            // Player's roll
+            int playerDice1 = rollDice();
+            int playerDice2 = rollDice();
+            int playerTotal = playerDice1 + playerDice2;
+            playerDiceLabel.setText(String.format("Your dice: %d + %d = %d",
+                    playerDice1, playerDice2, playerTotal));
+
+            // Dealer's roll
+            int dealerDice1 = rollDice();
+            int dealerDice2 = rollDice();
+            int dealerTotal = dealerDice1 + dealerDice2;
+            dealerDiceLabel.setText(String.format("Dealer dice: %d + %d = %d",
+                    dealerDice1, dealerDice2, dealerTotal));
+
+            // Determine winner
+            if (playerTotal > dealerTotal) {
+                playerWins++;
+                resultLabel.setText("You win this round!");
+            } else if (dealerTotal > playerTotal) {
+                dealerWins++;
+                resultLabel.setText("Dealer wins this round!");
+            } else {
+                resultLabel.setText("It's a tie!");
+            }
+
+            winsLabel.setText(String.format("Player Wins: %d | Dealer Wins: %d",
+                    playerWins, dealerWins));
+
+            // Check if game is over
+            if (playerWins >= ROUNDS_TO_WIN || dealerWins >= ROUNDS_TO_WIN) {
+                rollButton.setEnabled(false);
+                if (playerWins >= ROUNDS_TO_WIN) {
+                    resultLabel.setText("Congratulations! You've won the game! Earned a treat!");
+                    pet.getInventory().addItem(new Food("Premium Treat", 10, 20), 1);
+                } else {
+                    resultLabel.setText("Game Over! Dealer wins the game!");
+                }
+            }
+        });
+
+        // Exit button
+        JButton exitButton = new JButton("Exit Game");
+        exitButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        exitButton.addActionListener(e -> gameFrame.dispose());
+
+        // Add components to main panel
+        mainPanel.add(Box.createVerticalStrut(20));
+        mainPanel.add(scorePanel);
+        mainPanel.add(Box.createVerticalStrut(20));
+        mainPanel.add(dicePanel);
+        mainPanel.add(Box.createVerticalStrut(20));
+        mainPanel.add(rollButton);
+        mainPanel.add(Box.createVerticalStrut(10));
+        mainPanel.add(exitButton);
+        mainPanel.add(Box.createVerticalStrut(20));
+
+        gameFrame.add(mainPanel);
+        gameFrame.setVisible(true);
     }
 
-    /**
-     * Sets the amount for the reward.
-     * @param amount The base reward amount.
-     */
-    @Override
-    public void setRewardAmount(int amount) {
-        this.betAmount = amount;  // fallback
+    private int rollDice() {
+        return random.nextInt(6) + 1;
     }
 }
-
