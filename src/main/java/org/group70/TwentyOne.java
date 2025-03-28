@@ -4,28 +4,47 @@ import javax.swing.*;
 import java.util.ArrayList;
 import java.util.Random;
 
+/**
+ * This class represents a blackjack-style minigame in which the player can win items for their pet.
+ */
 public class TwentyOne implements ArcadeController {
     private final JFrame gameFrame;
     private final Random random = new Random();
     private ArrayList<Integer> playerHand;
     private ArrayList<Integer> dealerHand;
 
+    /**
+     * Constructor. Initialize JFrame.
+     */
     public TwentyOne() {
         gameFrame = new JFrame("Twenty One");
         gameFrame.setSize(400, 300);
         gameFrame.setLocationRelativeTo(null);
     }
 
+    /**
+     * @return The name of the game.
+     */
     @Override
     public String getGameName() {
         return "Twenty One";
     }
 
+    /**
+     * @return A short description of the minigame.
+     */
     @Override
     public String getGameDescription() {
         return "Get closer to 21 than the dealer without going over!";
     }
 
+    /**
+     * Run the minigame logic.
+     * <p>
+     *     Click a series of buttons to trigger specific actions such as stand, hit, or exit.
+     * </p>
+     * @param pet The player's pet.
+     */
     @Override
     public void playGame(Pet pet) {
         gameFrame.getContentPane().removeAll();
@@ -90,6 +109,9 @@ public class TwentyOne implements ArcadeController {
         gameFrame.setVisible(true);
     }
 
+    /**
+     * Initializes a new card set for both the player and dealer.
+     */
     private void initializeGame() {
         playerHand = new ArrayList<>();
         dealerHand = new ArrayList<>();
@@ -101,12 +123,25 @@ public class TwentyOne implements ArcadeController {
         dealerHand.add(drawCard());
     }
 
+    /**
+     * Draw a random card.
+     * @return The card drawn.
+     */
     private int drawCard() {
         return Math.min(10, random.nextInt(13) + 1);
     }
 
+    /**
+     * Calculates the hand total.
+     * @param hand The current hand.
+     * @return The integer total of the current hand.
+     */
     private int getHandTotal(ArrayList<Integer> hand) {
-        return hand.stream().mapToInt(Integer::intValue).sum();
+        int total = 0;
+        for (int card : hand) {
+            total += card;
+        }
+        return total;
     }
 
     private String getHandString(ArrayList<Integer> hand) {

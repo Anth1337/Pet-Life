@@ -18,6 +18,9 @@ public class DiceGame implements ArcadeController {
     private int dealerWins = 0;
     private final int ROUNDS_TO_WIN = 3;
 
+    /**
+     * Constructor. Creates the frame for the minigame.
+     */
     public DiceGame() {
         gameFrame = new JFrame("Dice Game");
         gameFrame.setSize(400, 400);
@@ -34,6 +37,10 @@ public class DiceGame implements ArcadeController {
         return "Roll two dice against the dealer. First to win " + ROUNDS_TO_WIN + " rounds wins the game!";
     }
 
+    /**
+     * Constructs the buttons and all actions related to the minigame.
+     * @param pet The player's pet.
+     */
     @Override
     public void playGame(Pet pet) {
         gameFrame.getContentPane().removeAll();
@@ -129,6 +136,9 @@ public class DiceGame implements ArcadeController {
         gameFrame.setVisible(true);
     }
 
+    /**
+     * @return a random number from 1 to 6, representing a die roll.
+     */
     private int rollDice() {
         return random.nextInt(6) + 1;
     }

@@ -1,5 +1,8 @@
 package org.group70;
 
+/**
+ * This is a modular interface for managing minigames.
+ */
 public interface ArcadeController {
     /**
      * Run the minigame logic.
