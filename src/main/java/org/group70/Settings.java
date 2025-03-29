@@ -6,6 +6,13 @@ import java.time.LocalDateTime;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 
+/**
+ * <p>
+ *     This class represents the settings for PetLife where the
+ *     player can adjust the volume of sounds in the game.
+ * </p>
+ */
+
 public class Settings {
     
     public int volume;
@@ -15,7 +22,9 @@ public class Settings {
     private static final Gson gson = new Gson();
     private static final String SETTINGS_FILE_PATH = "settings.json";
 
-
+    /**
+     * Default Constructor.
+     */
     public Settings() {
         // The default setting values for Pet Life Game
         this.volume = 70;
@@ -23,6 +32,11 @@ public class Settings {
         this.music = true; 
     }
 
+    /**
+     * This constructor is used instead if the user already had 
+     * their own settings set previously. Also includes error handling.
+     * @param file The file storing the settings information.
+     */
     public Settings (File file) {
         try (FileReader reader = new FileReader(file)) {
             JsonObject root = gson.fromJson(reader, JsonObject.class);
@@ -37,7 +51,12 @@ public class Settings {
         }
     }
 
-
+    /**
+     * Updates the user's settings as requested and stores them in a file.
+     * @param volume The game's volume.
+     * @param sfxButton If sfx are on or not.
+     * @param music If music is on or not.
+     */
     public void updateSettings(int volume, boolean sfxButton, boolean music) {
         this.volume = volume;
         this.sfx = sfxButton;
@@ -52,7 +71,9 @@ public class Settings {
         return sfx;
     }
     
-    // Helper method to write to the file
+    /**
+     *  Helper method to write to the file.
+     */
     private void saveToFile() {
         JsonObject audio = new JsonObject();
         audio.addProperty("volume", this.volume);
