@@ -8,12 +8,16 @@ public class DigSquare {
         switch (value){
             case 1:
                 label = "Empty";
+                break;
             case 2:
                 label = "Food";
+                break;
             case 3:
                 label = "Gift";
+                break;
             case 4:
-                label = "Bomb";            
+                label = "Bomb"; 
+                break;           
         }
     }
 
