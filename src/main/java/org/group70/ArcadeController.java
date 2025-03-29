@@ -1,26 +1,22 @@
 package org.group70;
 
+/**
+ * This is a modular interface for managing minigames.
+ */
 public interface ArcadeController {
     /**
      * Run the minigame logic.
+     * @param pet The player's pet.
      */
-    void playGame();
+    void playGame(Pet pet);
 
     /**
-     * Return the item reward from the game (e.g. Food or Gift).
-     * This can be null if the game gives no item.
+     * @return The name of the minigame.
      */
-    Item reward();
+    String getGameName();
 
     /**
-     * Increase the pet’s happiness as a result of playing the game.
-     * @param amount how much to increase
+     * @return A short description of the minigame.
      */
-    void increasePetHappiness(int amount);
-
-    /**
-     * Set a base reward multiplier or score (optional depending on game logic).
-     * @param amount base reward amount
-     */
-    void setRewardAmount(int amount);
+    String getGameDescription();
 }
