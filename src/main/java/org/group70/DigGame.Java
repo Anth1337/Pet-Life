@@ -17,6 +17,13 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
+/**
+ * <p>
+ *     This class represents a game the user can play with their pet in which the
+ *     player clicks on grid tiles that can either contain food, a gift or a bomb.
+ * </p>
+ */
+
 public class DigGame {
     private JFrame frame;
     private JPanel rightPanel, topPanel;
@@ -25,10 +32,16 @@ public class DigGame {
     private JButton[][] buttons;
     private JButton exit;
 
+    /**
+    * Constructor.
+    */
     public DigGame() {
         initialize();
     }
 
+    /**
+    * Creates the grid, including what each tile contains.
+    */
     public void initialize() {
         //Creates JFrame
         frame = new JFrame();
@@ -110,6 +123,9 @@ public class DigGame {
         frame.add(centerPanel, BorderLayout.CENTER);
     }
 
+    /**
+    * Sets the frame to be visible
+    */
     public void show() {
         frame.setVisible(true);
     }
