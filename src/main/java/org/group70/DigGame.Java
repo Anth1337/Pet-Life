@@ -38,12 +38,9 @@ public final class DigGame {
         } else {
             rewards[index] = value;
             index++;
-        }
-        for (int k = 0; k < rewards.length; k++){
-            System.out.println(rewards[k]);
-        }        
+        }       
     }
-
+    //returns the reward array
     public int[] retrunRewards(){
         return rewards;
     }
@@ -112,7 +109,6 @@ public final class DigGame {
                     @Override
                     public void actionPerformed(ActionEvent e) {
                         String labelText = gameGrid[r][c].getLabel();
-                        System.out.println("Clicked: " + labelText);
                         if (null != labelText)
                         switch (labelText) {
                              //Handles the bomb square and restarts
