@@ -10,7 +10,21 @@ import java.util.Random;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.Random;
+
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
@@ -24,8 +38,34 @@ public final class DigGame {
     private ImageIcon rockIcon, giftIcon, foodIcon, bombIcon;
     private int[] rewards = new int[16];
     static int index = 0;
+public final class DigGame {
+    private JFrame frame;
+    private JPanel topPanel;
+    private DigSquare[][] gameGrid;
+    private JButton[][] buttons;
+    private JButton exit;
+    private ImageIcon rockIcon, giftIcon, foodIcon, bombIcon;
+    private int[] rewards = new int[16];
+    static int index = 0;
     public DigGame() {
         initialize();
+    }
+
+    //adds rewards to array and if its a bomb it clears the array
+    public void addRewards(int value){
+        if (value == -1){
+            index = 0;
+            for (int j = 0; j < rewards.length; j++){
+                rewards[j] = 0;
+            }
+        } else {
+            rewards[index] = value;
+            index++;
+        }       
+    }
+    //returns the reward array
+    public int[] retrunRewards(){
+        return rewards;
     }
 
     //adds rewards to array and if its a bomb it clears the array
@@ -153,6 +193,10 @@ public final class DigGame {
         centerPanel.add(bottomLeftWrapper, BorderLayout.SOUTH);
         frame.add(centerPanel, BorderLayout.CENTER);
 
+        frame.setVisible(true);
+    }
+
+    public void show() {
         frame.setVisible(true);
     }
 
