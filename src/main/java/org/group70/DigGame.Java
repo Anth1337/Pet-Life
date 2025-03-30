@@ -153,8 +153,6 @@ public final class DigGame {
         bottomLeftWrapper.add(gridPanel);
         centerPanel.add(bottomLeftWrapper, BorderLayout.SOUTH);
         frame.add(centerPanel, BorderLayout.CENTER);
-
-        frame.setVisible(true);
     }
 
     public void show() {
