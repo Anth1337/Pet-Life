@@ -22,9 +22,30 @@ public final class DigGame {
     private JButton[][] buttons;
     private JButton exit;
     private ImageIcon rockIcon, giftIcon, foodIcon, bombIcon;
-
+    private int[] rewards = new int[16];
+    static int index = 0;
     public DigGame() {
         initialize();
+    }
+
+    //adds rewards to array and if its a bomb it clears the array
+    public void addRewards(int value){
+        if (value == -1){
+            index = 0;
+            for (int j = 0; j < rewards.length; j++){
+                rewards[j] = 0;
+            }
+        } else {
+            rewards[index] = value;
+            index++;
+        }
+        for (int k = 0; k < rewards.length; k++){
+            System.out.println(rewards[k]);
+        }        
+    }
+
+    public int[] retrunRewards(){
+        return rewards;
     }
 
     public void initialize() {
@@ -99,6 +120,7 @@ public final class DigGame {
                                 buttons[r][c].setIcon(bombIcon);
                                 buttons[r][c].setDisabledIcon(bombIcon);
                                 buttons[r][c].setEnabled(false);
+                                addRewards(-1);
                                 JOptionPane.showMessageDialog(frame, "Boom! You clicked a bomb.", "Game Over", JOptionPane.WARNING_MESSAGE);
                                 initialize();
                                 break;
@@ -107,6 +129,7 @@ public final class DigGame {
                                 buttons[r][c].setIcon(giftIcon);
                                 buttons[r][c].setDisabledIcon(giftIcon);
                                 buttons[r][c].setEnabled(false);
+                                addRewards(3);
                                 break;
                             //Handles Empty Sqaures
                             case "Empty":
@@ -115,9 +138,10 @@ public final class DigGame {
                                 break;
                             //Handles food
                             case "Food":
-                            buttons[r][c].setIcon(foodIcon);
-                            buttons[r][c].setDisabledIcon(foodIcon);
-                            buttons[r][c].setEnabled(false);
+                                buttons[r][c].setIcon(foodIcon);
+                                buttons[r][c].setDisabledIcon(foodIcon);
+                                buttons[r][c].setEnabled(false);
+                                addRewards(2);
                                 break;
                             default:
                                 break;
