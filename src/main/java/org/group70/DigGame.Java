@@ -1,49 +1,55 @@
 package org.group70;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.Random;
 
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
-import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
-/**
- * <p>
- *     This class represents a game the user can play with their pet in which the
- *     player clicks on grid tiles that can either contain food, a gift or a bomb.
- * </p>
- */
-
-public class DigGame {
+public final class DigGame {
     private JFrame frame;
-    private JPanel rightPanel, topPanel;
-    private JLabel score;
+    private JPanel topPanel;
     private DigSquare[][] gameGrid;
     private JButton[][] buttons;
     private JButton exit;
-
-    /**
-    * Constructor.
-    */
+    private ImageIcon rockIcon, giftIcon, foodIcon, bombIcon;
+    private int[] rewards = new int[16];
+    static int index = 0;
     public DigGame() {
         initialize();
     }
 
-    /**
-    * Creates the grid, including what each tile contains.
-    */
+    //adds rewards to array and if its a bomb it clears the array
+    public void addRewards(int value){
+        if (value == -1){
+            index = 0;
+            for (int j = 0; j < rewards.length; j++){
+                rewards[j] = 0;
+            }
+        } else {
+            rewards[index] = value;
+            index++;
+        }       
+    }
+    //returns the reward array
+    public int[] retrunRewards(){
+        return rewards;
+    }
+
     public void initialize() {
-        //Creates JFrame
+        if (frame != null) {
+            frame.dispose(); // Close existing frame if restarting
+        }
+
         frame = new JFrame();
         frame.setTitle("Pet Life");
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -58,20 +64,9 @@ public class DigGame {
         topPanel.add(exit);
         frame.add(topPanel, BorderLayout.NORTH);
 
-        // Right panel with score
-        rightPanel = new JPanel(new GridBagLayout());
-        rightPanel.setBorder(new EmptyBorder(30, 10, 10, 10));
-        score = new JLabel("Current Score: \n");
-        GridBagConstraints gbcScore = new GridBagConstraints();
-        gbcScore.gridx = 0;
-        gbcScore.gridy = 0;
-        gbcScore.anchor = GridBagConstraints.PAGE_START;
-        rightPanel.add(score, gbcScore);
-        frame.add(rightPanel, BorderLayout.EAST);
-
         // Center panel for grid at bottom-left
         JPanel centerPanel = new JPanel(new BorderLayout());
-        JPanel gridPanel = new JPanel(new GridLayout(4, 4, 5, 5));
+        JPanel gridPanel = new JPanel(new GridLayout(4, 4, 4, 5));
         JPanel bottomLeftWrapper = new JPanel(new FlowLayout(FlowLayout.LEFT, 20, 20));
 
         gameGrid = new DigSquare[4][4];
@@ -81,36 +76,72 @@ public class DigGame {
 
         for (int row = 0; row < 4; row++) {
             for (int col = 0; col < 4; col++) {
+                //creates the buttons to press in the game and provides them with a  graphic
                 JButton squareButton = new JButton();
-                squareButton.setBackground(Color.LIGHT_GRAY);
-                squareButton.setOpaque(true);
+                rockIcon = new ImageIcon("src\\main\\java\\org\\group70\\Textures\\rock.jpg");
+                giftIcon = new ImageIcon("src\\main\\java\\org\\group70\\Textures\\gift.png");
+                foodIcon = new ImageIcon("src\\main\\java\\org\\group70\\Textures\\food.png");
+                bombIcon = new ImageIcon("src\\main\\java\\org\\group70\\Textures\\bomb.png");
+                squareButton.setIcon(rockIcon);
                 squareButton.setBorderPainted(false);
                 squareButton.setFocusPainted(false);
-                squareButton.setPreferredSize(new Dimension(80, 80));
+                squareButton.setContentAreaFilled(false);
+                squareButton.setPreferredSize(new Dimension(90, 90));
 
                 // Randomize tile type
                 int roll = rand.nextInt(100);
                 int value;
-                if (roll < 20) {
-                    value = 4;
-                } else if (roll < 65) {
-                    value = 1;
-                } else if (roll < 87) {
-                    value = 2;
+                if (roll < 15) {
+                    value = 4; // Bomb
+                } else if (roll < 80) {
+                    value = 1; // Empty
+                } else if (roll < 90) {
+                    value = 2; // Food
                 } else {
-                    value = 3;
+                    value = 3; // Gift
                 }
-
                 gameGrid[row][col] = new DigSquare(value);
                 buttons[row][col] = squareButton;
 
-                int r = row;
-                int c = col;
+                final int r = row;
+                final int c = col;
                 squareButton.addActionListener(new ActionListener() {
                     @Override
                     public void actionPerformed(ActionEvent e) {
                         String labelText = gameGrid[r][c].getLabel();
-                        System.out.println("Clicked: " + labelText);
+                        if (null != labelText)
+                        switch (labelText) {
+                             //Handles the bomb square and restarts
+                            case "Bomb":
+                                buttons[r][c].setIcon(bombIcon);
+                                buttons[r][c].setDisabledIcon(bombIcon);
+                                buttons[r][c].setEnabled(false);
+                                addRewards(-1);
+                                JOptionPane.showMessageDialog(frame, "Boom! You clicked a bomb.", "Game Over", JOptionPane.WARNING_MESSAGE);
+                                initialize();
+                                break;
+                            //handles gifts
+                            case "Gift":
+                                buttons[r][c].setIcon(giftIcon);
+                                buttons[r][c].setDisabledIcon(giftIcon);
+                                buttons[r][c].setEnabled(false);
+                                addRewards(3);
+                                break;
+                            //Handles Empty Sqaures
+                            case "Empty":
+                                buttons[r][c].setIcon(null);
+                                buttons[r][c].setEnabled(false);
+                                break;
+                            //Handles food
+                            case "Food":
+                                buttons[r][c].setIcon(foodIcon);
+                                buttons[r][c].setDisabledIcon(foodIcon);
+                                buttons[r][c].setEnabled(false);
+                                addRewards(2);
+                                break;
+                            default:
+                                break;
+                        }
                     }
                 });
 
@@ -121,11 +152,10 @@ public class DigGame {
         bottomLeftWrapper.add(gridPanel);
         centerPanel.add(bottomLeftWrapper, BorderLayout.SOUTH);
         frame.add(centerPanel, BorderLayout.CENTER);
+
+        frame.setVisible(true);
     }
 
-    /**
-    * Sets the frame to be visible
-    */
     public void show() {
         frame.setVisible(true);
     }
