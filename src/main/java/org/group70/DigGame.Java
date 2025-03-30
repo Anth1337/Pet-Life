@@ -15,13 +15,13 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
-public class DigGame {
+public final class DigGame {
     private JFrame frame;
     private JPanel topPanel;
     private DigSquare[][] gameGrid;
     private JButton[][] buttons;
     private JButton exit;
-    private ImageIcon rockIcon, giftIcon;
+    private ImageIcon rockIcon, giftIcon, foodIcon, bombIcon;
 
     public DigGame() {
         initialize();
@@ -48,7 +48,7 @@ public class DigGame {
 
         // Center panel for grid at bottom-left
         JPanel centerPanel = new JPanel(new BorderLayout());
-        JPanel gridPanel = new JPanel(new GridLayout(4, 4, 5, 5));
+        JPanel gridPanel = new JPanel(new GridLayout(4, 4, 4, 5));
         JPanel bottomLeftWrapper = new JPanel(new FlowLayout(FlowLayout.LEFT, 20, 20));
 
         gameGrid = new DigSquare[4][4];
@@ -62,6 +62,8 @@ public class DigGame {
                 JButton squareButton = new JButton();
                 rockIcon = new ImageIcon("src\\main\\java\\org\\group70\\Textures\\rock.jpg");
                 giftIcon = new ImageIcon("src\\main\\java\\org\\group70\\Textures\\gift.png");
+                foodIcon = new ImageIcon("src\\main\\java\\org\\group70\\Textures\\food.png");
+                bombIcon = new ImageIcon("src\\main\\java\\org\\group70\\Textures\\bomb.png");
                 squareButton.setIcon(rockIcon);
                 squareButton.setBorderPainted(false);
                 squareButton.setFocusPainted(false);
@@ -94,6 +96,9 @@ public class DigGame {
                         switch (labelText) {
                              //Handles the bomb square and restarts
                             case "Bomb":
+                                buttons[r][c].setIcon(bombIcon);
+                                buttons[r][c].setDisabledIcon(bombIcon);
+                                buttons[r][c].setEnabled(false);
                                 JOptionPane.showMessageDialog(frame, "Boom! You clicked a bomb.", "Game Over", JOptionPane.WARNING_MESSAGE);
                                 initialize();
                                 break;
@@ -107,6 +112,12 @@ public class DigGame {
                             case "Empty":
                                 buttons[r][c].setIcon(null);
                                 buttons[r][c].setEnabled(false);
+                                break;
+                            //Handles food
+                            case "Food":
+                            buttons[r][c].setIcon(foodIcon);
+                            buttons[r][c].setDisabledIcon(foodIcon);
+                            buttons[r][c].setEnabled(false);
                                 break;
                             default:
                                 break;
