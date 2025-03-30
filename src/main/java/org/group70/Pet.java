@@ -11,6 +11,7 @@ public class Pet {
     // Basic Stats
     private String name;
     private PetType type;
+    private final Inventory inventory;
 
     // Health Stats
     private int health;
@@ -71,6 +72,8 @@ public class Pet {
         this.sleep = maxSleep;
         this.hunger = maxHunger;
         this.happiness = maxHappiness;
+
+        this.inventory = new Inventory();
         vetAvailable = true;
     }
 
@@ -221,6 +224,10 @@ public class Pet {
         return type;
     }
 
+    public Inventory getInventory() {
+        return inventory;
+    }
+
     public int getHealth() {
         return health;
     }
@@ -263,6 +270,10 @@ public class Pet {
 
     public void setScore(int score) {
         this.score = score;
+    }
+
+    public void setHappiness(int happiness) {
+        this.happiness = happiness;
     }
 
 }
