@@ -53,8 +53,13 @@ This will open the main game window and start background music.
 - Allows setting max playtime, reviving pets, and viewing statistics
 - Data saved in `parentalControls.json`
 
+## Save slots
+- There is three different save slots for this game.
+- Each one has it's own JSON file called `save1.json` , `save2.json` and `save3.json`
+
+
 ## Helpful Notes
 - All settings and data files are stored in the same folder as the `.java` files or in a structured `assets/` folder if we used it
 - Music file `game_theme.wav` should be placed next to `Music.java` for simplicity
-- Easy to customize and extend — designed using modular OOP principles
+- Easy to customize and extend upon since designed using modular OOP principles
 
