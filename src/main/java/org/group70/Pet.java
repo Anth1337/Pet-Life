@@ -135,9 +135,9 @@ public class Pet {
      * Changes the state of the pet.
      * @param newState The pet state to be changed to.
      */
-    private void setState(PetState newState) {
+    public void setState(PetState newState) {
         this.state = newState;
-    }  
+    }
 
     /**
      * Changes the pet state to sleeping.
