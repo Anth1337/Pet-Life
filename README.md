@@ -46,7 +46,6 @@ This will open the main game window and start background music.
 
 ## Passwords & Account Info
 - **Parental Controls default password:** `parent123`
-- No username/login system is implemented
 
 ## Accessing Parental Controls
 - Navigate from Main Menu → Parental Controls
