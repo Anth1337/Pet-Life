@@ -1,0 +1,198 @@
+package org.group70;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.io.File;
+
+/**
+ * The main entry point for the Pet Life game.
+ * This class creates the initial menu and handles game initialization.
+ */
+public class Start {
+    private JFrame frame;
+    private Music backgroundMusic;
+    private Settings settings;
+
+    /**
+     * Constructor that initializes the game components.
+     */
+    public Start() {
+        // Load or create settings
+        File settingsFile = new File("settings.json");
+        settings = settingsFile.exists() ? new Settings(settingsFile) : new Settings();
+        
+        // Initialize background music
+        backgroundMusic = new Music();
+        
+        createMainMenu();
+    }
+
+    /**
+     * Creates and displays the main menu of the game.
+     */
+    private void createMainMenu() {
+        frame = new JFrame("Pet Life");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(600, 400);
+        frame.setLocationRelativeTo(null);
+
+        // Create main panel with vertical box layout
+        JPanel mainPanel = new JPanel();
+        mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
+        mainPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+
+        // Add title label
+        JLabel titleLabel = new JLabel("Pet Life");
+        titleLabel.setFont(new Font("Arial", Font.BOLD, 36));
+        titleLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        mainPanel.add(titleLabel);
+        mainPanel.add(Box.createRigidArea(new Dimension(0, 40)));
+
+        // Create buttons
+        addMenuButton(mainPanel, "New Game", this::startNewGame);
+        addMenuButton(mainPanel, "Load Game", this::loadGame);
+        addMenuButton(mainPanel, "Tutorial", this::showTutorial);
+        addMenuButton(mainPanel, "Parental Controls", this::showParentalControls);
+        addMenuButton(mainPanel, "Settings", this::showSettings);
+        addMenuButton(mainPanel, "Exit", () -> System.exit(0));
+
+        frame.add(mainPanel);
+        frame.setVisible(true);
+    }
+
+    private void addMenuButton(JPanel panel, String text, Runnable action) {
+        JButton button = new JButton(text);
+        button.setAlignmentX(Component.CENTER_ALIGNMENT);
+        button.setMaximumSize(new Dimension(200, 40));
+        button.addActionListener((ActionEvent e) -> action.run());
+        panel.add(button);
+        panel.add(Box.createRigidArea(new Dimension(0, 10)));
+    }
+
+    private void startNewGame() {
+        String name = JOptionPane.showInputDialog(frame, "Enter your pet's name:");
+        if (name == null || name.trim().isEmpty()) {
+            return;
+        }
+
+        Object[] options = PetType.values();
+        PetType type = (PetType) JOptionPane.showInputDialog(
+            frame,
+            "Choose your pet type:",
+            "New Pet",
+            JOptionPane.QUESTION_MESSAGE,
+            null,
+            options,
+            options[0]
+        );
+
+        if (type != null) {
+            Pet pet = new Pet(name, type);
+            MainMenu mainMenu = new MainMenu(pet);
+            frame.dispose();
+        }
+    }
+
+    private void loadGame() {
+        Object[] options = {"Save 1", "Save 2", "Save 3"};
+        String selected = (String) JOptionPane.showInputDialog(
+            frame,
+            "Choose a save slot:",
+            "Load Game",
+            JOptionPane.QUESTION_MESSAGE,
+            null,
+            options,
+            options[0]
+        );
+
+        if (selected != null) {
+            int saveSlot = Character.getNumericValue(selected.charAt(selected.length() - 1));
+            // TODO: Implement save loading logic
+            JOptionPane.showMessageDialog(frame, "Loading save " + saveSlot);
+        }
+    }
+
+    private void showTutorial() {
+        JOptionPane.showMessageDialog(frame,
+            """
+            Welcome to Pet Life!
+            
+            1. Create or load a pet
+            2. Keep your pet healthy by:
+               - Feeding it regularly
+               - Making sure it gets enough sleep
+               - Playing games and giving gifts
+               - Taking it to the vet when needed
+            3. Play arcade games to earn rewards
+            4. Use parental controls to manage playtime
+            
+            Have fun!
+            """,
+            "Tutorial",
+            JOptionPane.INFORMATION_MESSAGE
+        );
+    }
+
+    private void showParentalControls() {
+        String password = JOptionPane.showInputDialog(frame, "Enter parental control password:");
+        if ("parent123".equals(password)) {
+            // TODO: Show parental controls panel
+            JOptionPane.showMessageDialog(frame, "Parental controls accessed!");
+        } else if (password != null) {
+            JOptionPane.showMessageDialog(frame, "Incorrect password!", "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void showSettings() {
+        JDialog settingsDialog = new JDialog(frame, "Settings", true);
+        settingsDialog.setSize(300, 200);
+        settingsDialog.setLocationRelativeTo(frame);
+
+        JPanel settingsPanel = new JPanel(new GridLayout(3, 1, 10, 10));
+        settingsPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+
+        // Volume slider
+        JSlider volumeSlider = new JSlider(0, 100, settings.volume);
+        volumeSlider.setMajorTickSpacing(20);
+        volumeSlider.setPaintTicks(true);
+        volumeSlider.setPaintLabels(true);
+        
+        // Music toggle
+        JCheckBox musicToggle = new JCheckBox("Background Music", settings.music);
+        
+        // Save button
+        JButton saveButton = new JButton("Save Settings");
+        saveButton.addActionListener(e -> {
+            settings.updateSettings(volumeSlider.getValue(), true, musicToggle.isSelected());
+            backgroundMusic.applySettings();
+            settingsDialog.dispose();
+        });
+
+        settingsPanel.add(new JLabel("Volume:"));
+        settingsPanel.add(volumeSlider);
+        settingsPanel.add(musicToggle);
+        settingsPanel.add(saveButton);
+
+        settingsDialog.add(settingsPanel);
+        settingsDialog.setVisible(true);
+    }
+
+    /**
+     * Main method to start the game.
+     * @param args Command line arguments (not used)
+     */
+    public static void main(String[] args) {
+        // Set look and feel to system default
+        try {
+            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        // Start the game on the Event Dispatch Thread
+        SwingUtilities.invokeLater(() -> {
+            new Start();
+        });
+    }
+} 

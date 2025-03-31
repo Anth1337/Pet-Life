@@ -4,12 +4,15 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.Random;
+import java.util.stream.Collectors;
 
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import java.awt.*;
+import javax.swing.*;
 
 
 /**
@@ -20,6 +23,7 @@ public class TwentyOne implements ArcadeController {
     private final Random random = new Random();
     private ArrayList<Integer> playerHand;
     private ArrayList<Integer> dealerHand;
+    private Item betItem;
     private Arcade returnArcade;
 
     /**
@@ -44,7 +48,7 @@ public class TwentyOne implements ArcadeController {
      */
     @Override
     public String getGameDescription() {
-        return "Get closer to 21 than the dealer without going over!";
+        return "Get closer to 21 than the dealer without going over! Bet items to win double!";
     }
 
     /**
@@ -56,6 +60,11 @@ public class TwentyOne implements ArcadeController {
      */
     @Override
     public void playGame(Pet pet) {
+        if (!placeBet(pet)) {
+            gameFrame.dispose();
+            return;
+        }
+
         gameFrame.getContentPane().removeAll();
         initializeGame();
 
@@ -77,6 +86,7 @@ public class TwentyOne implements ArcadeController {
                 hitButton.setEnabled(false);
                 standButton.setEnabled(false);
                 resultLabel.setText("Bust! You lose!");
+                JOptionPane.showMessageDialog(gameFrame, "You lost your bet!");
             }
         });
 
@@ -95,12 +105,18 @@ public class TwentyOne implements ArcadeController {
             int dealerTotal = getHandTotal(dealerHand);
 
             if (dealerTotal > 21 || playerTotal > dealerTotal) {
-                resultLabel.setText("You win! Earned a toy!");
-                pet.getInventory().addItem(new Gift("Ball", 15), 1);
+                resultLabel.setText("You win!");
+                // Add double the bet item
+                pet.getInventory().addItem(betItem, 2);
+                JOptionPane.showMessageDialog(gameFrame, "You won double your bet!");
             } else if (playerTotal == dealerTotal) {
                 resultLabel.setText("Push! It's a tie!");
+                // Return the original bet
+                pet.getInventory().addItem(betItem, 1);
+                JOptionPane.showMessageDialog(gameFrame, "Your bet has been returned!");
             } else {
-                resultLabel.setText("Dealer wins! Try again!");
+                resultLabel.setText("Dealer wins!");
+                JOptionPane.showMessageDialog(gameFrame, "You lost your bet!");
             }
         });
 
@@ -115,9 +131,9 @@ public class TwentyOne implements ArcadeController {
 
         mainPanel.add(playerLabel);
         mainPanel.add(dealerLabel);
+        mainPanel.add(resultLabel);
         mainPanel.add(hitButton);
         mainPanel.add(standButton);
-        mainPanel.add(resultLabel);
         mainPanel.add(exitButton);
 
         gameFrame.add(mainPanel);
@@ -131,7 +147,7 @@ public class TwentyOne implements ArcadeController {
         playerHand = new ArrayList<>();
         dealerHand = new ArrayList<>();
 
-        // Initial cards
+        // Initial deal
         playerHand.add(drawCard());
         playerHand.add(drawCard());
         dealerHand.add(drawCard());
@@ -143,7 +159,7 @@ public class TwentyOne implements ArcadeController {
      * @return The card drawn.
      */
     private int drawCard() {
-        return Math.min(10, random.nextInt(13) + 1);
+        return random.nextInt(10) + 1;
     }
 
     /**
@@ -152,14 +168,42 @@ public class TwentyOne implements ArcadeController {
      * @return The integer total of the current hand.
      */
     private int getHandTotal(ArrayList<Integer> hand) {
-        int total = 0;
-        for (int card : hand) {
-            total += card;
-        }
-        return total;
+        return hand.stream().mapToInt(Integer::intValue).sum();
     }
 
     private String getHandString(ArrayList<Integer> hand) {
-        return hand.toString();
+        return hand.stream()
+                .map(String::valueOf)
+                .collect(Collectors.joining(", "));
+    }
+
+    private boolean placeBet(Pet pet) {
+        Object[] options = pet.getInventory().getItems().keySet().toArray();
+        if (options.length == 0) {
+            JOptionPane.showMessageDialog(gameFrame, "You need items in your inventory to play!");
+            return false;
+        }
+
+        betItem = (Item) JOptionPane.showInputDialog(
+            gameFrame,
+            "Choose an item to bet (win double, lose item):",
+            "Place Your Bet",
+            JOptionPane.QUESTION_MESSAGE,
+            null,
+            options,
+            options[0]
+        );
+
+        if (betItem == null) {
+            return false;
+        }
+
+        // Check if player has the item
+        if (!pet.getInventory().useItem(betItem)) {
+            JOptionPane.showMessageDialog(gameFrame, "You don't have that item anymore!");
+            return false;
+        }
+
+        return true;
     }
 }
