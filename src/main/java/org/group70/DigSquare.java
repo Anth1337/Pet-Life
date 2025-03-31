@@ -34,7 +34,6 @@ public class DigSquare {
                 } else if (roll < 83) {
                     gift = new Gift("Bell", 20);
                 } else {
-                    
                     gift = new Gift("Plush Toy", 25);
                 }
                 break;
