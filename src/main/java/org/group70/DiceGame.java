@@ -17,6 +17,7 @@ public class DiceGame implements ArcadeController {
     private int playerWins = 0;
     private int dealerWins = 0;
     private final int ROUNDS_TO_WIN = 3;
+    private Item betItem;
 
     /**
      * Constructor. Creates the frame for the minigame.
@@ -27,6 +28,36 @@ public class DiceGame implements ArcadeController {
         gameFrame.setLocationRelativeTo(null);
     }
 
+    private boolean placeBet(Pet pet) {
+        Object[] options = pet.getInventory().getItems().keySet().toArray();
+        if (options.length == 0) {
+            JOptionPane.showMessageDialog(gameFrame, "You need items in your inventory to play!");
+            return false;
+        }
+
+        betItem = (Item) JOptionPane.showInputDialog(
+            gameFrame,
+            "Choose an item to bet (win double, lose item):",
+            "Place Your Bet",
+            JOptionPane.QUESTION_MESSAGE,
+            null,
+            options,
+            options[0]
+        );
+
+        if (betItem == null) {
+            return false;
+        }
+
+        // Check if player has the item
+        if (!pet.getInventory().useItem(betItem)) {
+            JOptionPane.showMessageDialog(gameFrame, "You don't have that item anymore!");
+            return false;
+        }
+
+        return true;
+    }
+
     @Override
     public String getGameName() {
         return "Dice Game";
@@ -34,7 +65,7 @@ public class DiceGame implements ArcadeController {
 
     @Override
     public String getGameDescription() {
-        return "Roll two dice against the dealer. First to win " + ROUNDS_TO_WIN + " rounds wins the game!";
+        return "Roll two dice against the dealer. First to win " + ROUNDS_TO_WIN + " rounds wins the game! Bet items to win double!";
     }
 
     /**
@@ -43,6 +74,11 @@ public class DiceGame implements ArcadeController {
      */
     @Override
     public void playGame(Pet pet) {
+        if (!placeBet(pet)) {
+            gameFrame.dispose();
+            return;
+        }
+
         gameFrame.getContentPane().removeAll();
         playerWins = 0;
         dealerWins = 0;
@@ -108,10 +144,13 @@ public class DiceGame implements ArcadeController {
             if (playerWins >= ROUNDS_TO_WIN || dealerWins >= ROUNDS_TO_WIN) {
                 rollButton.setEnabled(false);
                 if (playerWins >= ROUNDS_TO_WIN) {
-                    resultLabel.setText("Congratulations! You've won the game! Earned a treat!");
-                    pet.getInventory().addItem(new Food("Premium Treat", 10, 20), 1);
+                    resultLabel.setText("Congratulations! You've won the game!");
+                    // Add double the bet item
+                    pet.getInventory().addItem(betItem, 2);
+                    JOptionPane.showMessageDialog(gameFrame, "You won double your bet!");
                 } else {
                     resultLabel.setText("Game Over! Dealer wins the game!");
+                    JOptionPane.showMessageDialog(gameFrame, "You lost your bet!");
                 }
             }
         });
@@ -121,8 +160,6 @@ public class DiceGame implements ArcadeController {
         exitButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         exitButton.addActionListener(e -> gameFrame.dispose());
 
-        // Add components to main panel
-        mainPanel.add(Box.createVerticalStrut(20));
         mainPanel.add(scorePanel);
         mainPanel.add(Box.createVerticalStrut(20));
         mainPanel.add(dicePanel);
@@ -130,7 +167,6 @@ public class DiceGame implements ArcadeController {
         mainPanel.add(rollButton);
         mainPanel.add(Box.createVerticalStrut(10));
         mainPanel.add(exitButton);
-        mainPanel.add(Box.createVerticalStrut(20));
 
         gameFrame.add(mainPanel);
         gameFrame.setVisible(true);
