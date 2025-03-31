@@ -23,6 +23,14 @@ class FoodTest {
     }
 
     @Test
+    void testConstructor() {
+        Food food = new Food("Apple", 5, 10);
+        assertEquals("Apple", food.name());
+        assertEquals(5, food.healthRestore());
+        assertEquals(10, food.hungerRestore());
+    }
+
+    @Test
     void happinessRestore() {
         assertEquals(0, food.happinessRestore());
     }

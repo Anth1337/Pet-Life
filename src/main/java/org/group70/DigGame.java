@@ -23,7 +23,7 @@ public final class DigGame {
     private JButton exit;
     private ImageIcon rockIcon, giftIcon, foodIcon, bombIcon;
     private Item[] rewards = new Item[16];
-    static int index = 0;
+    private int index = 0;
     public DigGame() {
         initialize();
     }
