@@ -330,32 +330,7 @@ public class MainMenu extends JFrame {
     }
 
     private void showArcadeScreen() {
-        JFrame arcadeFrame = new JFrame("Pet Life Arcade");
-        arcadeFrame.setSize(400, 300);
-        arcadeFrame.setLocationRelativeTo(this);
-        arcadeFrame.setLayout(new GridLayout(0, 1, 10, 10));
-        
-        ArcadeController[] games = {
-            new DiceGame(),
-            new TwentyOne(),
-            new DigGame()
-        };
-        
-        for (ArcadeController game : games) {
-            JButton gameButton = new JButton(game.getGameName());
-            gameButton.setToolTipText(game.getGameDescription());
-            gameButton.addActionListener(e -> {
-                game.playGame(pet);
-                arcadeFrame.dispose();
-            });
-            arcadeFrame.add(gameButton);
-        }
-        
-        JButton exitButton = new JButton("Exit Arcade");
-        exitButton.addActionListener(e -> arcadeFrame.dispose());
-        arcadeFrame.add(exitButton);
-        
-        arcadeFrame.setVisible(true);
+        // TODO: Arcade Screen
     }
 
     private void returnToMainMenu() {
