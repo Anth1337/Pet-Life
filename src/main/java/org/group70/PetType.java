@@ -29,7 +29,7 @@ public enum PetType {
      * @param name The name of the type of pet.
      * @param health The maximum health the pet can have.
      * @param happiness The maximum happiness level the pet can have.
-     * @param hunger How full the pet is able to be.
+     * @param hunger How hunger level the pet can have.
      * @param sleep The maximum amount of rest the pet can have.
      * @param happinessDecayRate The rate at which the pets happiness level diminishes by.
      * @param hungerDecayRate The rate at which the pets hunger level diminishes by.

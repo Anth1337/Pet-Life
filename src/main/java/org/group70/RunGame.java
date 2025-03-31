@@ -7,7 +7,6 @@ public class RunGame {
             @Override
             public void run(){
                 DigGame frame1 = new DigGame();
-                frame1.show();
             }
         });
     }
