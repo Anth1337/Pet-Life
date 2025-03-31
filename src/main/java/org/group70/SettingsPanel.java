@@ -13,11 +13,12 @@ public class SettingsPanel extends JPanel {
     private JSlider volumeSlider;
     private JCheckBox sfxCheckBox;
     private JCheckBox musicCheckBox;
+    private JButton backButton;
 
     private Settings settings;
 
     public SettingsPanel() {
-        settings = new Settings(new File("settings.json"));
+        settings = new Settings(new File("assets/settings.json"));
 
         setLayout(null);
         setBackground(new Color(90, 90, 90));
@@ -28,11 +29,7 @@ public class SettingsPanel extends JPanel {
         sfxCheckBox.setBackground(new Color(90, 90, 90));
         sfxCheckBox.setForeground(Color.WHITE);
         sfxCheckBox.setFocusPainted(false);
-        sfxCheckBox.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                saveSettingsFromUI();
-            }
-        });
+        sfxCheckBox.addActionListener(e -> saveSettingsFromUI());
 
         // Music checkbox
         musicCheckBox = new JCheckBox("Music", settings.isMusicOn());
@@ -40,11 +37,7 @@ public class SettingsPanel extends JPanel {
         musicCheckBox.setBackground(new Color(90, 90, 90));
         musicCheckBox.setForeground(Color.WHITE);
         musicCheckBox.setFocusPainted(false);
-        musicCheckBox.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                saveSettingsFromUI();
-            }
-        });
+        musicCheckBox.addActionListener(e -> saveSettingsFromUI());
 
         // Volume label
         volumeLabel = new JLabel("Volume");
@@ -61,11 +54,23 @@ public class SettingsPanel extends JPanel {
         volumeSlider.setMajorTickSpacing(25);
         volumeSlider.addChangeListener(new VolumeChangeHandler());
 
+        // Back button
+        backButton = new JButton("Back");
+        backButton.setBounds(150, 260, 100, 30);
+        backButton.setFocusPainted(false);
+        backButton.setBackground(Color.DARK_GRAY);
+        backButton.setForeground(Color.WHITE);
+        backButton.addActionListener(e -> {
+            // Switch back to main menu
+            Main.showMainMenu();
+        });
+
         // Add components
         add(sfxCheckBox);
         add(musicCheckBox);
         add(volumeLabel);
         add(volumeSlider);
+        add(backButton);
     }
 
     private class VolumeChangeHandler implements ChangeListener {
@@ -82,5 +87,9 @@ public class SettingsPanel extends JPanel {
             musicCheckBox.isSelected(),
             sfxCheckBox.isSelected()
         );
+
+        if (Main.music != null) {
+            Main.music.refresh();
+        }
     }
 }
