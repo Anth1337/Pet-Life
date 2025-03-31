@@ -20,10 +20,8 @@ public class Arcade {
     private DigGame digGameFrame;
     private TwentyOne twentyOneFrame;
     private DiceGame diceGameFrame;
-    private Pet pet;
 
-    public Arcade(Pet pet) {
-        this.pet = pet;
+    public Arcade() {
         initialize();
     }
 
