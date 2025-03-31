@@ -40,7 +40,7 @@ This will open the main game window and start background music.
 - **Exit**: Quit the game
 
 ### Settings Panel:
-- Toggle background music
+- Toggle on and off background music
 - Adjust game volume
 - Settings are saved automatically to `settings.json`
 
