@@ -40,9 +40,6 @@ public final class DigGame {
             rewards[index] = reward;
             index++;
         }
-        for (int j = 0; j < rewards.length; j++){
-            System.out.println(rewards[j]);
-        }
     }
     //returns the reward array
     public Item[] returnRewards(){
