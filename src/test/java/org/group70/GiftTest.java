@@ -23,6 +23,15 @@ class GiftTest {
     }
 
     @Test
+    void testConstructor() {
+        Gift gift = new Gift("Teddy", 20);
+        assertEquals("Teddy", gift.name());
+        assertEquals(0, gift.healthRestore());
+        assertEquals(0, gift.hungerRestore());
+        assertEquals(20, gift.happinessRestore());
+    }
+
+    @Test
     void healthRestore() {
         assertEquals(0, gift.healthRestore());
     }

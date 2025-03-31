@@ -29,6 +29,13 @@ class InventoryTest {
     }
 
     @Test
+    void testConstructor() {
+        Inventory inv = new Inventory();
+        assertNotNull(inv.getItems());
+        assertFalse(inv.getItems().isEmpty()); // Confirm starter items were added
+    }
+
+    @Test
     void addItem() {
         Food testFood = new Food("Super Snack", 0, 5);
         inventory.addItem(testFood, 5);

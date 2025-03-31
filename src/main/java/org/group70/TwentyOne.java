@@ -1,9 +1,19 @@
 package org.group70;
 
-import javax.swing.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.stream.Collectors;
+
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import java.awt.*;
+import javax.swing.*;
+
 
 /**
  * This class represents a blackjack-style minigame in which the player can win items for their pet.
@@ -14,6 +24,7 @@ public class TwentyOne implements ArcadeController {
     private ArrayList<Integer> playerHand;
     private ArrayList<Integer> dealerHand;
     private Item betItem;
+    private Arcade returnArcade;
 
     /**
      * Constructor. Initialize JFrame.
@@ -109,16 +120,20 @@ public class TwentyOne implements ArcadeController {
             }
         });
 
-        // Add components to panel
+        JButton exitButton = new JButton("Return");
+        exitButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                returnArcade = new Arcade();
+                gameFrame.dispose();
+            }
+        });
+
         mainPanel.add(playerLabel);
         mainPanel.add(dealerLabel);
         mainPanel.add(resultLabel);
         mainPanel.add(hitButton);
         mainPanel.add(standButton);
-
-        // Exit button
-        JButton exitButton = new JButton("Exit");
-        exitButton.addActionListener(e -> gameFrame.dispose());
         mainPanel.add(exitButton);
 
         gameFrame.add(mainPanel);

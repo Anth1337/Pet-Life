@@ -23,6 +23,20 @@ class PetTest {
     }
 
     @Test
+    void testConstructor() {
+        Pet pet = new Pet("Kitty", PetType.CAT);
+        assertEquals("Kitty", pet.getName());
+        assertEquals(PetType.CAT, pet.getType());
+        assertEquals(95, pet.getHealth());
+        assertEquals(100, pet.getSleep());
+        assertEquals(90, pet.getHunger());
+        assertEquals(90, pet.getHappiness());
+        assertEquals(Pet.PetState.NORMAL, pet.getState());
+        assertTrue(pet.vetAvailable);
+        assertNotNull(pet.getInventory());
+    }
+
+    @Test
     void goToBed() {
         pet.goToBed();
         assertEquals(Pet.PetState.SLEEPING, pet.getState());

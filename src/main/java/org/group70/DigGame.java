@@ -23,7 +23,8 @@ public final class DigGame implements ArcadeController {
     private JButton exit;
     private ImageIcon rockIcon, giftIcon, foodIcon, bombIcon;
     private Item[] rewards = new Item[16];
-    static int index = 0;
+    private int index = 0;
+    private Arcade returnArcade;
     public DigGame() {
         initialize();
     }
@@ -38,7 +39,7 @@ public final class DigGame implements ArcadeController {
         } else {
             rewards[index] = reward;
             index++;
-        } 
+        }
     }
     //returns the reward array
     public Item[] returnRewards(){
@@ -61,6 +62,14 @@ public final class DigGame implements ArcadeController {
         topPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         topPanel.setBorder(new EmptyBorder(10, 10, 10, 10));
         exit = new JButton("Exit with items earned");
+        exit.setFocusable(false);
+        exit.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                returnArcade = new Arcade();
+                frame.dispose();
+            }
+        });
         topPanel.add(exit);
         frame.add(topPanel, BorderLayout.NORTH);
 

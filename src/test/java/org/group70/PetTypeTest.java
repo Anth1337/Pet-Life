@@ -23,6 +23,19 @@ class PetTypeTest {
     }
 
     @Test
+    void testConstructor() {
+        PetType dragon = PetType.DRAGON;
+        assertEquals("Dragon", dragon.getName());
+        assertEquals(100, dragon.getMaxHealth());
+        assertEquals(95, dragon.getMaxHappiness());
+        assertEquals(80, dragon.getMaxHunger());
+        assertEquals(85, dragon.getMaxSleep());
+        assertEquals(1.0, dragon.getHappinessDecayRate());
+        assertEquals(0.8, dragon.getHungerDecayRate());
+        assertEquals(1.3, dragon.getSleepDecayRate());
+    }
+
+    @Test
     void getName() {
         assertEquals("Dog", petType.getName());
     }
