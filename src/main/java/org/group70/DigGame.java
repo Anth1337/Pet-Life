@@ -15,6 +15,14 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
+/**
+ * <p>
+ *     This class represents a game the user can play with their pet in which the
+ *     player clicks on grid tiles that can either contain food, a gift or a bomb.
+ * </p>
+ */
+
+
 public final class DigGame {
     private JFrame frame;
     private JPanel topPanel;
@@ -25,11 +33,22 @@ public final class DigGame {
     private Item[] rewards = new Item[16];
     private int index = 0;
     private Arcade returnArcade;
+    private Random rand;
+
+    /**
+    * Constructor.
+    */
+
     public DigGame() {
         initialize();
     }
+    
 
-    //adds rewards to array and if its a bomb it clears the array
+    /**
+    * Adds reward to an array
+    * @param reward the reward that will get added to the array
+    * @param reset if the player lands on a bomb it resets the array back to null
+    */
     public void addRewards(Item reward, Boolean reset){
         if (reset){
             index = 0;
@@ -41,11 +60,15 @@ public final class DigGame {
             index++;
         }
     }
-    //returns the reward array
+    /**
+    * Returns the rewards back to the pets inventory
+    */
     public Item[] returnRewards(){
         return rewards;
     }
-
+    /**
+    * Creates the grid, including what each tile contains.
+    */
     public void initialize() {
         if (frame != null) {
             frame.dispose(); // Close existing frame if restarting
@@ -58,7 +81,7 @@ public final class DigGame {
         frame.setLocationRelativeTo(null);
         frame.setLayout(new BorderLayout());
 
-        // Top panel with Exit button
+        // Adds the exit button to reutrn back to the arcade screen
         topPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         topPanel.setBorder(new EmptyBorder(10, 10, 10, 10));
         exit = new JButton("Exit with items earned");
@@ -81,7 +104,7 @@ public final class DigGame {
         gameGrid = new DigSquare[4][4];
         buttons = new JButton[4][4];
 
-        Random rand = new Random();
+        rand = new Random();
 
         for (int row = 0; row < 4; row++) {
             for (int col = 0; col < 4; col++) {
