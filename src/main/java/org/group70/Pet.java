@@ -147,7 +147,7 @@ public class Pet {
     }
 
     /**
-     * Gives a item to the pet, increasing one or various stats.
+     * Gives an item to the pet, increasing one or various stats.
      * @param item The type of item(food or gift).
      */
     public void useItem(Item item) {
