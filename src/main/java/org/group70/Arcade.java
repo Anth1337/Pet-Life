@@ -20,13 +20,14 @@ public class Arcade {
     private DigGame digGameFrame;
     private TwentyOne twentyOneFrame;
     private DiceGame diceGameFrame;
+    private Pet pet;
 
-    public Arcade() {
+    public Arcade(Pet pet) {
+        this.pet = pet;
         initialize();
     }
 
     public void initialize() {
-
         // Initialize JFrame
         frame = new JFrame();
         frame.setTitle("Pet Life");

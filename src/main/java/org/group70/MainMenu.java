@@ -317,7 +317,7 @@ public class MainMenu extends JFrame {
         if (pet.getState() == Pet.PetState.DEAD) {
             return;
         }
-        showArcadeScreen();
+        new Arcade(pet);
     }
 
     private void commandExercise() {
@@ -330,7 +330,7 @@ public class MainMenu extends JFrame {
     }
 
     private void showArcadeScreen() {
-        // TODO: Arcade Screen
+        new Arcade(pet);
     }
 
     private void returnToMainMenu() {
