@@ -23,7 +23,7 @@ public final class DigGame {
     private JButton exit;
     private ImageIcon rockIcon, giftIcon, foodIcon, bombIcon;
     private Item[] rewards = new Item[16];
-    static int index = 0;
+    private int index = 0;
     private Arcade returnArcade;
     public DigGame() {
         initialize();
@@ -39,7 +39,10 @@ public final class DigGame {
         } else {
             rewards[index] = reward;
             index++;
-        } 
+        }
+        for (int j = 0; j < rewards.length; j++){
+            System.out.println(rewards[j]);
+        }
     }
     //returns the reward array
     public Item[] returnRewards(){

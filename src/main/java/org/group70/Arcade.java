@@ -17,9 +17,9 @@ public class Arcade {
 
     private JFrame frame;
     private JButton back, twentyOne, digGame, dice;
-    DigGame digGameFrame;
-    TwentyOne twentyOneFrame;
-    DiceGame diceGameFrame;
+    private DigGame digGameFrame;
+    private TwentyOne twentyOneFrame;
+    private DiceGame diceGameFrame;
 
     public Arcade() {
         initialize();
