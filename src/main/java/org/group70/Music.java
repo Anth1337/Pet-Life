@@ -1,0 +1,105 @@
+package org.group70;
+
+import javax.sound.sampled.*;
+import java.io.File;
+import java.io.IOException;
+
+/**
+ * <p>
+ *     This class incorporates the music for Pet Life
+ * </p>
+ */
+public class Music {
+
+    private Clip musicClip;
+    private FloatControl volumeControl;
+    private Settings settings;
+    private boolean isPlaying;
+
+    /**
+     * Constructor that interacts with the settings file to 
+     * initialize the music.
+     */
+    public Music() {
+        settings = new Settings(new File("settings.json"));
+        initializeMusic();
+    }
+
+    /**
+     * The method that initiates the game audio.
+     */
+    private void initializeMusic() {
+        try {
+            File musicFile = new File("org/group70/game_theme.wav");
+            AudioInputStream audioStream = AudioSystem.getAudioInputStream(musicFile);
+            musicClip = AudioSystem.getClip();
+            musicClip.open(audioStream);
+
+            if (musicClip.isControlSupported(FloatControl.Type.MASTER_GAIN)) {
+                volumeControl = (FloatControl) musicClip.getControl(FloatControl.Type.MASTER_GAIN);
+            }
+
+            applySettings();
+
+        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Where the music settings are applied.
+     */
+    public void applySettings() {
+        settings = new Settings(new File("settings.json")); // Reload updated settings
+
+        if (settings.isMusicOn()) {
+            setVolume(settings.volume);
+            startLoop();
+        } else {
+            stop();
+        }
+    }
+
+    /**
+     * Where the music loop starts
+     */
+    public void startLoop() {
+        if (!isPlaying) {
+            musicClip.loop(Clip.LOOP_CONTINUOUSLY);
+            musicClip.start();
+            isPlaying = true;
+        }
+    }
+
+    /**
+     * How the music stops.
+     */
+    public void stop() {
+        if (musicClip != null && musicClip.isRunning()) {
+            musicClip.stop();
+            isPlaying = false;
+        }
+    }
+
+    /**
+     * Where the volume is set.
+     * @param volumePercent the value out of 100 that the volume can be.
+     */
+    public void setVolume(int volumePercent) {
+        if (volumeControl != null) {
+            float volume = (float) volumePercent / 100f;
+            float min = volumeControl.getMinimum();
+            float max = volumeControl.getMaximum();
+            float gain = min + (max - min) * volume;
+            volumeControl.setValue(gain);
+        }
+    }
+
+    /**
+     * A way to refresh the music.
+     */
+    public void refresh() {
+        applySettings(); 
+    }
+
+}
