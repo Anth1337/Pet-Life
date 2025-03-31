@@ -1,8 +1,17 @@
 package org.group70;
 
+import java.awt.Component;
+import java.awt.FlowLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.Random;
-import javax.swing.*;
-import java.awt.*;
+
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
 
 /**
  * <p>
@@ -17,6 +26,7 @@ public class DiceGame implements ArcadeController {
     private int playerWins = 0;
     private int dealerWins = 0;
     private final int ROUNDS_TO_WIN = 3;
+    private Arcade returnArcade;
 
     /**
      * Constructor. Creates the frame for the minigame.
@@ -117,9 +127,15 @@ public class DiceGame implements ArcadeController {
         });
 
         // Exit button
-        JButton exitButton = new JButton("Exit Game");
+        JButton exitButton = new JButton("Return");
         exitButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-        exitButton.addActionListener(e -> gameFrame.dispose());
+        exitButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                returnArcade = new Arcade();
+                gameFrame.dispose();
+            }
+        });
 
         // Add components to main panel
         mainPanel.add(Box.createVerticalStrut(20));

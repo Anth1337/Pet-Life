@@ -6,7 +6,7 @@ public class RunGame {
         SwingUtilities.invokeLater(new Runnable() {
             @Override
             public void run(){
-                DigGame frame1 = new DigGame();
+                Arcade arcade = new Arcade();
             }
         });
     }
