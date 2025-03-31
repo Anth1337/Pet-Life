@@ -8,6 +8,11 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
 
+/**
+ * <p>
+ *     This class incorporates the UI for Settings
+ * </p>
+ */
 public class SettingsPanel extends JPanel {
     private JLabel volumeLabel;
     private JSlider volumeSlider;
@@ -17,6 +22,9 @@ public class SettingsPanel extends JPanel {
 
     private Settings settings;
 
+    /**
+     * The constructor. Sets up all the buttons and displays of settings.
+     */
     public SettingsPanel() {
         settings = new Settings(new File("assets/settings.json"));
 
@@ -73,6 +81,9 @@ public class SettingsPanel extends JPanel {
         add(backButton);
     }
 
+    /**
+     * Handles the volume changes (as a slider).
+     */
     private class VolumeChangeHandler implements ChangeListener {
         public void stateChanged(ChangeEvent e) {
             if (!volumeSlider.getValueIsAdjusting()) {
@@ -81,6 +92,9 @@ public class SettingsPanel extends JPanel {
         }
     }
 
+    /**
+     * Allows settings to be saved from UI inputs.
+     */
     private void saveSettingsFromUI() {
         settings.updateSettings(
             volumeSlider.getValue(),
