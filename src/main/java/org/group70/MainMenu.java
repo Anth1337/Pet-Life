@@ -49,6 +49,9 @@ public class MainMenu extends JFrame {
         // start timer to update stats
         statsTimer = new Timer(1000, e -> updateStats());
         statsTimer.start();
+
+        // Make the window visible
+        setVisible(true);
     }
 
     private JPanel createStatsPanel() {
@@ -105,8 +108,8 @@ public class MainMenu extends JFrame {
 
         // add action listeners
         sleepBtn.addActionListener(e -> commandSleep());
-        feedBtn.addActionListener(e -> showInventoryDialog("food"));
-        giftBtn.addActionListener(e -> showInventoryDialog("gift"));
+        feedBtn.addActionListener(e -> commandFeed());
+        giftBtn.addActionListener(e -> commandGift());
         vetBtn.addActionListener(e -> commandVet());
         playBtn.addActionListener(e -> commandPlay());
         exerciseBtn.addActionListener(e -> commandExercise());
@@ -193,39 +196,166 @@ public class MainMenu extends JFrame {
 
         // decrease stats over time
         if (pet.getState() != Pet.PetState.DEAD && pet.getState() != Pet.PetState.SLEEPING) {
-            pet.setSleep(pet.getSleep() - 1);
-            pet.setHunger(pet.getHunger() - 1);
-            pet.setHappiness(pet.getHappiness() - 1);
+            // Apply decay rates based on pet type
+            pet.setSleep(Math.max(0, (int)(pet.getSleep() - pet.getType().getSleepDecayRate())));
+            pet.setHunger(Math.max(0, (int)(pet.getHunger() - pet.getType().getHungerDecayRate())));
+            pet.setHappiness(Math.max(0, (int)(pet.getHappiness() - pet.getType().getHappinessDecayRate())));
+            
+            // If sleeping, slowly restore sleep
+            if (pet.getState() == Pet.PetState.SLEEPING) {
+                int newSleep = Math.min(pet.getMaxSleep(), pet.getSleep() + 2);
+                pet.setSleep(newSleep);
+                
+                // Wake up if fully rested
+                if (newSleep >= pet.getMaxSleep()) {
+                    pet.setState(Pet.PetState.NORMAL);
+                    JOptionPane.showMessageDialog(this, pet.getName() + " has woken up!");
+                }
+            }
         }
     }
 
     // command methods
     private void commandSleep() {
-        // TODO: Implement sleep command
+        if (pet.getState() != Pet.PetState.DEAD) {
+            pet.goToBed();
+            JOptionPane.showMessageDialog(this, pet.getName() + " is now sleeping.");
+        }
     }
 
     private void commandFeed() {
-        // TODO: Implement feed command
+        if (pet.getState() == Pet.PetState.DEAD) {
+            return;
+        }
+        
+        Inventory inventory = pet.getInventory();
+        Map<Item, Integer> items = inventory.getItems();
+        
+        // Filter only food items
+        Object[] foodItems = items.keySet().stream()
+                .filter(item -> item instanceof Food)
+                .toArray();
+                
+        if (foodItems.length == 0) {
+            JOptionPane.showMessageDialog(this, "No food items available!");
+            return;
+        }
+
+        Food selectedFood = (Food) JOptionPane.showInputDialog(
+            this,
+            "Choose food to give to " + pet.getName(),
+            "Feed Pet",
+            JOptionPane.QUESTION_MESSAGE,
+            null,
+            foodItems,
+            foodItems[0]
+        );
+
+        if (selectedFood != null && inventory.useItem(selectedFood)) {
+            pet.useItem(selectedFood);
+            JOptionPane.showMessageDialog(this, pet.getName() + " enjoyed the " + selectedFood.name() + "!");
+        }
     }
 
     private void commandGift() {
-        // TODO: Implement gift command
+        if (pet.getState() == Pet.PetState.DEAD) {
+            return;
+        }
+        
+        Inventory inventory = pet.getInventory();
+        Map<Item, Integer> items = inventory.getItems();
+        
+        // Filter only gift items
+        Object[] giftItems = items.keySet().stream()
+                .filter(item -> item instanceof Gift)
+                .toArray();
+                
+        if (giftItems.length == 0) {
+            JOptionPane.showMessageDialog(this, "No gifts available!");
+            return;
+        }
+
+        Gift selectedGift = (Gift) JOptionPane.showInputDialog(
+            this,
+            "Choose a gift to give to " + pet.getName(),
+            "Give Gift",
+            JOptionPane.QUESTION_MESSAGE,
+            null,
+            giftItems,
+            giftItems[0]
+        );
+
+        if (selectedGift != null && inventory.useItem(selectedGift)) {
+            pet.useItem(selectedGift);
+            JOptionPane.showMessageDialog(this, pet.getName() + " loved the " + selectedGift.name() + "!");
+        }
     }
 
     private void commandVet() {
-        // TODO: Implement vet command
+        if (pet.getState() == Pet.PetState.DEAD) {
+            return;
+        }
+        
+        if (!pet.vetAvailable) {
+            JOptionPane.showMessageDialog(this, "The vet is not available right now. Try again later!");
+            return;
+        }
+        
+        pet.takeToVet();
+        pet.vetAvailable = false;
+        JOptionPane.showMessageDialog(this, pet.getName() + " has been treated by the vet!");
+        
+        // Start a timer to make vet available again after 5 minutes
+        Timer vetTimer = new Timer(300000, e -> {
+            pet.vetAvailable = true;
+            ((Timer)e.getSource()).stop();
+        });
+        vetTimer.start();
     }
 
     private void commandPlay() {
-        // TODO: Implement play command
+        if (pet.getState() == Pet.PetState.DEAD) {
+            return;
+        }
+        showArcadeScreen();
     }
 
     private void commandExercise() {
-        // TODO: Implement exercise command
+        if (pet.getState() == Pet.PetState.DEAD) {
+            return;
+        }
+        
+        pet.exercise();
+        JOptionPane.showMessageDialog(this, pet.getName() + " got some exercise!");
     }
 
     private void showArcadeScreen() {
-        // create arcade screen object
+        JFrame arcadeFrame = new JFrame("Pet Life Arcade");
+        arcadeFrame.setSize(400, 300);
+        arcadeFrame.setLocationRelativeTo(this);
+        arcadeFrame.setLayout(new GridLayout(0, 1, 10, 10));
+        
+        ArcadeController[] games = {
+            new DiceGame(),
+            new TwentyOne(),
+            new DigGame()
+        };
+        
+        for (ArcadeController game : games) {
+            JButton gameButton = new JButton(game.getGameName());
+            gameButton.setToolTipText(game.getGameDescription());
+            gameButton.addActionListener(e -> {
+                game.playGame(pet);
+                arcadeFrame.dispose();
+            });
+            arcadeFrame.add(gameButton);
+        }
+        
+        JButton exitButton = new JButton("Exit Arcade");
+        exitButton.addActionListener(e -> arcadeFrame.dispose());
+        arcadeFrame.add(exitButton);
+        
+        arcadeFrame.setVisible(true);
     }
 
     private void returnToMainMenu() {

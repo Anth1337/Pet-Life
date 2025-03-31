@@ -89,8 +89,8 @@ public class Start {
 
         if (type != null) {
             Pet pet = new Pet(name, type);
+            MainMenu mainMenu = new MainMenu(pet);
             frame.dispose();
-            new MainMenu(pet);
         }
     }
 
