@@ -3,7 +3,7 @@
 ## Description
 Pet Life is a Java game that simulates caring for a virtual pet.
 Players can feed, play with, and manage their pet while keeping track of stats like happiness and health.
-Our game includes multiple mini-games, a save/load system, background music with toggleable volume and mute options, as well as password-protected parental controls to manage playtime and revive pets.
+Our game includes an arcade with three games, a save/load system, background music with toggleable volume and mute options, as well as password-protected parental controls to manage playtime and revive pets.
 
 ## Required Libraries & Tools
 - **Java Development Kit (JDK) 17+**
