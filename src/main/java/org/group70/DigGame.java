@@ -15,7 +15,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
-public final class DigGame {
+public final class DigGame implements ArcadeController {
     private JFrame frame;
     private JPanel topPanel;
     private DigSquare[][] gameGrid;
@@ -153,6 +153,22 @@ public final class DigGame {
         bottomLeftWrapper.add(gridPanel);
         centerPanel.add(bottomLeftWrapper, BorderLayout.SOUTH);
         frame.add(centerPanel, BorderLayout.CENTER);
+        frame.setVisible(true);
+    }
+
+    @Override
+    public String getGameName() {
+        return "Dig Game";
+    }
+
+    @Override
+    public String getGameDescription() {
+        return "Dig for treasures and find items for your pet!";
+    }
+
+    @Override
+    public void playGame(Pet pet) {
+        initialize();
         frame.setVisible(true);
     }
 }
