@@ -103,8 +103,4 @@ public class ParentalControlsUI {
         panel.add(backButton, BorderLayout.SOUTH);
         return panel;
     }
-
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(ParentalControlsUI::new);
-    }
 }
