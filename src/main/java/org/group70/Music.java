@@ -4,6 +4,11 @@ import javax.sound.sampled.*;
 import java.io.File;
 import java.io.IOException;
 
+/**
+ * <p>
+ *     This class incorporates the music for Pet Life
+ * </p>
+ */
 public class Music {
 
     private Clip musicClip;
@@ -11,11 +16,18 @@ public class Music {
     private Settings settings;
     private boolean isPlaying;
 
+    /**
+     * Constructor that interacts with the settings file to 
+     * initialize the music.
+     */
     public Music() {
         settings = new Settings(new File("settings.json"));
         initializeMusic();
     }
 
+    /**
+     * The method that initiates the game audio.
+     */
     private void initializeMusic() {
         try {
             File musicFile = new File("org/group70/game_theme.wav");
@@ -34,6 +46,9 @@ public class Music {
         }
     }
 
+    /**
+     * Where the music settings are applied.
+     */
     public void applySettings() {
         settings = new Settings(new File("settings.json")); // Reload updated settings
 
@@ -45,6 +60,9 @@ public class Music {
         }
     }
 
+    /**
+     * Where the music loop starts
+     */
     public void startLoop() {
         if (!isPlaying) {
             musicClip.loop(Clip.LOOP_CONTINUOUSLY);
@@ -53,6 +71,9 @@ public class Music {
         }
     }
 
+    /**
+     * How the music stops.
+     */
     public void stop() {
         if (musicClip != null && musicClip.isRunning()) {
             musicClip.stop();
@@ -60,6 +81,10 @@ public class Music {
         }
     }
 
+    /**
+     * Where the volume is set.
+     * @param volumePercent the value out of 100 that the volume can be.
+     */
     public void setVolume(int volumePercent) {
         if (volumeControl != null) {
             float volume = (float) volumePercent / 100f;
@@ -70,9 +95,11 @@ public class Music {
         }
     }
 
+    /**
+     * A way to refresh the music.
+     */
     public void refresh() {
         applySettings(); 
     }
 
 }
-
