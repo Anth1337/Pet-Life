@@ -23,26 +23,26 @@ public final class DigGame {
     private JButton[][] buttons;
     private JButton exit;
     private ImageIcon rockIcon, giftIcon, foodIcon, bombIcon;
-    private int[] rewards = new int[16];
+    private Item[] rewards = new Item[16];
     static int index = 0;
     public DigGame() {
         initialize();
     }
 
     //adds rewards to array and if its a bomb it clears the array
-    public void addRewards(int value){
-        if (value == -1){
+    public void addRewards(Item reward, Boolean reset){
+        if (reset){
             index = 0;
             for (int j = 0; j < rewards.length; j++){
-                rewards[j] = 0;
+                rewards[j] = null;
             }
         } else {
-            rewards[index] = value;
+            rewards[index] = reward;
             index++;
-        }       
+        } 
     }
     //returns the reward array
-    public int[] returnRewards(){
+    public Item[] returnRewards(){
         return rewards;
     }
 
@@ -117,7 +117,7 @@ public final class DigGame {
                                 buttons[r][c].setIcon(bombIcon);
                                 buttons[r][c].setDisabledIcon(bombIcon);
                                 buttons[r][c].setEnabled(false);
-                                addRewards(-1);
+                                addRewards(null, true);
                                 JOptionPane.showMessageDialog(frame, "Boom! You clicked a bomb.", "Game Over", JOptionPane.WARNING_MESSAGE);
                                 initialize();
                                 break;
@@ -126,7 +126,7 @@ public final class DigGame {
                                 buttons[r][c].setIcon(giftIcon);
                                 buttons[r][c].setDisabledIcon(giftIcon);
                                 buttons[r][c].setEnabled(false);
-                                addRewards(3);
+                                addRewards(gameGrid[r][c].getGift(), false);
                                 break;
                             //Handles Empty Sqaures
                             case "Empty":
@@ -138,7 +138,7 @@ public final class DigGame {
                                 buttons[r][c].setIcon(foodIcon);
                                 buttons[r][c].setDisabledIcon(foodIcon);
                                 buttons[r][c].setEnabled(false);
-                                addRewards(2);
+                                addRewards(gameGrid[r][c].getFood(), false);
                                 break;
                             default:
                                 break;
@@ -153,9 +153,6 @@ public final class DigGame {
         bottomLeftWrapper.add(gridPanel);
         centerPanel.add(bottomLeftWrapper, BorderLayout.SOUTH);
         frame.add(centerPanel, BorderLayout.CENTER);
-    }
-
-    public void show() {
         frame.setVisible(true);
     }
 }
