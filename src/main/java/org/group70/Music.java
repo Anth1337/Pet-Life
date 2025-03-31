@@ -30,7 +30,7 @@ public class Music {
      */
     private void initializeMusic() {
         try {
-            File musicFile = new File("org/group70/game_theme.wav");
+            File musicFile = new File("assets/music/game_theme.wav");
             AudioInputStream audioStream = AudioSystem.getAudioInputStream(musicFile);
             musicClip = AudioSystem.getClip();
             musicClip.open(audioStream);
@@ -42,7 +42,7 @@ public class Music {
             applySettings();
 
         } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
-            e.printStackTrace();
+            System.err.println("Error loading music file: " + e.getMessage());
         }
     }
 
