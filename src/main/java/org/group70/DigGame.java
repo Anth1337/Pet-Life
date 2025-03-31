@@ -10,7 +10,6 @@ import java.util.Random;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
-
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -50,7 +49,7 @@ public final class DigGame {
         if (frame != null) {
             frame.dispose(); // Close existing frame if restarting
         }
-
+        //initialize JFrame
         frame = new JFrame();
         frame.setTitle("Pet Life");
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -106,6 +105,7 @@ public final class DigGame {
 
                 final int r = row;
                 final int c = col;
+                //Handles the gameplay of the DigGame
                 squareButton.addActionListener(new ActionListener() {
                     @Override
                     public void actionPerformed(ActionEvent e) {
