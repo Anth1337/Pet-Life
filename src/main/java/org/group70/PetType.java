@@ -29,21 +29,21 @@ public enum PetType {
      * @param name The name of the type of pet.
      * @param health The maximum health the pet can have.
      * @param happiness The maximum happiness level the pet can have.
-     * @param fullness How full the pet is able to be.
+     * @param hunger How hunger level the pet can have.
      * @param sleep The maximum amount of rest the pet can have.
      * @param happinessDecayRate The rate at which the pets happiness level diminishes by.
-     * @param fullnessDecayRate The rate at which the pets fullness level diminishes by.
+     * @param hungerDecayRate The rate at which the pets hunger level diminishes by.
      * @param sleepDecayRate The rate at which the pets rest level diminishes by.
      */
-    PetType(String name, int health, int happiness, int fullness, int sleep,
-            double happinessDecayRate, double fullnessDecayRate, double sleepDecayRate) {
+    PetType(String name, int health, int happiness, int hunger, int sleep,
+            double happinessDecayRate, double hungerDecayRate, double sleepDecayRate) {
         this.name = name;
         this.maxHealth = health;
         this.maxHappiness = happiness;
-        this.maxHunger = fullness;
+        this.maxHunger = hunger;
         this.maxSleep = sleep;
         this.happinessDecayRate = happinessDecayRate;
-        this.hungerDecayRate = fullnessDecayRate;
+        this.hungerDecayRate = hungerDecayRate;
         this.sleepDecayRate = sleepDecayRate;
     }
 

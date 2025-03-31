@@ -276,4 +276,7 @@ public class Pet {
         this.happiness = happiness;
     }
 
+    public void setSleep(int sleep) { this.sleep = sleep; }
+
+    public void setHunger(int hunger) { this.hunger = hunger; }
 }
