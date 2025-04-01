@@ -43,6 +43,7 @@ public class MainMenu extends JFrame {
     private JLabel petSprite;
     private Timer flipTimer;
     private boolean isFlipped = false;
+    private JButton[] commandButtons;
 
     /**
      * Constructor. Initialize the pet and JPanels.
@@ -200,6 +201,11 @@ public class MainMenu extends JFrame {
         updateInventoryDisplay();
         panel.add(inventoryPanel, BorderLayout.NORTH);
 
+        // Store buttons for state management
+        this.commandButtons = new JButton[] {
+            sleepBtn, feedBtn, giftBtn, vetBtn, playBtn, exerciseBtn, arcadeBtn
+        };
+
         return panel;
     }
 
@@ -293,8 +299,6 @@ public class MainMenu extends JFrame {
             if (pet.getHealth() <= 0) {
                 pet.setState(Pet.PetState.DEAD);
                 JOptionPane.showMessageDialog(this, pet.getName() + " has died! Game Over!");
-                // Disable all buttons except save and main menu
-                disableGameButtons();
             }
 
             // Update stats based on current state
@@ -337,20 +341,32 @@ public class MainMenu extends JFrame {
                     break;
             }
         }
+
+        // Update button states based on current pet state
+        updateButtonStates();
     }
 
-    private void disableGameButtons() {
-        // Disable all buttons except save and main menu
-        for (Component c : getContentPane().getComponents()) {
-            if (c instanceof JPanel) {
-                for (Component button : ((JPanel) c).getComponents()) {
-                    if (button instanceof JButton) {
-                        String text = ((JButton) button).getText();
-                        if (!text.equals("Save") && !text.equals("Main Menu")) {
-                            button.setEnabled(false);
-                        }
-                    }
-                }
+    private void updateButtonStates() {
+        if (pet.getState() == Pet.PetState.DEAD) {
+            // When pet is dead, only enable save and main menu buttons
+            for (JButton button : commandButtons) {
+                button.setEnabled(false);
+            }
+        } else if (pet.getState() == Pet.PetState.SLEEPING) {
+            // When pet is sleeping, only enable sleep button
+            for (JButton button : commandButtons) {
+                button.setEnabled(button.getText().equals("Sleep"));
+            }
+        } else if (pet.getState() == Pet.PetState.ANGRY) {
+            // When pet is angry, only enable happiness-increasing commands
+            for (JButton button : commandButtons) {
+                String text = button.getText();
+                button.setEnabled(text.equals("Play") || text.equals("Give Gift"));
+            }
+        } else {
+            // Normal state - enable all buttons
+            for (JButton button : commandButtons) {
+                button.setEnabled(true);
             }
         }
     }
