@@ -403,7 +403,7 @@ public class MainMenu extends JFrame {
         }
         setVisible(false);
         pet.setHappiness(pet.getHappiness()+30);
-        pet.playAvailable = false;
+        pet.playAvailable = false;JOptionPane.showMessageDialog(this, pet.getName() + " is happy you played with him!");
         
     }
 
