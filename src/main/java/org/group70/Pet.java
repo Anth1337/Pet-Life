@@ -249,6 +249,15 @@ public class Pet {
         this.state = PetState.NORMAL;
     }
 
+    /**
+     * Sets the pet's health to a new value.
+     * @param health The new health value.
+     */
+    public void setHealth(int health) {
+        this.health = Math.max(0, Math.min(maxHealth, health));
+        updateState();
+    }
+
     // Getters and Setters
     public String getName() {
         return name;
