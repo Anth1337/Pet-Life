@@ -1,6 +1,9 @@
 package org.group70;
 
-import java.io.*;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.time.LocalDateTime;
 
 import com.google.gson.Gson;
@@ -20,7 +23,7 @@ public class Settings {
     public boolean music;
 
     private static final Gson gson = new Gson();
-    private static final String SETTINGS_FILE_PATH = "org/group70/settings.json";
+    private static final String SETTINGS_FILE_PATH = "src\\main\\java\\settings.json";
 
     /**
      * Default Constructor.
