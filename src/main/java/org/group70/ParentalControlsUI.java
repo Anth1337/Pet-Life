@@ -1,12 +1,26 @@
 package org.group70;
 
-import javax.swing.*;
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.CardLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.GridLayout;
+import java.awt.Insets;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JPasswordField;
+import javax.swing.SwingConstants;
 
 public class ParentalControlsUI {
     private JFrame frame;
     private CardLayout cardLayout;
     private JPanel mainPanel;
+    private Start start;
+
 
     public ParentalControlsUI() {
         frame = new JFrame("Parental Controls");
@@ -61,18 +75,21 @@ public class ParentalControlsUI {
         JButton limitationsButton = new JButton("Limitations");
         JButton statisticsButton = new JButton("Statistics");
         JButton revivePetButton = new JButton("Revive Pet");
-        JButton exitButton = new JButton("Exit");
+        JButton backToMenu = new JButton("Back");
 
         limitationsButton.addActionListener(e -> cardLayout.show(mainPanel, "Limitations"));
         statisticsButton.addActionListener(e -> cardLayout.show(mainPanel, "Statistics"));
         revivePetButton.addActionListener(e -> cardLayout.show(mainPanel, "RevivePet"));
-        exitButton.addActionListener(e -> frame.dispose()); // closes the window
+        backToMenu.addActionListener(e -> {
+            start = new Start();
+            frame.dispose();
+        });
 
         panel.setBorder(BorderFactory.createEmptyBorder(40, 40, 40, 40));
         panel.add(limitationsButton);
         panel.add(statisticsButton);
         panel.add(revivePetButton);
-        panel.add(exitButton);
+        panel.add(backToMenu);
 
         return panel;
     }

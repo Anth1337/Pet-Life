@@ -1,13 +1,29 @@
 package org.group70;
 
-import javax.swing.*;
-import java.awt.*;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.io.File;
+import java.net.URL;
+
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
-import java.net.URL;
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JDialog;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JSlider;
+import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
 
 /**
  * The main entry point for the Pet Life game.
@@ -139,13 +155,8 @@ public class Start {
     }
 
     private void showParentalControls() {
-        String password = JOptionPane.showInputDialog(frame, "Enter parental control password:");
-        if ("parent123".equals(password)) {
-            // TODO: Show parental controls panel
-            JOptionPane.showMessageDialog(frame, "Parental controls accessed!");
-        } else if (password != null) {
-            JOptionPane.showMessageDialog(frame, "Incorrect password!", "Error", JOptionPane.ERROR_MESSAGE);
-        }
+        ParentalControlsUI cotnrols = new ParentalControlsUI();
+        frame.dispose();
     }
 
     private void showSettings() {
