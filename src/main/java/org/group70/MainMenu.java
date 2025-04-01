@@ -209,7 +209,7 @@ public class MainMenu extends JFrame {
         return panel;
     }
 
-    private void updateInventoryDisplay() {
+    public void updateInventoryDisplay() {
         inventoryPanel.removeAll();
         inventoryPanel.setBorder(BorderFactory.createTitledBorder("Inventory"));
 
@@ -621,10 +621,6 @@ public class MainMenu extends JFrame {
         // When arcade is closed, restart timers and show main menu
         statsTimer.start();
         flipTimer.start();
-        setVisible(true);
-        
-        // Update inventory display
-        updateInventoryDisplay();
     }
 
     private void returnToMainMenu() {

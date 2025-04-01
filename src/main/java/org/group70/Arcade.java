@@ -51,6 +51,7 @@ public class Arcade {
         topPanel.add(back);
         back.addActionListener(e -> {
             frame.dispose();
+            mainMenu.updateInventoryDisplay();
             mainMenu.setVisible(true);
         });
         frame.add(topPanel, BorderLayout.NORTH);
