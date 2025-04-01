@@ -402,7 +402,9 @@ public class MainMenu extends JFrame {
             return;
         }
         setVisible(false);
-        new Arcade(pet, this);
+        pet.setHappiness(pet.getHappiness()+30);
+        pet.playAvailable = false;
+        
     }
 
     private void commandExercise() {

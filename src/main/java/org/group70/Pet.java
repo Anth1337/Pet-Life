@@ -35,6 +35,7 @@ public class Pet {
     // Event stats
     private PetState state;
     public boolean vetAvailable;
+    public boolean playAvailable;
 
     // Game stats
     private int score;
@@ -75,6 +76,7 @@ public class Pet {
 
         this.inventory = new Inventory();
         vetAvailable = true;
+        playAvailable = true;
     }
 
     /**
