@@ -1,8 +1,11 @@
 package org.group70;
 
-import javax.sound.sampled.*;
 import java.io.File;
-import java.io.IOException;
+
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
+import javax.sound.sampled.FloatControl;
 
 /**
  * <p>
@@ -21,7 +24,7 @@ public class Music {
      * initialize the music.
      */
     public Music() {
-        settings = new Settings(new File("org/group70/settings.json")); // reload
+        settings = new Settings(new File("src\\main\\java\\settings.json")); // reload
         initializeMusic();
     }
 
@@ -30,7 +33,7 @@ public class Music {
      */
     private void initializeMusic() {
         try {
-            File musicFile = new File("org/group70/game_theme.wav"); // or your path
+            File musicFile = new File("src\\main\\java\\org\\group70\\game_theme.wav"); // or your path
             AudioInputStream audioStream = AudioSystem.getAudioInputStream(musicFile);
             musicClip = AudioSystem.getClip();
             musicClip.open(audioStream);
@@ -50,7 +53,7 @@ public class Music {
      * Where the music settings are applied.
      */
     public void applySettings() {
-        settings = new Settings(new File("org/group70/settings.json")); // reload
+        settings = new Settings(new File("src\\main\\java\\settings.json")); // reload
 
         setVolume(settings.volume); // always adjust volume
 
