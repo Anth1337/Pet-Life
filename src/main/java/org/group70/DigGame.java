@@ -167,7 +167,6 @@ public final class DigGame implements ArcadeController {
         bottomLeftWrapper.add(gridPanel);
         centerPanel.add(bottomLeftWrapper, BorderLayout.SOUTH);
         frame.add(centerPanel, BorderLayout.CENTER);
-        frame.setVisible(true);
     }
 
     @Override
@@ -183,6 +182,6 @@ public final class DigGame implements ArcadeController {
     @Override
     public void playGame(Pet pet) {
         this.pet = pet;
-        initialize();
+        frame.setVisible(true);
     }
 }
