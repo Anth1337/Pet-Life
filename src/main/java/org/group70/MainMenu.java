@@ -1,8 +1,26 @@
 package org.group70;
 
-import javax.swing.*;
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.Component;
+import java.awt.FlowLayout;
+import java.awt.GridLayout;
 import java.util.Map;
+
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.DefaultListCellRenderer;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JDialog;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JList;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JProgressBar;
+import javax.swing.Timer;
 
 /**
  * <p>
@@ -131,6 +149,7 @@ public class MainMenu extends JFrame {
         JButton exerciseBtn = new JButton("Exercise");
         JButton arcadeBtn = new JButton("Arcade");
         JButton menuBtn = new JButton("Main Menu");
+        JButton saveBtn = new JButton("Save");
 
         // add action listeners
         sleepBtn.addActionListener(e -> commandSleep());
@@ -141,8 +160,10 @@ public class MainMenu extends JFrame {
         exerciseBtn.addActionListener(e -> commandExercise());
         arcadeBtn.addActionListener(e -> showArcadeScreen());
         menuBtn.addActionListener(e -> returnToMainMenu());
+        saveBtn.addActionListener(e -> saveGame());
 
         // add buttons to panel
+        buttonPanel.add(saveBtn);
         buttonPanel.add(sleepBtn);
         buttonPanel.add(feedBtn);
         buttonPanel.add(giftBtn);
@@ -402,5 +423,23 @@ public class MainMenu extends JFrame {
         statsTimer.stop();
         dispose();
         new Start();
+    }
+    private void saveGame() {
+        Object[] options = {"Save 1", "Save 2", "Save 3"};
+        String selected = (String) JOptionPane.showInputDialog(
+            frame,
+            "Choose a save slot:",
+            "Save Game",
+            JOptionPane.QUESTION_MESSAGE,
+            null,
+            options,
+            options[0]
+        );
+
+        if (selected != null) {
+            int saveSlot = Character.getNumericValue(selected.charAt(selected.length() - 1));
+            // TODO: Implement save loading logic
+            JOptionPane.showMessageDialog(frame, "Saving game in save file" + saveSlot);
+        }
     }
 }
