@@ -483,6 +483,7 @@ public class MainMenu extends JFrame {
             if (selectedFood != null && pet.getInventory().useItem(selectedFood)) {
                 pet.useItem(selectedFood);
                 JOptionPane.showMessageDialog(frame, pet.getName() + " enjoyed the " + selectedFood.name() + "!");
+                updateInventoryDisplay();
                 updateStats();
             }
         }
@@ -535,6 +536,7 @@ public class MainMenu extends JFrame {
             if (selectedGift != null && pet.getInventory().useItem(selectedGift)) {
                 pet.useItem(selectedGift);
                 JOptionPane.showMessageDialog(frame, pet.getName() + " loved the " + selectedGift.name() + "!");
+                updateInventoryDisplay();
                 updateStats();
             }
         }
@@ -590,8 +592,23 @@ public class MainMenu extends JFrame {
     }
 
     private void showArcadeScreen() {
+        // Stop the timers to prevent updates while arcade is open
+        statsTimer.stop();
+        flipTimer.stop();
+        
+        // Hide the main menu
         setVisible(false);
+        
+        // Create and show the arcade
         new Arcade(pet, this);
+        
+        // When arcade is closed, restart timers and show main menu
+        statsTimer.start();
+        flipTimer.start();
+        setVisible(true);
+        
+        // Update inventory display
+        updateInventoryDisplay();
     }
 
     private void returnToMainMenu() {
