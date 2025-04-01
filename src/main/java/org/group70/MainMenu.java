@@ -254,32 +254,51 @@ public class MainMenu extends JFrame {
             return;
         }
         
-        Inventory inventory = pet.getInventory();
-        Map<Item, Integer> items = inventory.getItems();
-        
         // Filter only food items
-        Object[] foodItems = items.keySet().stream()
+        Object[] foodItems = pet.getInventory().getItems().keySet().stream()
                 .filter(item -> item instanceof Food)
                 .toArray();
                 
         if (foodItems.length == 0) {
-            JOptionPane.showMessageDialog(this, "No food items available!");
+            JOptionPane.showMessageDialog(frame, "No food available!");
             return;
         }
 
-        Food selectedFood = (Food) JOptionPane.showInputDialog(
-            this,
-            "Choose food to give to " + pet.getName(),
-            "Feed Pet",
-            JOptionPane.QUESTION_MESSAGE,
-            null,
-            foodItems,
-            foodItems[0]
-        );
+        // Create a custom list cell renderer for food items
+        DefaultListCellRenderer renderer = new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value,
+                    int index, boolean isSelected, boolean cellHasFocus) {
+                super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                if (value instanceof Food) {
+                    Food food = (Food) value;
+                    setText(String.format("%s (+%d Hunger, +%d Happiness, +%d Health)",
+                            food.name(),
+                            food.hungerRestore(),
+                            food.happinessRestore(),
+                            food.healthRestore()));
+                }
+                return this;
+            }
+        };
 
-        if (selectedFood != null && inventory.useItem(selectedFood)) {
-            pet.useItem(selectedFood);
-            JOptionPane.showMessageDialog(this, pet.getName() + " enjoyed the " + selectedFood.name() + "!");
+        JComboBox<Object> comboBox = new JComboBox<>(foodItems);
+        comboBox.setRenderer(renderer);
+
+        JPanel panel = new JPanel();
+        panel.add(new JLabel("Select food to feed your pet:"));
+        panel.add(comboBox);
+
+        int result = JOptionPane.showConfirmDialog(frame, panel, "Feed Pet",
+                JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
+
+        if (result == JOptionPane.OK_OPTION) {
+            Food selectedFood = (Food) comboBox.getSelectedItem();
+            if (selectedFood != null && pet.getInventory().useItem(selectedFood)) {
+                pet.useItem(selectedFood);
+                JOptionPane.showMessageDialog(frame, pet.getName() + " enjoyed the " + selectedFood.name() + "!");
+                updateStats();
+            }
         }
     }
 
@@ -288,32 +307,50 @@ public class MainMenu extends JFrame {
             return;
         }
         
-        Inventory inventory = pet.getInventory();
-        Map<Item, Integer> items = inventory.getItems();
-        
         // Filter only gift items
-        Object[] giftItems = items.keySet().stream()
+        Object[] giftItems = pet.getInventory().getItems().keySet().stream()
                 .filter(item -> item instanceof Gift)
                 .toArray();
                 
         if (giftItems.length == 0) {
-            JOptionPane.showMessageDialog(this, "No gifts available!");
+            JOptionPane.showMessageDialog(frame, "No gifts available!");
             return;
         }
 
-        Gift selectedGift = (Gift) JOptionPane.showInputDialog(
-            this,
-            "Choose a gift to give to " + pet.getName(),
-            "Give Gift",
-            JOptionPane.QUESTION_MESSAGE,
-            null,
-            giftItems,
-            giftItems[0]
-        );
+        // Create a custom list cell renderer for gift items
+        DefaultListCellRenderer renderer = new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value,
+                    int index, boolean isSelected, boolean cellHasFocus) {
+                super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                if (value instanceof Gift) {
+                    Gift gift = (Gift) value;
+                    setText(String.format("%s (+%d Happiness, +%d Health)",
+                            gift.name(),
+                            gift.happinessRestore(),
+                            gift.healthRestore()));
+                }
+                return this;
+            }
+        };
 
-        if (selectedGift != null && inventory.useItem(selectedGift)) {
-            pet.useItem(selectedGift);
-            JOptionPane.showMessageDialog(this, pet.getName() + " loved the " + selectedGift.name() + "!");
+        JComboBox<Object> comboBox = new JComboBox<>(giftItems);
+        comboBox.setRenderer(renderer);
+
+        JPanel panel = new JPanel();
+        panel.add(new JLabel("Select a gift for your pet:"));
+        panel.add(comboBox);
+
+        int result = JOptionPane.showConfirmDialog(frame, panel, "Give Gift",
+                JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
+
+        if (result == JOptionPane.OK_OPTION) {
+            Gift selectedGift = (Gift) comboBox.getSelectedItem();
+            if (selectedGift != null && pet.getInventory().useItem(selectedGift)) {
+                pet.useItem(selectedGift);
+                JOptionPane.showMessageDialog(frame, pet.getName() + " loved the " + selectedGift.name() + "!");
+                updateStats();
+            }
         }
     }
 
