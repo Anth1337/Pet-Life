@@ -41,6 +41,8 @@ public class MainMenu extends JFrame {
     private JProgressBar happinessBar;
     private JPanel inventoryPanel;
     private JLabel petSprite;
+    private Timer flipTimer;
+    private boolean isFlipped = false;
 
     /**
      * Constructor. Initialize the pet and JPanels.
@@ -61,14 +63,13 @@ public class MainMenu extends JFrame {
         // create main layout
         setLayout(new BorderLayout());
 
+        // Initialize petSprite first
+        petSprite = new JLabel();
+        updatePetSprite(false);
+
         // Pet sprite panel
         JPanel petPanel = new JPanel();
         petPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
-        ImageIcon originalIcon = new ImageIcon(getClass().getResource(pet.getSpritePath()));
-        int targetWidth = 200;
-        int targetHeight = (int) (targetWidth * (double) originalIcon.getIconHeight() / originalIcon.getIconWidth());
-        Image scaledImage = originalIcon.getImage().getScaledInstance(targetWidth, targetHeight, Image.SCALE_SMOOTH);
-        petSprite = new JLabel(new ImageIcon(scaledImage));
         petPanel.add(petSprite);
         add(petPanel, BorderLayout.CENTER);
 
@@ -105,6 +106,19 @@ public class MainMenu extends JFrame {
         // start timer to update stats
         statsTimer = new Timer(500, e -> updateStats());
         statsTimer.start();
+
+        // Start flip animation timer
+        flipTimer = new Timer(5000, e -> {
+            isFlipped = true;
+            updatePetSprite(true);
+            // Reset flip after 1 second
+            new Timer(1000, ev -> {
+                isFlipped = false;
+                updatePetSprite(false);
+                ((Timer)ev.getSource()).stop();
+            }).start();
+        });
+        flipTimer.start();
 
         // Make the window visible
         setVisible(true);
@@ -248,11 +262,7 @@ public class MainMenu extends JFrame {
         happinessBar.setValue(pet.getHappiness());
 
         // Update pet sprite icon
-        ImageIcon originalIcon = new ImageIcon(getClass().getResource(pet.getSpritePath()));
-        int targetWidth = 200;
-        int targetHeight = (int) (targetWidth * (double) originalIcon.getIconHeight() / originalIcon.getIconWidth());
-        Image scaledImage = originalIcon.getImage().getScaledInstance(targetWidth, targetHeight, Image.SCALE_SMOOTH);
-        petSprite.setIcon(new ImageIcon(scaledImage));
+        updatePetSprite(false);
 
         // Force revalidation and repainting of statsPanel so visual updates occur immediately
         statsPanel.revalidate();
@@ -291,6 +301,44 @@ public class MainMenu extends JFrame {
                 ex.printStackTrace();
             }
         }
+    }
+
+    private void updatePetSprite(boolean flipped) {
+        ImageIcon originalIcon = new ImageIcon(getClass().getResource(pet.getSpritePath()));
+        int targetWidth = 200;
+        int targetHeight = (int) (targetWidth * (double) originalIcon.getIconHeight() / originalIcon.getIconWidth());
+        Image scaledImage = originalIcon.getImage().getScaledInstance(targetWidth, targetHeight, Image.SCALE_SMOOTH);
+        
+        if (flipped) {
+            // Create a flipped version of the image
+            scaledImage = flipImage(scaledImage);
+        }
+        
+        petSprite.setIcon(new ImageIcon(scaledImage));
+    }
+
+    private Image flipImage(Image image) {
+        // Wait for the image to load completely
+        while (image.getWidth(null) == -1 || image.getHeight(null) == -1) {
+            try {
+                Thread.sleep(10);
+            } catch (InterruptedException e) {
+                break;
+            }
+        }
+        
+        int width = image.getWidth(null);
+        int height = image.getHeight(null);
+        
+        if (width <= 0 || height <= 0) {
+            return image; // Return original image if dimensions are invalid
+        }
+        
+        java.awt.image.BufferedImage flippedImage = new java.awt.image.BufferedImage(width, height, java.awt.image.BufferedImage.TYPE_INT_ARGB);
+        java.awt.Graphics2D g = flippedImage.createGraphics();
+        g.drawImage(image, width, 0, -width, height, null);
+        g.dispose();
+        return flippedImage;
     }
 
     // command methods
