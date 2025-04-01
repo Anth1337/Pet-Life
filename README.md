@@ -45,7 +45,7 @@ This will open the main game window and start background music.
 - Settings are saved automatically to `settings.json`
 
 ## Passwords & Account Info
-- **Parental Controls default password:** `hardcodedPassword`
+- **Parental Controls default password:** `Password`
 
 ## Accessing Parental Controls
 - Navigate from Main Menu → Parental Controls
