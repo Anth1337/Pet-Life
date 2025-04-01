@@ -4,6 +4,10 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.io.File;
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
+import java.net.URL;
 
 /**
  * The main entry point for the Pet Life game.
@@ -176,6 +180,24 @@ public class Start {
 
         settingsDialog.add(settingsPanel);
         settingsDialog.setVisible(true);
+    }
+
+    private void playBackgroundMusic() {
+        try {
+            // Load the music file from the main package
+            URL musicURL = getClass().getResource("/game_theme.wav");
+            if (musicURL != null) {
+                AudioInputStream audioIn = AudioSystem.getAudioInputStream(musicURL);
+                Clip clip = AudioSystem.getClip();
+                clip.open(audioIn);
+                clip.loop(Clip.LOOP_CONTINUOUSLY);
+                clip.start();
+            } else {
+                System.err.println("Could not find music file");
+            }
+        } catch (Exception e) {
+            System.err.println("Error playing music: " + e.getMessage());
+        }
     }
 
     /**
