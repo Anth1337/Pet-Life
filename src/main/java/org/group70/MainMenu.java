@@ -41,6 +41,9 @@ public class MainMenu extends JFrame {
     private JProgressBar happinessBar;
     private JPanel inventoryPanel;
     private JLabel petSprite;
+    private Timer flipTimer;
+    private boolean isFlipped = false;
+    private JButton[] commandButtons;
 
     /**
      * Constructor. Initialize the pet and JPanels.
@@ -61,14 +64,13 @@ public class MainMenu extends JFrame {
         // create main layout
         setLayout(new BorderLayout());
 
+        // Initialize petSprite first
+        petSprite = new JLabel();
+        updatePetSprite(false);
+
         // Pet sprite panel
         JPanel petPanel = new JPanel();
         petPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
-        ImageIcon originalIcon = new ImageIcon(getClass().getResource(pet.getSpritePath()));
-        int targetWidth = 200;
-        int targetHeight = (int) (targetWidth * (double) originalIcon.getIconHeight() / originalIcon.getIconWidth());
-        Image scaledImage = originalIcon.getImage().getScaledInstance(targetWidth, targetHeight, Image.SCALE_SMOOTH);
-        petSprite = new JLabel(new ImageIcon(scaledImage));
         petPanel.add(petSprite);
         add(petPanel, BorderLayout.CENTER);
 
@@ -103,8 +105,21 @@ public class MainMenu extends JFrame {
         add(commandsPanel, BorderLayout.SOUTH);
 
         // start timer to update stats
-        statsTimer = new Timer(5000, e -> updateStats());
+        statsTimer = new Timer(500, e -> updateStats());
         statsTimer.start();
+
+        // Start flip animation timer
+        flipTimer = new Timer(5000, e -> {
+            isFlipped = true;
+            updatePetSprite(true);
+            // Reset flip after 1 second
+            new Timer(1000, ev -> {
+                isFlipped = false;
+                updatePetSprite(false);
+                ((Timer)ev.getSource()).stop();
+            }).start();
+        });
+        flipTimer.start();
 
         // Make the window visible
         setVisible(true);
@@ -186,6 +201,11 @@ public class MainMenu extends JFrame {
         updateInventoryDisplay();
         panel.add(inventoryPanel, BorderLayout.NORTH);
 
+        // Store buttons for state management
+        this.commandButtons = new JButton[] {
+            sleepBtn, feedBtn, giftBtn, vetBtn, playBtn, exerciseBtn, arcadeBtn
+        };
+
         return panel;
     }
 
@@ -247,57 +267,187 @@ public class MainMenu extends JFrame {
         fullnessBar.setValue(pet.getHunger());
         happinessBar.setValue(pet.getHappiness());
 
-        // Update pet sprite icon
-        ImageIcon originalIcon = new ImageIcon(getClass().getResource(pet.getSpritePath()));
-        int targetWidth = 200;
-        int targetHeight = (int) (targetWidth * (double) originalIcon.getIconHeight() / originalIcon.getIconWidth());
-        Image scaledImage = originalIcon.getImage().getScaledInstance(targetWidth, targetHeight, Image.SCALE_SMOOTH);
-        petSprite.setIcon(new ImageIcon(scaledImage));
+        // Update pet sprite based on current state
+        updatePetSprite(false);
 
         // Force revalidation and repainting of statsPanel so visual updates occur immediately
         statsPanel.revalidate();
         statsPanel.repaint();
 
-        // Decrease stats over time
-        if (pet.getState() != Pet.PetState.DEAD && pet.getState() != Pet.PetState.SLEEPING) {
-            pet.setSleep(Math.max(0, (int)(pet.getSleep() - pet.getType().getSleepDecayRate())));
-            pet.setHunger(Math.max(0, (int)(pet.getHunger() - pet.getType().getHungerDecayRate())));
-            pet.setHappiness(Math.max(0, (int)(pet.getHappiness() - pet.getType().getHappinessDecayRate())));
+        // Handle state transitions and stat updates
+        if (pet.getState() != Pet.PetState.DEAD) {
+            // Handle sleep state
+            if (pet.getSleep() <= 0 && pet.getState() != Pet.PetState.SLEEPING) {
+                pet.setState(Pet.PetState.SLEEPING);
+                pet.setHealth(Math.max(0, pet.getHealth() - 20)); // Health penalty for sleep deprivation
+                JOptionPane.showMessageDialog(this, pet.getName() + " is too tired and has fallen asleep!");
+            }
+
+            // Handle hungry state
+            if (pet.getHunger() <= 0 && pet.getState() != Pet.PetState.HUNGRY) {
+                pet.setState(Pet.PetState.HUNGRY);
+                JOptionPane.showMessageDialog(this, pet.getName() + " is hungry!");
+            }
+
+            // Handle angry state
+            if (pet.getHappiness() <= 0 && pet.getState() != Pet.PetState.ANGRY) {
+                pet.setState(Pet.PetState.ANGRY);
+                JOptionPane.showMessageDialog(this, pet.getName() + " is angry!");
+            }
+
+            // Handle death state
+            if (pet.getHealth() <= 0) {
+                pet.setState(Pet.PetState.DEAD);
+                JOptionPane.showMessageDialog(this, pet.getName() + " has died! Game Over!");
+            }
+
+            // Update stats based on current state
+            switch (pet.getState()) {
+                case SLEEPING:
+                    // Increase sleep while sleeping
+                    pet.setSleep(Math.min(pet.getMaxSleep(), pet.getSleep() + 5));
+                    // Wake up if sleep is maxed
+                    if (pet.getSleep() >= pet.getMaxSleep()) {
+                        pet.setState(Pet.PetState.NORMAL);
+                        JOptionPane.showMessageDialog(this, pet.getName() + " has woken up!");
+                    }
+                    break;
+                case HUNGRY:
+                    // Increased happiness decay and health loss while hungry
+                    pet.setHappiness(Math.max(0, (int)(pet.getHappiness() - pet.getType().getHappinessDecayRate() * 2)));
+                    pet.setHealth(Math.max(0, pet.getHealth() - 5));
+                    // Exit hungry state if hunger is above 0
+                    if (pet.getHunger() > 0) {
+                        pet.setState(Pet.PetState.NORMAL);
+                        JOptionPane.showMessageDialog(this, pet.getName() + " is no longer hungry!");
+                    }
+                    break;
+                case ANGRY:
+                    // Increased health loss while angry
+                    pet.setHealth(Math.max(0, pet.getHealth() - 3));
+                    // Exit angry state if happiness is above half max
+                    if (pet.getHappiness() >= pet.getMaxHappiness() / 2) {
+                        pet.setState(Pet.PetState.NORMAL);
+                        JOptionPane.showMessageDialog(this, pet.getName() + " is no longer angry!");
+                    }
+                    break;
+                case NORMAL:
+                    // Normal stat decay
+                    if (pet.getState() != Pet.PetState.SLEEPING) {
+                        pet.setSleep(Math.max(0, (int)(pet.getSleep() - pet.getType().getSleepDecayRate())));
+                        pet.setHunger(Math.max(0, (int)(pet.getHunger() - pet.getType().getHungerDecayRate())));
+                        pet.setHappiness(Math.max(0, (int)(pet.getHappiness() - pet.getType().getHappinessDecayRate())));
+                    }
+                    break;
+            }
         }
 
-        //Logic for Pet to lose health
-        final int basePenalty = 10;
-        int countZero = 0;
-        if (pet.getSleep() <= 0) countZero++;
-        if (pet.getHunger() <= 0) countZero++;
-        if (pet.getHappiness() <= 0) countZero++;
+        // Update button states based on current pet state
+        updateButtonStates();
+    }
 
-        if (countZero > 0) {
-            int penalty = (countZero > 1) ? basePenalty * 2 : basePenalty;
-
-            try {
-                // Use reflection to update the private health field in Pet
-                java.lang.reflect.Field healthField = Pet.class.getDeclaredField("health");
-                healthField.setAccessible(true);
-                int currentHealth = healthField.getInt(pet);
-                int newHealth = currentHealth - penalty;
-                healthField.setInt(pet, newHealth);
-
-                // If new health is 0 or below, update the pet state to DEAD
-                if (newHealth <= 0) {
-                    pet.setState(Pet.PetState.DEAD);
-                }
-            } catch (Exception ex) {
-                ex.printStackTrace();
+    private void updateButtonStates() {
+        if (pet.getState() == Pet.PetState.DEAD) {
+            // When pet is dead, only enable save and main menu buttons
+            for (JButton button : commandButtons) {
+                button.setEnabled(false);
+            }
+        } else if (pet.getState() == Pet.PetState.SLEEPING) {
+            // When pet is sleeping, only enable sleep button
+            for (JButton button : commandButtons) {
+                button.setEnabled(button.getText().equals("Sleep"));
+            }
+        } else if (pet.getState() == Pet.PetState.ANGRY) {
+            // When pet is angry, only enable happiness-increasing commands
+            for (JButton button : commandButtons) {
+                String text = button.getText();
+                button.setEnabled(text.equals("Play") || text.equals("Give Gift"));
+            }
+        } else {
+            // Normal state - enable all buttons
+            for (JButton button : commandButtons) {
+                button.setEnabled(true);
             }
         }
     }
 
+    private void updatePetSprite(boolean flipped) {
+        String spritePath = pet.getSpritePath();
+        ImageIcon originalIcon = new ImageIcon(getClass().getResource(spritePath));
+        
+        // Wait for the image to load
+        while (originalIcon.getImageLoadStatus() != java.awt.MediaTracker.COMPLETE) {
+            try {
+                Thread.sleep(10);
+            } catch (InterruptedException e) {
+                break;
+            }
+        }
+        
+        int targetWidth = 200;
+        int targetHeight = (int) (targetWidth * (double) originalIcon.getIconHeight() / originalIcon.getIconWidth());
+        Image scaledImage = originalIcon.getImage().getScaledInstance(targetWidth, targetHeight, Image.SCALE_SMOOTH);
+        
+        // Wait for the scaled image to load
+        java.awt.MediaTracker tracker = new java.awt.MediaTracker(this);
+        tracker.addImage(scaledImage, 0);
+        try {
+            tracker.waitForID(0);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        
+        if (flipped) {
+            scaledImage = flipImage(scaledImage);
+        }
+        
+        petSprite.setIcon(new ImageIcon(scaledImage));
+    }
+
+    private Image flipImage(Image image) {
+        // Ensure image is loaded
+        java.awt.MediaTracker tracker = new java.awt.MediaTracker(this);
+        tracker.addImage(image, 0);
+        try {
+            tracker.waitForID(0);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        
+        int width = image.getWidth(null);
+        int height = image.getHeight(null);
+        
+        if (width <= 0 || height <= 0) {
+            return image; // Return original image if dimensions are invalid
+        }
+        
+        java.awt.image.BufferedImage bufferedImage = new java.awt.image.BufferedImage(
+            width, 
+            height, 
+            java.awt.image.BufferedImage.TYPE_INT_ARGB
+        );
+        
+        java.awt.Graphics2D g = bufferedImage.createGraphics();
+        g.drawImage(image, width, 0, -width, height, null);
+        g.dispose();
+        
+        return bufferedImage;
+    }
+
     // command methods
     private void commandSleep() {
-        if (pet.getState() != Pet.PetState.DEAD) {
+        if (pet.getState() == Pet.PetState.DEAD) {
+            return;
+        }
+
+        if (pet.getState() == Pet.PetState.SLEEPING) {
+            pet.wakeUp();
+            JOptionPane.showMessageDialog(this, pet.getName() + " has woken up!");
+        } else if (pet.isSleepAvailable()) {
             pet.goToBed();
             JOptionPane.showMessageDialog(this, pet.getName() + " is now sleeping.");
+        } else {
+            JOptionPane.showMessageDialog(this, pet.getName() + " needs to wait before sleeping again!");
         }
     }
 
@@ -349,6 +499,7 @@ public class MainMenu extends JFrame {
             if (selectedFood != null && pet.getInventory().useItem(selectedFood)) {
                 pet.useItem(selectedFood);
                 JOptionPane.showMessageDialog(frame, pet.getName() + " enjoyed the " + selectedFood.name() + "!");
+                updateInventoryDisplay();
                 updateStats();
             }
         }
@@ -401,6 +552,7 @@ public class MainMenu extends JFrame {
             if (selectedGift != null && pet.getInventory().useItem(selectedGift)) {
                 pet.useItem(selectedGift);
                 JOptionPane.showMessageDialog(frame, pet.getName() + " loved the " + selectedGift.name() + "!");
+                updateInventoryDisplay();
                 updateStats();
             }
         }
@@ -456,8 +608,23 @@ public class MainMenu extends JFrame {
     }
 
     private void showArcadeScreen() {
+        // Stop the timers to prevent updates while arcade is open
+        statsTimer.stop();
+        flipTimer.stop();
+        
+        // Hide the main menu
         setVisible(false);
+        
+        // Create and show the arcade
         new Arcade(pet, this);
+        
+        // When arcade is closed, restart timers and show main menu
+        statsTimer.start();
+        flipTimer.start();
+        setVisible(true);
+        
+        // Update inventory display
+        updateInventoryDisplay();
     }
 
     private void returnToMainMenu() {

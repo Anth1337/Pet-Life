@@ -21,6 +21,7 @@ public class Pet {
     private int sleep;
     private int maxSleep;
     private double sleepDecayRate;
+    private boolean sleepAvailable;
 
     // Hunger Stats
     private int hunger;
@@ -77,6 +78,7 @@ public class Pet {
         this.inventory = new Inventory();
         vetAvailable = true;
         playAvailable = true;
+        sleepAvailable = true;
     }
 
     /**
@@ -154,7 +156,32 @@ public class Pet {
      * Changes the pet state to sleeping.
      */
     public void goToBed() {
-        setState(PetState.SLEEPING);
+        if (sleepAvailable) {
+            setState(PetState.SLEEPING);
+            sleep = Math.min(maxSleep, sleep + 50);
+            sleepAvailable = false;
+        }
+    }
+
+    /**
+     * Wakes up the pet from sleeping.
+     */
+    public void wakeUp() {
+        if (state == PetState.SLEEPING) {
+            setState(PetState.NORMAL);
+            // Start cooldown timer
+            new javax.swing.Timer(300000, e -> {
+                sleepAvailable = true;
+                ((javax.swing.Timer)e.getSource()).stop();
+            }).start();
+        }
+    }
+
+    /**
+     * @return Whether the pet can sleep right now.
+     */
+    public boolean isSleepAvailable() {
+        return sleepAvailable;
     }
 
     /**
@@ -220,6 +247,15 @@ public class Pet {
         this.hunger = maxHunger;
         this.happiness = maxHappiness;
         this.state = PetState.NORMAL;
+    }
+
+    /**
+     * Sets the pet's health to a new value.
+     * @param health The new health value.
+     */
+    public void setHealth(int health) {
+        this.health = Math.max(0, Math.min(maxHealth, health));
+        updateState();
     }
 
     // Getters and Setters
