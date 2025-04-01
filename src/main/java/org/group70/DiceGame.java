@@ -92,6 +92,12 @@ public class DiceGame implements ArcadeController {
         JPanel mainPanel = new JPanel();
         mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
 
+        // Pet sprite panel
+        JPanel petPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        JLabel petSprite = new JLabel(new ImageIcon(pet.getSpritePath()));
+        petPanel.add(petSprite);
+        mainPanel.add(petPanel);
+
         // Score panel
         JPanel scorePanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
         JLabel winsLabel = new JLabel("Player Wins: 0 | Dealer Wins: 0");

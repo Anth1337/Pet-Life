@@ -13,7 +13,9 @@ import java.util.Map;
  */
 public class MainMenu extends JFrame {
     private final Pet pet;
-    private final Timer statsTimer;
+    private final JFrame frame;
+    private JPanel statsPanel;
+    private Timer statsTimer;
     private JProgressBar healthBar;
     private JProgressBar sleepBar;
     private JProgressBar fullnessBar;
@@ -26,6 +28,11 @@ public class MainMenu extends JFrame {
      */
     public MainMenu(Pet pet) {
         this.pet = pet;
+        this.frame = this;
+        initialize();
+    }
+
+    private void initialize() {
         setTitle("Pet Life - " + pet.getName() + " the " + pet.getType());
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(800, 600);
@@ -34,13 +41,38 @@ public class MainMenu extends JFrame {
         // create main layout
         setLayout(new BorderLayout());
 
-        // stats panel (top)
-        JPanel statsPanel = createStatsPanel();
-        add(statsPanel, BorderLayout.NORTH);
-
-        // pet view panel (center)
-        JPanel petPanel = createPetPanel();
+        // Pet sprite panel
+        JPanel petPanel = new JPanel();
+        petPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
+        JLabel petSprite = new JLabel(new ImageIcon(pet.getSpritePath()));
+        petPanel.add(petSprite);
         add(petPanel, BorderLayout.CENTER);
+
+        // Stats panel
+        statsPanel = new JPanel();
+        statsPanel.setLayout(new BoxLayout(statsPanel, BoxLayout.Y_AXIS));
+        statsPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+        // Initialize progress bars
+        healthBar = createProgressBar("Health");
+        sleepBar = createProgressBar("Sleep");
+        fullnessBar = createProgressBar("Fullness");
+        happinessBar = createProgressBar("Happiness");
+
+        // Add progress bars to stats panel
+        statsPanel.add(new JLabel("Health:"));
+        statsPanel.add(healthBar);
+        statsPanel.add(Box.createVerticalStrut(5));
+        statsPanel.add(new JLabel("Sleep:"));
+        statsPanel.add(sleepBar);
+        statsPanel.add(Box.createVerticalStrut(5));
+        statsPanel.add(new JLabel("Fullness:"));
+        statsPanel.add(fullnessBar);
+        statsPanel.add(Box.createVerticalStrut(5));
+        statsPanel.add(new JLabel("Happiness:"));
+        statsPanel.add(happinessBar);
+
+        add(statsPanel, BorderLayout.EAST);
 
         // commands panel (bottom)
         JPanel commandsPanel = createCommandsPanel();
@@ -81,14 +113,8 @@ public class MainMenu extends JFrame {
     private JProgressBar createProgressBar(String name) {
         JProgressBar bar = new JProgressBar(0, 100);
         bar.setStringPainted(true);
+        bar.setString(name);
         return bar;
-    }
-
-    private JPanel createPetPanel() {
-        JPanel panel = new JPanel();
-        panel.setBackground(Color.WHITE);
-        // TODO: Add pet sprite
-        return panel;
     }
 
     private JPanel createCommandsPanel() {

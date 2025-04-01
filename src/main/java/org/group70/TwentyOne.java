@@ -70,6 +70,12 @@ public class TwentyOne implements ArcadeController {
         JPanel mainPanel = new JPanel();
         mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
 
+        // Pet sprite panel
+        JPanel petPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        JLabel petSprite = new JLabel(new ImageIcon(pet.getSpritePath()));
+        petPanel.add(petSprite);
+        mainPanel.add(petPanel);
+
         JLabel playerLabel = new JLabel("Your Hand: " + getHandString(playerHand) + " (Total: " + getHandTotal(playerHand) + ")");
         JLabel dealerLabel = new JLabel("Dealer Shows: " + dealerHand.get(0));
 
