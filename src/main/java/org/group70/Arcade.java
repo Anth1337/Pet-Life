@@ -3,6 +3,8 @@ package org.group70;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -13,17 +15,21 @@ import javax.swing.JPanel;
 
 /**
  * <p>
- *     This class represents the arcade screen where players can choose different minigames
- *     to play with their pet. Each game provides opportunities to win items.
+ * This class represents the arcade screen where players can choose different
+ * minigames to play with their pet. Each game provides opportunities to win
+ * items.
  * </p>
  */
 public class Arcade {
+
     private final JFrame frame;
     private final Pet pet;
     private final MainMenu mainMenu;
 
     /**
-     * Constructor. Initialize the arcade screen with the player's pet and main menu.
+     * Constructor. Initialize the arcade screen with the player's pet and main
+     * menu.
+     *
      * @param pet The player's pet.
      * @param mainMenu The main menu instance.
      */
@@ -40,7 +46,6 @@ public class Arcade {
     private void initialize() {
         // Initialize JFrame
         frame.setTitle("Pet Life - Arcade");
-        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         frame.setSize(800, 500);
         frame.setLocationRelativeTo(null);
         frame.setLayout(new BorderLayout());
@@ -55,6 +60,15 @@ public class Arcade {
             mainMenu.setVisible(true);
         });
         frame.add(topPanel, BorderLayout.NORTH);
+
+        // Handle window close (X button) like back button
+        frame.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                mainMenu.updateInventoryDisplay();
+                mainMenu.setVisible(true);
+            }
+        });
 
         // Create game buttons
         JButton twentyOne = createGameButton(new TwentyOne());
@@ -80,6 +94,7 @@ public class Arcade {
 
     /**
      * Creates a styled game button with name and description tooltip.
+     *
      * @param game The arcade game to create a button for.
      * @return A styled JButton for the game.
      */
