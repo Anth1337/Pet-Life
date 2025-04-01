@@ -8,11 +8,7 @@ import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.io.File;
-import java.net.URL;
 
-import javax.sound.sampled.AudioInputStream;
-import javax.sound.sampled.AudioSystem;
-import javax.sound.sampled.Clip;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -33,7 +29,7 @@ import javax.swing.UIManager;
  */
 public class Start {
     private JFrame frame;
-    private Music backgroundMusic;
+    private static Music backgroundMusic;
     private Settings settings;
 
     /**
@@ -42,11 +38,7 @@ public class Start {
     public Start() {
         // Load or create settings
         File settingsFile = new File("settings.json");
-        settings = settingsFile.exists() ? new Settings(settingsFile) : new Settings();
-        
-        // Initialize background music
-        backgroundMusic = new Music();
-        
+        settings = settingsFile.exists() ? new Settings(settingsFile) : new Settings();        
         createMainMenu();
     }
 
@@ -202,25 +194,6 @@ public class Start {
         settingsDialog.add(settingsPanel);
         settingsDialog.setVisible(true);
     }
-
-    private void playBackgroundMusic() {
-        try {
-            // Load the music file from the main package
-            URL musicURL = getClass().getResource("/game_theme.wav");
-            if (musicURL != null) {
-                AudioInputStream audioIn = AudioSystem.getAudioInputStream(musicURL);
-                Clip clip = AudioSystem.getClip();
-                clip.open(audioIn);
-                clip.loop(Clip.LOOP_CONTINUOUSLY);
-                clip.start();
-            } else {
-                System.err.println("Could not find music file");
-            }
-        } catch (Exception e) {
-            System.err.println("Error playing music: " + e.getMessage());
-        }
-    }
-
     /**
      * Main method to start the game.
      * @param args Command line arguments (not used)
@@ -232,6 +205,8 @@ public class Start {
         } catch (Exception e) {
             e.printStackTrace();
         }
+        // Initialize background music
+        backgroundMusic = new Music();
 
         // Start the game on the Event Dispatch Thread
         SwingUtilities.invokeLater(() -> {
