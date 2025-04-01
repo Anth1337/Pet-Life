@@ -111,6 +111,7 @@ public class Start {
 
         if (type != null) {
             Pet pet = new Pet(name, type);
+            saveGame();
             MainMenu mainMenu = new MainMenu(pet);
             frame.dispose();
         }
@@ -132,6 +133,25 @@ public class Start {
             int saveSlot = Character.getNumericValue(selected.charAt(selected.length() - 1));
             // TODO: Implement save loading logic
             JOptionPane.showMessageDialog(frame, "Loading save " + saveSlot);
+        }
+    }
+
+    public void saveGame() {
+        Object[] options = {"Save 1", "Save 2", "Save 3"};
+        String selected = (String) JOptionPane.showInputDialog(
+            frame,
+            "Choose a save slot:",
+            "Save Game",
+            JOptionPane.QUESTION_MESSAGE,
+            null,
+            options,
+            options[0]
+        );
+
+        if (selected != null) {
+            int saveSlot = Character.getNumericValue(selected.charAt(selected.length() - 1));
+            // TODO: Implement save loading logic
+            JOptionPane.showMessageDialog(frame, "Saving game in save file" + saveSlot);
         }
     }
 
