@@ -21,7 +21,7 @@ public class Music {
      * initialize the music.
      */
     public Music() {
-        settings = new Settings(new File("settings.json"));
+        settings = new Settings(new File("org/group70/settings.json")); // reload
         initializeMusic();
     }
 
@@ -30,7 +30,7 @@ public class Music {
      */
     private void initializeMusic() {
         try {
-            File musicFile = new File("src/main/java/org/group70/game_theme.wav");
+            File musicFile = new File("org/group70/game_theme.wav"); // or your path
             AudioInputStream audioStream = AudioSystem.getAudioInputStream(musicFile);
             musicClip = AudioSystem.getClip();
             musicClip.open(audioStream);
@@ -39,9 +39,9 @@ public class Music {
                 volumeControl = (FloatControl) musicClip.getControl(FloatControl.Type.MASTER_GAIN);
             }
 
-            applySettings();
+            applySettings(); // ✅ call it AFTER everything is ready
 
-        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
+        } catch (Exception e) {
             System.err.println("Error loading music file: " + e.getMessage());
         }
     }
@@ -50,15 +50,21 @@ public class Music {
      * Where the music settings are applied.
      */
     public void applySettings() {
-        settings = new Settings(new File("settings.json")); // Reload updated settings
+        settings = new Settings(new File("org/group70/settings.json")); // reload
+
+        setVolume(settings.volume); // always adjust volume
 
         if (settings.isMusicOn()) {
-            setVolume(settings.volume);
-            startLoop();
+            if (!isPlaying) {
+                startLoop();
+            }
         } else {
-            stop();
+            if (isPlaying) {
+                stop();
+            }
         }
     }
+
 
     /**
      * Where the music loop starts
@@ -99,7 +105,7 @@ public class Music {
      * A way to refresh the music.
      */
     public void refresh() {
-        applySettings(); 
+        applySettings();
     }
 
 }

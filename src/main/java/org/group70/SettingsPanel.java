@@ -3,9 +3,7 @@ package org.group70;
 import javax.swing.*;
 import java.awt.*;
 import javax.swing.event.ChangeEvent;
-import javax.swing.event.ChangeListener;
-// import java.io.File;
-// import com.google.gson.Gson;
+import java.io.File;
 
 public class SettingsPanel extends JPanel {
     private JLabel volumeLabel;
@@ -14,68 +12,71 @@ public class SettingsPanel extends JPanel {
     private JCheckBox sfxCheckBox;
     private JCheckBox musicCheckBox;
     private JButton backButton;
+    private Music music;
+    private Settings settings;
 
-    // private Settings settings;
-
-    public SettingsPanel() {
-        // settings = new Settings(new File("assets/settings.json"));
+    public SettingsPanel(Music music) {
+        this.music = music;
+        this.settings = new Settings(new File("org/group70/settings.json")); // reload settings
 
         setLayout(null);
         setBackground(new Color(90, 90, 90));
 
-        // SFX checkbox
-        sfxCheckBox = new JCheckBox("SFX", true); // default true
+        sfxCheckBox = new JCheckBox("SFX", settings.isSfxOn());
         sfxCheckBox.setBounds(150, 50, 100, 30);
         sfxCheckBox.setBackground(new Color(90, 90, 90));
         sfxCheckBox.setForeground(Color.WHITE);
         sfxCheckBox.setFocusPainted(false);
-        // sfxCheckBox.addActionListener(e -> saveSettingsFromUI());
 
-        // Music checkbox
-        musicCheckBox = new JCheckBox("Music", true); // default true
+        musicCheckBox = new JCheckBox("Music", settings.isMusicOn());
         musicCheckBox.setBounds(150, 100, 100, 30);
         musicCheckBox.setBackground(new Color(90, 90, 90));
         musicCheckBox.setForeground(Color.WHITE);
         musicCheckBox.setFocusPainted(false);
-        // musicCheckBox.addActionListener(e -> saveSettingsFromUI());
+        musicCheckBox.addActionListener(e -> {
+            saveSettingsFromUI();
+            if (musicCheckBox.isSelected()) {
+                music.startLoop();
+            } else {
+                music.stop();
+            }
+        });
 
-        // Volume label
         volumeLabel = new JLabel("Volume");
         volumeLabel.setForeground(Color.WHITE);
         volumeLabel.setBounds(155, 160, 100, 20);
 
-        // Volume slider
-        volumeSlider = new JSlider(0, 100, 70); // default volume = 70
+        volumeSlider = new JSlider(0, 100, settings.volume);
         volumeSlider.setBounds(100, 190, 200, 40);
         volumeSlider.setBackground(new Color(90, 90, 90));
         volumeSlider.setForeground(Color.WHITE);
         volumeSlider.setPaintTicks(true);
         volumeSlider.setPaintLabels(false);
         volumeSlider.setMajorTickSpacing(25);
-        // volumeSlider.addChangeListener(new VolumeChangeHandler());
 
-        // Volume value display
-        volumeValue = new JLabel("70");
+        volumeValue = new JLabel(String.valueOf(settings.volume));
         volumeValue.setForeground(Color.WHITE);
         volumeValue.setBounds(190, 230, 40, 20);
 
-        volumeSlider.addChangeListener(new ChangeListener() {
-            public void stateChanged(ChangeEvent e) {
-                int vol = volumeSlider.getValue();
-                volumeValue.setText(String.valueOf(vol));
-                // saveSettingsFromUI();
-            }
+        volumeSlider.addChangeListener((ChangeEvent e) -> {
+            int vol = volumeSlider.getValue();
+            volumeValue.setText(String.valueOf(vol));
+            music.setVolume(vol);
+            saveSettingsFromUI();
         });
 
-        // Back button
         backButton = new JButton("Back");
         backButton.setBounds(150, 270, 100, 30);
         backButton.setFocusPainted(false);
         backButton.setBackground(Color.DARK_GRAY);
-        backButton.setForeground(Color.BLACK); // black text now
-        // backButton.addActionListener(e -> Main.showMainMenu());
+        backButton.setForeground(Color.BLACK);
 
-        // Add components
+        backButton.addActionListener(e -> {
+            saveSettingsFromUI();     // Save one last time
+            music.refresh();          // Apply saved changes
+            // If you're switching panels, call main menu or screen change here
+        });
+
         add(sfxCheckBox);
         add(musicCheckBox);
         add(volumeLabel);
@@ -84,23 +85,13 @@ public class SettingsPanel extends JPanel {
         add(backButton);
     }
 
-    // private class VolumeChangeHandler implements ChangeListener {
-    //     public void stateChanged(ChangeEvent e) {
-    //         if (!volumeSlider.getValueIsAdjusting()) {
-    //             saveSettingsFromUI();
-    //         }
-    //     }
-    // }
+    private void saveSettingsFromUI() {
+        settings.updateSettings(
+                volumeSlider.getValue(),
+                sfxCheckBox.isSelected(),
+                musicCheckBox.isSelected()
+        );
 
-    // private void saveSettingsFromUI() {
-    //     settings.updateSettings(
-    //         volumeSlider.getValue(),
-    //         musicCheckBox.isSelected(),
-    //         sfxCheckBox.isSelected()
-    //     );
-    //
-    //     if (Main.music != null) {
-    //         Main.music.refresh();
-    //     }
-    // }
+        music.refresh();
+    }
 }

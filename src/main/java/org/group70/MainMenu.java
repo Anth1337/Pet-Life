@@ -21,6 +21,7 @@ public class MainMenu extends JFrame {
     private JProgressBar fullnessBar;
     private JProgressBar happinessBar;
     private JPanel inventoryPanel;
+    private JLabel petSprite;
 
     /**
      * Constructor. Initialize the pet and JPanels.
@@ -44,7 +45,7 @@ public class MainMenu extends JFrame {
         // Pet sprite panel
         JPanel petPanel = new JPanel();
         petPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
-        JLabel petSprite = new JLabel(new ImageIcon(pet.getSpritePath()));
+        petSprite = new JLabel(new ImageIcon(pet.getSpritePath()));
         petPanel.add(petSprite);
         add(petPanel, BorderLayout.CENTER);
 
@@ -79,7 +80,7 @@ public class MainMenu extends JFrame {
         add(commandsPanel, BorderLayout.SOUTH);
 
         // start timer to update stats
-        statsTimer = new Timer(500, e -> updateStats());
+        statsTimer = new Timer(5000, e -> updateStats());
         statsTimer.start();
 
         // Make the window visible
@@ -213,30 +214,51 @@ public class MainMenu extends JFrame {
         dialog.setVisible(true);
     }
 
-    private void updateStats() {
-        // update progress bars
+    void updateStats() {
+        // Update progress bars
         healthBar.setValue(pet.getHealth());
         sleepBar.setValue(pet.getSleep());
         fullnessBar.setValue(pet.getHunger());
         happinessBar.setValue(pet.getHappiness());
 
-        // decrease stats over time
+        // Update pet sprite icon
+        petSprite.setIcon(new ImageIcon(pet.getSpritePath()));
+
+        // Force revalidation and repainting of statsPanel so visual updates occur immediately
+        statsPanel.revalidate();
+        statsPanel.repaint();
+
+        // Decrease stats over time
         if (pet.getState() != Pet.PetState.DEAD && pet.getState() != Pet.PetState.SLEEPING) {
-            // Apply decay rates based on pet type
             pet.setSleep(Math.max(0, (int)(pet.getSleep() - pet.getType().getSleepDecayRate())));
             pet.setHunger(Math.max(0, (int)(pet.getHunger() - pet.getType().getHungerDecayRate())));
             pet.setHappiness(Math.max(0, (int)(pet.getHappiness() - pet.getType().getHappinessDecayRate())));
-            
-            // If sleeping, slowly restore sleep
-            if (pet.getState() == Pet.PetState.SLEEPING) {
-                int newSleep = Math.min(pet.getMaxSleep(), pet.getSleep() + 2);
-                pet.setSleep(newSleep);
-                
-                // Wake up if fully rested
-                if (newSleep >= pet.getMaxSleep()) {
-                    pet.setState(Pet.PetState.NORMAL);
-                    JOptionPane.showMessageDialog(this, pet.getName() + " has woken up!");
+        }
+
+        //Logic for Pet to lose health
+        final int basePenalty = 10;
+        int countZero = 0;
+        if (pet.getSleep() <= 0) countZero++;
+        if (pet.getHunger() <= 0) countZero++;
+        if (pet.getHappiness() <= 0) countZero++;
+
+        if (countZero > 0) {
+            int penalty = (countZero > 1) ? basePenalty * 2 : basePenalty;
+
+            try {
+                // Use reflection to update the private health field in Pet
+                java.lang.reflect.Field healthField = Pet.class.getDeclaredField("health");
+                healthField.setAccessible(true);
+                int currentHealth = healthField.getInt(pet);
+                int newHealth = currentHealth - penalty;
+                healthField.setInt(pet, newHealth);
+
+                // If new health is 0 or below, update the pet state to DEAD
+                if (newHealth <= 0) {
+                    pet.setState(Pet.PetState.DEAD);
                 }
+            } catch (Exception ex) {
+                ex.printStackTrace();
             }
         }
     }

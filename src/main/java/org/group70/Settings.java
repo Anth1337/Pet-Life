@@ -14,13 +14,13 @@ import com.google.gson.JsonObject;
  */
 
 public class Settings {
-    
+
     public int volume;
     public boolean sfx;
     public boolean music;
 
     private static final Gson gson = new Gson();
-    private static final String SETTINGS_FILE_PATH = "settings.json";
+    private static final String SETTINGS_FILE_PATH = "org/group70/settings.json";
 
     /**
      * Default Constructor.
@@ -28,12 +28,12 @@ public class Settings {
     public Settings() {
         // The default setting values for Pet Life Game
         this.volume = 70;
-        this.sfx = true; 
-        this.music = true; 
+        this.sfx = true;
+        this.music = true;
     }
 
     /**
-     * This constructor is used instead if the user already had 
+     * This constructor is used instead if the user already had
      * their own settings set previously. Also includes error handling.
      * @param file The file storing the settings information.
      */
@@ -70,7 +70,7 @@ public class Settings {
     public boolean isSfxOn() {
         return sfx;
     }
-    
+
     /**
      *  Helper method to write to the file.
      */
@@ -91,4 +91,3 @@ public class Settings {
         }
     }
 }
-

@@ -81,8 +81,16 @@ public class Pet {
      * Updates the pet's state based on current statistics.
      */
     private void updateState() {
-        // Amount of health to decrease by
-        final int healthPenalty = 10;
+        final int basePenalty = 10;
+        int countZero = 0;
+        if (sleep <= 0) countZero++;
+        if (hunger <= 0) countZero++;
+        if (happiness <= 0) countZero++;
+
+        int penalty = basePenalty;
+        if (countZero > 1) {
+            penalty = basePenalty * 2;  // double penalty if more than one stat is zero
+        }
 
         // Handle death first (highest priority)
         if (health <= 0) {
@@ -90,10 +98,9 @@ public class Pet {
             return;
         }
 
-        // Check sleep
+        // Check sleep: if sleep is 0 and not already sleeping, apply penalty and set state to SLEEPING.
         if (sleep <= 0 && state != PetState.SLEEPING) {
-            // Apply health penalty and enter sleep state
-            health -= healthPenalty;
+            health -= penalty;
             if (health <= 0) {
                 setState(PetState.DEAD);
                 return;
@@ -102,30 +109,32 @@ public class Pet {
             return;
         }
 
-        // Check if pet is hungry
+        // Check hunger: if hunger is 0 and pet is not sleeping, apply penalty and set state to HUNGRY.
         if (state != PetState.SLEEPING && hunger <= 0) {
-            setState(PetState.HUNGRY);
-            // Decrease health while hungry
-            health -= healthPenalty;
+            health -= penalty;
             if (health <= 0) {
                 setState(PetState.DEAD);
                 return;
             }
+            setState(PetState.HUNGRY);
             return;
         }
 
-        // Check if pet should be angry
+        // Check happiness: if happiness is 0 and pet is not sleeping, apply penalty and set state to ANGRY.
         if (happiness <= 0 && state != PetState.SLEEPING) {
+            health -= penalty;
+            if (health <= 0) {
+                setState(PetState.DEAD);
+                return;
+            }
             setState(PetState.ANGRY);
             return;
         }
 
-        // Exit hunger state if fullness above zero
+        // If a stat recovers and no stat is at zero, reset state to NORMAL.
         if (state == PetState.HUNGRY && hunger > 0) {
             setState(PetState.NORMAL);
         }
-
-        // Exit angry state if happiness above half max
         if (state == PetState.ANGRY && happiness > (maxHappiness / 2)) {
             setState(PetState.NORMAL);
         }
