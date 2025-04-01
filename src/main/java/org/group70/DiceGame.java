@@ -128,7 +128,11 @@ public class DiceGame implements ArcadeController {
 
         // Pet sprite panel
         JPanel petPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-        JLabel petSprite = new JLabel(new ImageIcon(pet.getSpritePath()));
+        ImageIcon originalIcon = new ImageIcon(getClass().getResource(pet.getSpritePath()));
+        int targetWidth = 150;
+        int targetHeight = (int) (targetWidth * (double) originalIcon.getIconHeight() / originalIcon.getIconWidth());
+        Image scaledImage = originalIcon.getImage().getScaledInstance(targetWidth, targetHeight, Image.SCALE_SMOOTH);
+        JLabel petSprite = new JLabel(new ImageIcon(scaledImage));
         petPanel.add(petSprite);
         mainPanel.add(petPanel);
 

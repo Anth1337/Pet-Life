@@ -298,6 +298,6 @@ public class Pet {
     public String getSpritePath() {
         String stateName = state.name().toLowerCase();
         String typeName = type.getName().toLowerCase();
-        return "Textures/" + typeName + "_" + stateName + ".png";
+        return "/org/group70/Textures/" + typeName + "_" + stateName + ".png";
     }
 }
