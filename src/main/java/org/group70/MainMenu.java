@@ -401,10 +401,18 @@ public class MainMenu extends JFrame {
         if (pet.getState() == Pet.PetState.DEAD) {
             return;
         }
-        setVisible(false);
+        if (!pet.playAvailable) {
+            JOptionPane.showMessageDialog(this, pet.getName() + " is to tired to play right now try again later!");
+            return;
+        }
         pet.setHappiness(pet.getHappiness()+30);
-        pet.playAvailable = false;JOptionPane.showMessageDialog(this, pet.getName() + " is happy you played with him!");
-        
+        pet.playAvailable = false;
+        Timer playTimer = new Timer(300000, e -> {
+            pet.vetAvailable = true;
+            ((Timer)e.getSource()).stop();
+        });
+        playTimer.start();
+        JOptionPane.showMessageDialog(this, pet.getName() + " is happy you played with him!");        
     }
 
     private void commandExercise() {
