@@ -24,7 +24,6 @@ public class DiceGame implements ArcadeController {
     private int dealerWins = 0;
     private final int ROUNDS_TO_WIN = 3;
     private Item betItem;
-    private Arcade returnArcade;
 
     /**
      * Constructor. Creates the frame for the minigame.
@@ -92,6 +91,12 @@ public class DiceGame implements ArcadeController {
 
         JPanel mainPanel = new JPanel();
         mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
+
+        // Pet sprite panel
+        JPanel petPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        JLabel petSprite = new JLabel(new ImageIcon(pet.getSpritePath()));
+        petPanel.add(petSprite);
+        mainPanel.add(petPanel);
 
         // Score panel
         JPanel scorePanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
@@ -165,13 +170,7 @@ public class DiceGame implements ArcadeController {
         // Exit button
         JButton exitButton = new JButton("Return");
         exitButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-        exitButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                returnArcade = new Arcade();
-                gameFrame.dispose();
-            }
-        });
+        exitButton.addActionListener(e -> gameFrame.dispose());
 
         mainPanel.add(scorePanel);
         mainPanel.add(Box.createVerticalStrut(20));

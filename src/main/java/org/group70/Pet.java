@@ -279,4 +279,14 @@ public class Pet {
     public void setSleep(int sleep) { this.sleep = sleep; }
 
     public void setHunger(int hunger) { this.hunger = hunger; }
+
+    /**
+     * Gets the sprite path for the current pet state and type.
+     * @return The path to the sprite image.
+     */
+    public String getSpritePath() {
+        String stateName = state.name().toLowerCase();
+        String typeName = type.getName().toLowerCase();
+        return "Textures/" + typeName + "_" + stateName + ".png";
+    }
 }

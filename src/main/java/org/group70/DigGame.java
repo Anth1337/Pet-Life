@@ -24,7 +24,8 @@ public final class DigGame implements ArcadeController {
     private ImageIcon rockIcon, giftIcon, foodIcon, bombIcon;
     private Item[] rewards = new Item[16];
     private int index = 0;
-    private Arcade returnArcade;
+    private Pet pet;
+
     public DigGame() {
         initialize();
     }
@@ -46,7 +47,7 @@ public final class DigGame implements ArcadeController {
         return rewards;
     }
 
-    public void initialize() {
+    private void initialize() {
         if (frame != null) {
             frame.dispose(); // Close existing frame if restarting
         }
@@ -63,12 +64,16 @@ public final class DigGame implements ArcadeController {
         topPanel.setBorder(new EmptyBorder(10, 10, 10, 10));
         exit = new JButton("Exit with items earned");
         exit.setFocusable(false);
-        exit.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                returnArcade = new Arcade();
-                frame.dispose();
+        exit.addActionListener(e -> {
+            if (pet != null) {
+                // Add rewards to pet's inventory
+                for (Item reward : rewards) {
+                    if (reward != null) {
+                        pet.getInventory().addItem(reward, 1);
+                    }
+                }
             }
+            frame.dispose();
         });
         topPanel.add(exit);
         frame.add(topPanel, BorderLayout.NORTH);
@@ -177,7 +182,7 @@ public final class DigGame implements ArcadeController {
 
     @Override
     public void playGame(Pet pet) {
+        this.pet = pet;
         initialize();
-        frame.setVisible(true);
     }
 }

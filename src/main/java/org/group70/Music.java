@@ -30,7 +30,7 @@ public class Music {
      */
     private void initializeMusic() {
         try {
-            File musicFile = new File("assets/music/game_theme.wav");
+            File musicFile = new File("src/main/java/org/group70/game_theme.wav");
             AudioInputStream audioStream = AudioSystem.getAudioInputStream(musicFile);
             musicClip = AudioSystem.getClip();
             musicClip.open(audioStream);

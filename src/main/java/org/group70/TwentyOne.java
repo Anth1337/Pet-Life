@@ -24,7 +24,6 @@ public class TwentyOne implements ArcadeController {
     private ArrayList<Integer> playerHand;
     private ArrayList<Integer> dealerHand;
     private Item betItem;
-    private Arcade returnArcade;
 
     /**
      * Constructor. Initialize JFrame.
@@ -70,6 +69,12 @@ public class TwentyOne implements ArcadeController {
 
         JPanel mainPanel = new JPanel();
         mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
+
+        // Pet sprite panel
+        JPanel petPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        JLabel petSprite = new JLabel(new ImageIcon(pet.getSpritePath()));
+        petPanel.add(petSprite);
+        mainPanel.add(petPanel);
 
         JLabel playerLabel = new JLabel("Your Hand: " + getHandString(playerHand) + " (Total: " + getHandTotal(playerHand) + ")");
         JLabel dealerLabel = new JLabel("Dealer Shows: " + dealerHand.get(0));
@@ -121,13 +126,7 @@ public class TwentyOne implements ArcadeController {
         });
 
         JButton exitButton = new JButton("Return");
-        exitButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                returnArcade = new Arcade();
-                gameFrame.dispose();
-            }
-        });
+        exitButton.addActionListener(e -> gameFrame.dispose());
 
         mainPanel.add(playerLabel);
         mainPanel.add(dealerLabel);
