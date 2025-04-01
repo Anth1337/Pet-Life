@@ -24,7 +24,6 @@ public class TwentyOne implements ArcadeController {
     private ArrayList<Integer> playerHand;
     private ArrayList<Integer> dealerHand;
     private Item betItem;
-    private Arcade returnArcade;
 
     /**
      * Constructor. Initialize JFrame.
@@ -121,13 +120,7 @@ public class TwentyOne implements ArcadeController {
         });
 
         JButton exitButton = new JButton("Return");
-        exitButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                returnArcade = new Arcade();
-                gameFrame.dispose();
-            }
-        });
+        exitButton.addActionListener(e -> gameFrame.dispose());
 
         mainPanel.add(playerLabel);
         mainPanel.add(dealerLabel);

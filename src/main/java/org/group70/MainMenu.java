@@ -317,7 +317,8 @@ public class MainMenu extends JFrame {
         if (pet.getState() == Pet.PetState.DEAD) {
             return;
         }
-        showArcadeScreen();
+        setVisible(false);
+        new Arcade(pet, this);
     }
 
     private void commandExercise() {
@@ -330,12 +331,13 @@ public class MainMenu extends JFrame {
     }
 
     private void showArcadeScreen() {
-        // TODO: Add Arcade Screen
+        setVisible(false);
+        new Arcade(pet, this);
     }
 
     private void returnToMainMenu() {
         statsTimer.stop();
         dispose();
-        // Create Start Object
+        new Start();
     }
 }
