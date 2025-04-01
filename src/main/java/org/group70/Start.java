@@ -1,7 +1,9 @@
 package org.group70;
 
+import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
@@ -68,6 +70,14 @@ public class Start {
         titleLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         mainPanel.add(titleLabel);
         mainPanel.add(Box.createRigidArea(new Dimension(0, 40)));
+
+        //Add Developer Title
+        JPanel bottomPanel = new JPanel();
+        bottomPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
+        JLabel DeveloperLabel = new JLabel("Created by Team 70: Anthony, Campbell, Marcu, Ian, Armin CS2212 Winter 2025");
+        DeveloperLabel.setFont(new Font("Arial", Font.BOLD, 10));
+        bottomPanel.add(DeveloperLabel);
+        frame.add(bottomPanel, BorderLayout.SOUTH);
 
         // Create buttons
         addMenuButton(mainPanel, "New Game", this::startNewGame);
