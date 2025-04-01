@@ -103,7 +103,7 @@ public class MainMenu extends JFrame {
         add(commandsPanel, BorderLayout.SOUTH);
 
         // start timer to update stats
-        statsTimer = new Timer(5000, e -> updateStats());
+        statsTimer = new Timer(500, e -> updateStats());
         statsTimer.start();
 
         // Make the window visible
@@ -295,9 +295,18 @@ public class MainMenu extends JFrame {
 
     // command methods
     private void commandSleep() {
-        if (pet.getState() != Pet.PetState.DEAD) {
+        if (pet.getState() == Pet.PetState.DEAD) {
+            return;
+        }
+
+        if (pet.getState() == Pet.PetState.SLEEPING) {
+            pet.wakeUp();
+            JOptionPane.showMessageDialog(this, pet.getName() + " has woken up!");
+        } else if (pet.isSleepAvailable()) {
             pet.goToBed();
             JOptionPane.showMessageDialog(this, pet.getName() + " is now sleeping.");
+        } else {
+            JOptionPane.showMessageDialog(this, pet.getName() + " needs to wait before sleeping again!");
         }
     }
 
