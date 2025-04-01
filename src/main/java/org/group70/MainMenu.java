@@ -79,7 +79,7 @@ public class MainMenu extends JFrame {
         add(commandsPanel, BorderLayout.SOUTH);
 
         // start timer to update stats
-        statsTimer = new Timer(1000, e -> updateStats());
+        statsTimer = new Timer(5000, e -> updateStats());
         statsTimer.start();
 
         // Make the window visible
