@@ -10,6 +10,7 @@ import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.JOptionPane;
 
 /**
  * <p>
@@ -87,7 +88,15 @@ public class Arcade {
         button.setPreferredSize(new Dimension(150, 200));
         button.setToolTipText(game.getGameDescription());
         button.addActionListener(e -> {
-            game.playGame(pet);
+            try {
+                game.playGame(pet);
+            } catch (Exception ex) {
+                System.err.println("Error starting game: " + ex.getMessage());
+                JOptionPane.showMessageDialog(frame, 
+                    "An error occurred while starting the game. Please try again.",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+            }
         });
         return button;
     }

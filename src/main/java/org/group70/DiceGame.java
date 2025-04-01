@@ -9,6 +9,7 @@ import java.awt.event.ActionListener;
 import java.util.Random;
 import javax.swing.*;
 import java.awt.*;
+import javax.swing.DefaultListCellRenderer;
 
 /**
  * <p>
@@ -35,33 +36,66 @@ public class DiceGame implements ArcadeController {
     }
 
     private boolean placeBet(Pet pet) {
-        Object[] options = pet.getInventory().getItems().keySet().toArray();
-        if (options.length == 0) {
-            JOptionPane.showMessageDialog(gameFrame, "You need items in your inventory to play!");
-            return false;
+        showBettingDialog(pet);
+        return betItem != null;
+    }
+
+    private void showBettingDialog(Pet pet) {
+        JDialog dialog = new JDialog(gameFrame, "Place Your Bet", true);
+        dialog.setLayout(new BoxLayout(dialog.getContentPane(), BoxLayout.Y_AXIS));
+        dialog.setSize(300, 200);
+
+        // Filter only food and gift items
+        Object[] betItems = pet.getInventory().getItems().keySet().stream()
+                .filter(item -> item instanceof Food || item instanceof Gift)
+                .toArray();
+                
+        if (betItems.length == 0) {
+            JOptionPane.showMessageDialog(gameFrame, "No items available to bet!");
+            return;
         }
 
-        betItem = (Item) JOptionPane.showInputDialog(
-            gameFrame,
-            "Choose an item to bet (win double, lose item):",
-            "Place Your Bet",
-            JOptionPane.QUESTION_MESSAGE,
-            null,
-            options,
-            options[0]
-        );
+        // Create a custom list cell renderer for items
+        DefaultListCellRenderer renderer = new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value,
+                    int index, boolean isSelected, boolean cellHasFocus) {
+                super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                if (value instanceof Food) {
+                    Food food = (Food) value;
+                    setText(String.format("%s (+%d Hunger, +%d Happiness, +%d Health)",
+                            food.name(),
+                            food.hungerRestore(),
+                            food.happinessRestore(),
+                            food.healthRestore()));
+                } else if (value instanceof Gift) {
+                    Gift gift = (Gift) value;
+                    setText(String.format("%s (+%d Happiness, +%d Health)",
+                            gift.name(),
+                            gift.happinessRestore(),
+                            gift.healthRestore()));
+                }
+                return this;
+            }
+        };
 
-        if (betItem == null) {
-            return false;
+        JComboBox<Object> comboBox = new JComboBox<>(betItems);
+        comboBox.setRenderer(renderer);
+
+        JPanel panel = new JPanel();
+        panel.add(new JLabel("Select an item to bet:"));
+        panel.add(comboBox);
+
+        int result = JOptionPane.showConfirmDialog(gameFrame, panel, "Place Bet",
+                JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
+
+        if (result == JOptionPane.OK_OPTION) {
+            Item selectedItem = (Item) comboBox.getSelectedItem();
+            if (selectedItem != null && pet.getInventory().useItem(selectedItem)) {
+                betItem = selectedItem;
+                dialog.dispose();
+            }
         }
-
-        // Check if player has the item
-        if (!pet.getInventory().useItem(betItem)) {
-            JOptionPane.showMessageDialog(gameFrame, "You don't have that item anymore!");
-            return false;
-        }
-
-        return true;
     }
 
     @Override
@@ -94,7 +128,11 @@ public class DiceGame implements ArcadeController {
 
         // Pet sprite panel
         JPanel petPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-        JLabel petSprite = new JLabel(new ImageIcon(pet.getSpritePath()));
+        ImageIcon originalIcon = new ImageIcon(getClass().getResource(pet.getSpritePath()));
+        int targetWidth = 150;
+        int targetHeight = (int) (targetWidth * (double) originalIcon.getIconHeight() / originalIcon.getIconWidth());
+        Image scaledImage = originalIcon.getImage().getScaledInstance(targetWidth, targetHeight, Image.SCALE_SMOOTH);
+        JLabel petSprite = new JLabel(new ImageIcon(scaledImage));
         petPanel.add(petSprite);
         mainPanel.add(petPanel);
 

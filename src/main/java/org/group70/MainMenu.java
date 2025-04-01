@@ -4,6 +4,7 @@ import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
+import java.awt.Image;
 import java.util.Map;
 
 import javax.swing.BorderFactory;
@@ -63,7 +64,11 @@ public class MainMenu extends JFrame {
         // Pet sprite panel
         JPanel petPanel = new JPanel();
         petPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
-        petSprite = new JLabel(new ImageIcon(pet.getSpritePath()));
+        ImageIcon originalIcon = new ImageIcon(getClass().getResource(pet.getSpritePath()));
+        int targetWidth = 200;
+        int targetHeight = (int) (targetWidth * (double) originalIcon.getIconHeight() / originalIcon.getIconWidth());
+        Image scaledImage = originalIcon.getImage().getScaledInstance(targetWidth, targetHeight, Image.SCALE_SMOOTH);
+        petSprite = new JLabel(new ImageIcon(scaledImage));
         petPanel.add(petSprite);
         add(petPanel, BorderLayout.CENTER);
 
@@ -243,7 +248,11 @@ public class MainMenu extends JFrame {
         happinessBar.setValue(pet.getHappiness());
 
         // Update pet sprite icon
-        petSprite.setIcon(new ImageIcon(pet.getSpritePath()));
+        ImageIcon originalIcon = new ImageIcon(getClass().getResource(pet.getSpritePath()));
+        int targetWidth = 200;
+        int targetHeight = (int) (targetWidth * (double) originalIcon.getIconHeight() / originalIcon.getIconWidth());
+        Image scaledImage = originalIcon.getImage().getScaledInstance(targetWidth, targetHeight, Image.SCALE_SMOOTH);
+        petSprite.setIcon(new ImageIcon(scaledImage));
 
         // Force revalidation and repainting of statsPanel so visual updates occur immediately
         statsPanel.revalidate();

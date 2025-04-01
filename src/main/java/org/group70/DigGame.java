@@ -4,6 +4,7 @@ import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
+import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.Random;
@@ -11,6 +12,7 @@ import java.util.Random;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
@@ -92,10 +94,10 @@ public final class DigGame implements ArcadeController {
             for (int col = 0; col < 4; col++) {
                 //creates the buttons to press in the game and provides them with a  graphic
                 JButton squareButton = new JButton();
-                rockIcon = new ImageIcon("src\\main\\java\\org\\group70\\Textures\\rock.jpg");
-                giftIcon = new ImageIcon("src\\main\\java\\org\\group70\\Textures\\gift.png");
-                foodIcon = new ImageIcon("src\\main\\java\\org\\group70\\Textures\\food.png");
-                bombIcon = new ImageIcon("src\\main\\java\\org\\group70\\Textures\\bomb.png");
+                rockIcon = new ImageIcon(getClass().getResource("/org/group70/Textures/rock.jpg"));
+                giftIcon = new ImageIcon(getClass().getResource("/org/group70/Textures/gift.png"));
+                foodIcon = new ImageIcon(getClass().getResource("/org/group70/Textures/food.png"));
+                bombIcon = new ImageIcon(getClass().getResource("/org/group70/Textures/bomb.png"));
                 squareButton.setIcon(rockIcon);
                 squareButton.setBorderPainted(false);
                 squareButton.setFocusPainted(false);
@@ -165,7 +167,20 @@ public final class DigGame implements ArcadeController {
         }
 
         bottomLeftWrapper.add(gridPanel);
-        centerPanel.add(bottomLeftWrapper, BorderLayout.SOUTH);
+        centerPanel.add(bottomLeftWrapper, BorderLayout.WEST);
+
+        // Add pet sprite panel to the right side
+        if (pet != null) {
+            JPanel petPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+            ImageIcon originalIcon = new ImageIcon(getClass().getResource(pet.getSpritePath()));
+            int targetWidth = 150;
+            int targetHeight = (int) (targetWidth * (double) originalIcon.getIconHeight() / originalIcon.getIconWidth());
+            Image scaledImage = originalIcon.getImage().getScaledInstance(targetWidth, targetHeight, Image.SCALE_SMOOTH);
+            JLabel petSprite = new JLabel(new ImageIcon(scaledImage));
+            petPanel.add(petSprite);
+            centerPanel.add(petPanel, BorderLayout.EAST);
+        }
+
         frame.add(centerPanel, BorderLayout.CENTER);
     }
 
@@ -182,6 +197,7 @@ public final class DigGame implements ArcadeController {
     @Override
     public void playGame(Pet pet) {
         this.pet = pet;
+        initialize(); // Reinitialize to show pet sprite
         frame.setVisible(true);
     }
 }
