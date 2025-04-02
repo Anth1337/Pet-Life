@@ -9,38 +9,31 @@ package org.group70;
  * </p>
  */
 public class Pet {
-    // Basic Stats
     private String name;
     private PetType type;
     private transient Inventory inventory;
 
 
-    // Health Stats 
     private int health;
     private int maxHealth;
 
-    // Sleep stats
     private int sleep;
     private int maxSleep;
     private double sleepDecayRate;
     private boolean sleepAvailable;
 
-    // Hunger Stats
     private int hunger;
     private int maxHunger;
     private double hungerDecayRate;
 
-    // Happiness Stats
     private int happiness;
     private int maxHappiness;
     private double happinessDecayRate;
 
-    // Event stats
     private PetState state;
     public boolean vetAvailable;
     public boolean playAvailable;
 
-    // Game stats
     private int score;
 
     /**
@@ -60,10 +53,8 @@ public class Pet {
         this.name = name;
         this.type = type;
 
-        // Set to initial state
         this.state = PetState.NORMAL;
 
-        // Initialize pet type stats
         this.maxHealth = type.getMaxHealth();
         this.maxSleep = type.getMaxSleep();
         this.maxHunger = type.getMaxHunger();
@@ -72,7 +63,6 @@ public class Pet {
         this.hungerDecayRate = type.getHungerDecayRate();
         this.happinessDecayRate = type.getHappinessDecayRate();
 
-        // Set current values to maximum values
         this.health = maxHealth;
         this.sleep = maxSleep;
         this.hunger = maxHunger;
@@ -99,13 +89,11 @@ public class Pet {
             penalty = basePenalty * 2;  // double penalty if more than one stat is zero
         }
 
-        // Handle death first (highest priority)
         if (health <= 0) {
             setState(PetState.DEAD);
             return;
         }
 
-        // Check sleep: if sleep is 0 and not already sleeping, apply penalty and set state to SLEEPING.
         if (sleep <= 0 && state != PetState.SLEEPING) {
             health -= penalty;
             if (health <= 0) {
@@ -113,12 +101,10 @@ public class Pet {
                 return;
             }
             setState(PetState.SLEEPING);
-            // Decrease score when sleep reaches 0
             score = Math.max(0, score - 1);
             return;
         }
 
-        // Check hunger: if hunger is 0 and pet is not sleeping, apply penalty and set state to HUNGRY.
         if (state != PetState.SLEEPING && hunger <= 0) {
             health -= penalty;
             if (health <= 0) {
@@ -126,12 +112,10 @@ public class Pet {
                 return;
             }
             setState(PetState.HUNGRY);
-            // Decrease score when hunger reaches 0
             score = Math.max(0, score - 1);
             return;
         }
 
-        // Check happiness: if happiness is 0 and pet is not sleeping, apply penalty and set state to ANGRY.
         if (happiness <= 0 && state != PetState.SLEEPING) {
             health -= penalty;
             if (health <= 0) {
@@ -139,12 +123,10 @@ public class Pet {
                 return;
             }
             setState(PetState.ANGRY);
-            // Decrease score when happiness reaches 0
             score = Math.max(0, score - 1);
             return;
         }
 
-        // If a stat recovers and no stat is at zero, reset state to NORMAL.
         if (state == PetState.HUNGRY && hunger > 0) {
             setState(PetState.NORMAL);
         }
@@ -268,7 +250,10 @@ public class Pet {
         updateState();
     }
 
-    // Getters and Setters
+    /**
+    *  Getters and Setters
+    *  @return The desired info.
+    */
     public String getName() {
         return name;
     }
@@ -342,9 +327,13 @@ public class Pet {
         this.happiness = happiness;
     }
 
-    public void setSleep(int sleep) { this.sleep = sleep; }
+    public void setSleep(int sleep) { 
+        this.sleep = sleep; 
+    }
 
-    public void setHunger(int hunger) { this.hunger = hunger; }
+    public void setHunger(int hunger) { 
+        this.hunger = hunger; 
+    }
 
     /**
      * Gets the sprite path for the current pet state and type.
