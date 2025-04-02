@@ -41,6 +41,7 @@ public class MainMenu extends JFrame {
     private JProgressBar sleepBar;
     private JProgressBar fullnessBar;
     private JProgressBar happinessBar;
+    private JLabel scoreLabel;
     private JPanel inventoryPanel;
     private JLabel petSprite;
     private Timer flipTimer;
@@ -87,6 +88,7 @@ public class MainMenu extends JFrame {
         sleepBar = createProgressBar("Sleep");
         fullnessBar = createProgressBar("Fullness");
         happinessBar = createProgressBar("Happiness");
+        scoreLabel = new JLabel("Score: 0");
 
         // Add progress bars to stats panel
         statsPanel.add(new JLabel("Health:"));
@@ -100,6 +102,8 @@ public class MainMenu extends JFrame {
         statsPanel.add(Box.createVerticalStrut(5));
         statsPanel.add(new JLabel("Happiness:"));
         statsPanel.add(happinessBar);
+        statsPanel.add(Box.createVerticalStrut(5));
+        statsPanel.add(scoreLabel);
 
         add(statsPanel, BorderLayout.EAST);
 
@@ -287,6 +291,7 @@ public class MainMenu extends JFrame {
         sleepBar.setValue(pet.getSleep());
         fullnessBar.setValue(pet.getHunger());
         happinessBar.setValue(pet.getHappiness());
+        scoreLabel.setText("Score: " + pet.getScore());
 
         // Update pet sprite based on current state
         updatePetSprite(false);

@@ -113,6 +113,8 @@ public class Pet {
                 return;
             }
             setState(PetState.SLEEPING);
+            // Decrease score when sleep reaches 0
+            score = Math.max(0, score - 1);
             return;
         }
 
@@ -124,6 +126,8 @@ public class Pet {
                 return;
             }
             setState(PetState.HUNGRY);
+            // Decrease score when hunger reaches 0
+            score = Math.max(0, score - 1);
             return;
         }
 
@@ -135,6 +139,8 @@ public class Pet {
                 return;
             }
             setState(PetState.ANGRY);
+            // Decrease score when happiness reaches 0
+            score = Math.max(0, score - 1);
             return;
         }
 
@@ -201,6 +207,9 @@ public class Pet {
         if (hunger > maxHunger) hunger = maxHunger;
         if (happiness > maxHappiness) happiness = maxHappiness;
 
+        // Increase score when using items
+        score++;
+
         updateState();
     }
 
@@ -228,17 +237,20 @@ public class Pet {
         health += healthGain;
         if(health > maxHealth) health = maxHealth;
 
+        // Increase score when exercising
+        score++;
     }
 
     /**
      * Takes the pet to the vet to increase health.
-     *
-     * @return true if command was successful, false otherwise
      */
     public void takeToVet() {
         final int healValue = 50;
         health += healValue;
         if (health > maxHealth) health = maxHealth;
+        
+        // Decrease score when visiting vet
+        score = Math.max(0, score - 1);
     }
 
     /**
