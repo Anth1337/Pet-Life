@@ -119,7 +119,7 @@ public class MainMenu extends JFrame implements KeyListener {
         add(commandsPanel, BorderLayout.SOUTH);
 
         // start timer to update stats
-        statsTimer = new Timer(5000, e -> updateStats());
+        statsTimer = new Timer(2000, e -> updateStats());
         statsTimer.start();
 
         // Start flip animation timer
