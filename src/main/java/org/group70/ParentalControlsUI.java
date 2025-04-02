@@ -6,6 +6,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 import javax.swing.*;
 
 /**
@@ -27,7 +29,8 @@ public class ParentalControlsUI {
 
     // UI components for "Limitations" panel
     private JCheckBox enableRestrictionsCheckbox;
-    private JTextField allowedTimeField;
+    private JComboBox<String> startTimeComboBox;
+    private JComboBox<String> endTimeComboBox;
     private JButton saveLimitationsButton;
 
     // UI components for "Statistics" panel
@@ -62,23 +65,24 @@ public class ParentalControlsUI {
         frame.setVisible(true);
 
         // Enforce playtime restrictions upon startup.
-    if (!isWithinAllowedTime()) {
-        JOptionPane.showMessageDialog(
-            SwingUtilities.getWindowAncestor(mainPanel),
-            "Your allowed play time has expired. Please log in to Parental Controls to adjust settings.",
-            "Play Time Restricted",
-            JOptionPane.WARNING_MESSAGE
-        );
-        
-        // Then switch to the login screen
-        SwingUtilities.invokeLater(() -> {
-            cardLayout.show(mainPanel, "PasswordScreen");
-        });}
+        if (!isWithinAllowedTime()) {
+            JOptionPane.showMessageDialog(
+                SwingUtilities.getWindowAncestor(mainPanel),
+                "Your allowed play time has expired. Please log in to Parental Controls to adjust settings.",
+                "Play Time Restricted",
+                JOptionPane.WARNING_MESSAGE
+            );
+            
+            // Then switch to the login screen
+            SwingUtilities.invokeLater(() -> {
+                cardLayout.show(mainPanel, "PasswordScreen");
+            });
+        }
     }
 
     /**
      * Checks if the current time is within the allowed play time.
-     * Expected format for allowedTime: "HH:mm-HH:mm" (e.g., "08:00-22:00")
+     * Expected format for allowedTime: "HH:MM-HH:MM" (e.g., "08:00-22:00")
      */
     public boolean isWithinAllowedTime() {
         String allowed = parentalControls.allowedPlayTime;
@@ -178,13 +182,28 @@ public class ParentalControlsUI {
     }
 
     /**
+     * Generate time options in 15-minute intervals.
+     */
+    private String[] generateTimeOptions() {
+        List<String> options = new ArrayList<>();
+        for (int hour = 0; hour < 24; hour++) {
+            for (int minute = 0; minute < 60; minute += 15) {
+                options.add(String.format("%02d:%02d", hour, minute));
+            }
+        }
+        return options.toArray(new String[0]);
+    }
+
+    /**
      * Panel for viewing and editing time restrictions.
+     * This version uses two dropdown menus for start and end times.
      */
     private JPanel createLimitationsPanel() {
         JPanel panel = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(10, 10, 10, 10);
 
+        // Title label
         JLabel titleLabel = new JLabel("Limitations Settings", SwingConstants.CENTER);
         titleLabel.setFont(titleLabel.getFont().deriveFont(Font.BOLD, 16f));
         gbc.gridx = 0;
@@ -196,42 +215,63 @@ public class ParentalControlsUI {
         enableRestrictionsCheckbox = new JCheckBox("Enable Playtime Restrictions");
         enableRestrictionsCheckbox.setSelected(parentalControls.playTimeRestrictionsEnabled);
         gbc.gridy++;
+        gbc.gridwidth = 2;
         panel.add(enableRestrictionsCheckbox, gbc);
 
-        // Text field for allowed play time
-        gbc.gridy++;
-        gbc.gridwidth = 1;
-        JLabel timeLabel = new JLabel("Allowed Play Time (HH:MM-HH:MM): ");
-        panel.add(timeLabel, gbc);
+        // Panel for time selection dropdowns
+        JPanel timePanel = new JPanel(new GridLayout(1, 4, 10, 10));
+        String[] timeOptions = generateTimeOptions();
 
-        gbc.gridx = 1;
-        allowedTimeField = new JTextField(15);
-        allowedTimeField.setText(parentalControls.allowedPlayTime);
-        panel.add(allowedTimeField, gbc);
+        // Start time dropdown
+        JLabel startLabel = new JLabel("Start Time:");
+        startTimeComboBox = new JComboBox<>(timeOptions);
 
-        // Save button
+        // End time dropdown
+        JLabel endLabel = new JLabel("End Time:");
+        endTimeComboBox = new JComboBox<>(timeOptions);
+
+        // Set default values based on parentalControls.allowedPlayTime (expected "HH:MM-HH:MM")
+        String[] allowedTimes = parentalControls.allowedPlayTime.split("-");
+        if (allowedTimes.length == 2) {
+            startTimeComboBox.setSelectedItem(allowedTimes[0]);
+            endTimeComboBox.setSelectedItem(allowedTimes[1]);
+        } else {
+            startTimeComboBox.setSelectedItem("00:00");
+            endTimeComboBox.setSelectedItem("23:59");
+        }
+
+        timePanel.add(startLabel);
+        timePanel.add(startTimeComboBox);
+        timePanel.add(endLabel);
+        timePanel.add(endTimeComboBox);
+
         gbc.gridy++;
         gbc.gridx = 0;
         gbc.gridwidth = 2;
+        panel.add(timePanel, gbc);
+
+        // Save Changes button
+        gbc.gridy++;
         saveLimitationsButton = new JButton("Save Changes");
         panel.add(saveLimitationsButton, gbc);
 
-        saveLimitationsButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                parentalControls.playTimeRestrictionsEnabled = enableRestrictionsCheckbox.isSelected();
-                parentalControls.allowedPlayTime = allowedTimeField.getText().trim();
-                // Persist changes to the JSON file
-                parentalControls.saveToFile();
+        saveLimitationsButton.addActionListener(e -> {
+            boolean enabled = enableRestrictionsCheckbox.isSelected();
+            String startTime = (String) startTimeComboBox.getSelectedItem();
+            String endTime = (String) endTimeComboBox.getSelectedItem();
+            String combinedTime = startTime + "-" + endTime;
 
-                JOptionPane.showMessageDialog(
-                    frame,
-                    "Limitations saved successfully!",
-                    "Success",
-                    JOptionPane.INFORMATION_MESSAGE
-                );
-                cardLayout.show(mainPanel, "MainMenu");
-            }
+            parentalControls.playTimeRestrictionsEnabled = enabled;
+            parentalControls.allowedPlayTime = combinedTime;
+            parentalControls.saveToFile();
+
+            JOptionPane.showMessageDialog(
+                frame,
+                "Limitations saved successfully!",
+                "Success",
+                JOptionPane.INFORMATION_MESSAGE
+            );
+            cardLayout.show(mainPanel, "MainMenu");
         });
 
         // Back button
@@ -374,9 +414,5 @@ public class ParentalControlsUI {
         backButton.addActionListener(ev -> cardLayout.show(mainPanel, "MainMenu"));
 
         return panel;
-    }
-
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(ParentalControlsUI::new);
     }
 }
