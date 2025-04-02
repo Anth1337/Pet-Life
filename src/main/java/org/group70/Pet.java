@@ -161,7 +161,7 @@ public class Pet {
     public void goToBed() {
         if (sleepAvailable) {
             setState(PetState.SLEEPING);
-            sleep = Math.min(maxSleep, sleep + 50);
+            sleep = Math.min(maxSleep, sleep + 20);
             sleepAvailable = false;
         }
     }

@@ -327,10 +327,12 @@ public class MainMenu extends JFrame {
                 case SLEEPING:
                     // Increase sleep while sleeping
                     pet.setSleep(Math.min(pet.getMaxSleep(), pet.getSleep() + 5));
-                    // Wake up if sleep is maxed
+                    // Only wake up if sleep is maxed AND it's been at least 5 seconds
                     if (pet.getSleep() >= pet.getMaxSleep()) {
-                        pet.setState(Pet.PetState.NORMAL);
-                        JOptionPane.showMessageDialog(this, pet.getName() + " has woken up!");
+                        // Don't automatically wake up - let the player wake up the pet manually
+                        // or let them stay asleep to maintain max sleep
+                        // pet.setState(Pet.PetState.NORMAL);
+                        // JOptionPane.showMessageDialog(this, pet.getName() + " has woken up!");
                     }
                     break;
                 case HUNGRY:
