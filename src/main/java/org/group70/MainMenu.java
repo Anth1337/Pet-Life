@@ -436,6 +436,7 @@ public class MainMenu extends JFrame {
 
     // command methods
     private void commandSleep() {
+        ParentalControlsUI.checkAndEnforcePlayTimeRestriction();
         if (pet.getState() == Pet.PetState.DEAD) {
             return;
         }
@@ -452,6 +453,7 @@ public class MainMenu extends JFrame {
     }
 
     private void commandFeed() {
+        ParentalControlsUI.checkAndEnforcePlayTimeRestriction();
         if (pet.getState() == Pet.PetState.DEAD) {
             return;
         }
@@ -506,6 +508,7 @@ public class MainMenu extends JFrame {
     }
 
     private void commandGift() {
+        ParentalControlsUI.checkAndEnforcePlayTimeRestriction();
         if (pet.getState() == Pet.PetState.DEAD) {
             return;
         }
@@ -559,6 +562,7 @@ public class MainMenu extends JFrame {
     }
 
     private void commandVet() {
+        ParentalControlsUI.checkAndEnforcePlayTimeRestriction();
         if (pet.getState() == Pet.PetState.DEAD) {
             return;
         }
@@ -581,6 +585,7 @@ public class MainMenu extends JFrame {
     }
 
     private void commandPlay() {
+        ParentalControlsUI.checkAndEnforcePlayTimeRestriction();
         if (pet.getState() == Pet.PetState.DEAD) {
             return;
         }
@@ -599,6 +604,7 @@ public class MainMenu extends JFrame {
     }
 
     private void commandExercise() {
+        ParentalControlsUI.checkAndEnforcePlayTimeRestriction();
         if (pet.getState() == Pet.PetState.DEAD) {
             return;
         }
@@ -608,6 +614,7 @@ public class MainMenu extends JFrame {
     }
 
     private void showArcadeScreen() {
+        ParentalControlsUI.checkAndEnforcePlayTimeRestriction();
         // Stop the timers to prevent updates while arcade is open
         statsTimer.stop();
         flipTimer.stop();

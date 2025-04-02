@@ -12,13 +12,15 @@ import javax.swing.*;
 
 /**
  * A simple Parental Controls UI that:
- * 1. Checks the parent password from parentalControls.json.
- * 2. Lets the parent view/edit time restrictions (playTimeRestrictionsEnabled and allowedPlayTime).
- * 3. Lets the parent view/reset the game statistics.
- * 4. Lets the parent revive a pet in a chosen save slot (only if the pet is dead).
- * 5. Enforces playtime restrictions by checking current time and forcing access to the Limitations panel if play is not allowed.
+ * 1. Lets the parent view/edit time restrictions (playTimeRestrictionsEnabled and allowedPlayTime).
+ * 2. Lets the parent view/reset the game statistics.
+ * 3. Lets the parent revive a pet in a chosen save slot (only if the pet is dead).
+ * 4. Provides a static method to enforce playtime restrictions from anywhere else in the game.
  */
 public class ParentalControlsUI {
+
+    // Store a single static reference so we can switch screens without extra parameters
+    private static ParentalControlsUI instance;
 
     private JFrame frame;
     private CardLayout cardLayout;
@@ -43,7 +45,15 @@ public class ParentalControlsUI {
     private JTextField slotField;
     private JButton reviveButton;
 
+    /**
+     * Constructor for ParentalControlsUI.
+     * We do NOT enforce time restrictions here, because the user wants
+     * to call it from other classes at specific points in the game.
+     */
     public ParentalControlsUI() {
+        // Keep a static reference to this instance
+        instance = this;
+
         // Load JSON data into the model using the static factory method.
         parentalControls = ParentalControls.loadInstance();
 
@@ -63,46 +73,58 @@ public class ParentalControlsUI {
         frame.setSize(600, 400);
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
-
-        // Enforce playtime restrictions upon startup.
-        if (!isWithinAllowedTime()) {
-            JOptionPane.showMessageDialog(
-                SwingUtilities.getWindowAncestor(mainPanel),
-                "Your allowed play time has expired. Please log in to Parental Controls to adjust settings.",
-                "Play Time Restricted",
-                JOptionPane.WARNING_MESSAGE
-            );
-            
-            // Then switch to the login screen
-            SwingUtilities.invokeLater(() -> {
-                cardLayout.show(mainPanel, "PasswordScreen");
-            });
-        }
     }
 
     /**
-     * Checks if the current time is within the allowed play time.
-     * Expected format for allowedTime: "HH:MM-HH:MM" (e.g., "08:00-22:00")
+     * Static method to check if we're within allowed play time,
+     * using the latest data from the JSON file.
+     * 
+     * @return true if within allowed time OR if format is invalid (default allow)
      */
-    public boolean isWithinAllowedTime() {
-        String allowed = parentalControls.allowedPlayTime;
+    public static boolean isWithinAllowedTimeStatic() {
+        ParentalControls pc = ParentalControls.loadInstance();
+        if (!pc.playTimeRestrictionsEnabled) {
+            return true;
+        }
+        String allowed = pc.allowedPlayTime;
         try {
             String[] parts = allowed.split("-");
-            if (parts.length != 2) return true; // default allow if format is invalid
+            if (parts.length != 2) {
+                // If there's any format issue, default to allow
+                return true;
+            }
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm");
             LocalTime start = LocalTime.parse(parts[0], formatter);
-            LocalTime end = LocalTime.parse(parts[1], formatter);
-            LocalTime now = LocalTime.now();
+            LocalTime end   = LocalTime.parse(parts[1], formatter);
+            LocalTime now   = LocalTime.now();
 
             // If allowed period spans midnight:
             if (end.isBefore(start)) {
                 return !now.isBefore(start) || !now.isAfter(end);
             } else {
-                return (now.equals(start) || now.isAfter(start)) && (now.equals(end) || now.isBefore(end));
+                return (now.equals(start) || now.isAfter(start))
+                    && (now.equals(end)   || now.isBefore(end));
             }
         } catch (Exception e) {
-            // If any exception occurs, default to allow play
+            // If any exception occurs, default to allow
             return true;
+        }
+    }
+
+    /**
+     * Static method to enforce the playtime restriction from anywhere else in the game.
+     * If it's outside the allowed time, we pop up a warning and send the user to the password screen.
+     */
+    public static void checkAndEnforcePlayTimeRestriction() {
+        // If it's not within allowed time, show a popup and direct to the password screen
+        if (!isWithinAllowedTimeStatic()) {
+            JOptionPane.showMessageDialog(
+                null,
+                "Your allowed play time has expired. Please log in to Parental Controls to adjust settings. Closing game",
+                "Play Time Restricted",
+                JOptionPane.WARNING_MESSAGE
+            );
+            System.exit(0);
         }
     }
 
@@ -160,9 +182,9 @@ public class ParentalControlsUI {
         JPanel panel = new JPanel(new GridLayout(2, 2, 20, 20));
 
         JButton limitationsButton = new JButton("Limitations");
-        JButton statisticsButton = new JButton("Statistics");
-        JButton revivePetButton  = new JButton("Revive Pet");
-        JButton exitButton       = new JButton("Back to Main Menu");
+        JButton statisticsButton  = new JButton("Statistics");
+        JButton revivePetButton   = new JButton("Revive Pet");
+        JButton exitButton        = new JButton("Back to Main Menu");
 
         limitationsButton.addActionListener(e -> cardLayout.show(mainPanel, "Limitations"));
         statisticsButton.addActionListener(e  -> cardLayout.show(mainPanel, "Statistics"));
@@ -256,13 +278,17 @@ public class ParentalControlsUI {
         panel.add(saveLimitationsButton, gbc);
 
         saveLimitationsButton.addActionListener(e -> {
+            // Assign the selected values from the dropdowns to local variables
             boolean enabled = enableRestrictionsCheckbox.isSelected();
-            String startTime = (String) startTimeComboBox.getSelectedItem();
-            String endTime = (String) endTimeComboBox.getSelectedItem();
-            String combinedTime = startTime + "-" + endTime;
-
+            String selectedStartTime = (String) startTimeComboBox.getSelectedItem();
+            String selectedEndTime   = (String) endTimeComboBox.getSelectedItem();
+            
+            // Combine the start and end times into the allowedPlayTime variable
+            String combinedTime = selectedStartTime + "-" + selectedEndTime;
             parentalControls.playTimeRestrictionsEnabled = enabled;
             parentalControls.allowedPlayTime = combinedTime;
+            
+            // Save the updated values to file
             parentalControls.saveToFile();
 
             JOptionPane.showMessageDialog(

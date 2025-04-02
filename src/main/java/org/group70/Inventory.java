@@ -27,7 +27,7 @@ public class Inventory {
         // Add some starter items
         addItem(new Food("Basic Food", 0, 20), 5);
         addItem(new Food("Premium Food", 3, 40), 2);
-        addItem(new Food("Treat", 10, 10), 10);
+        addItem(new Food("Treat", 1, 10), 10);
 
         addItem(new Gift("Ball", 15), 3);
         addItem(new Gift("Plush Toy", 25), 2);

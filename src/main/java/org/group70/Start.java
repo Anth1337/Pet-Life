@@ -95,6 +95,7 @@ public class Start {
     }
 
     private void startNewGame() {
+        ParentalControlsUI.checkAndEnforcePlayTimeRestriction();
         String name = JOptionPane.showInputDialog(frame, "Enter your pet's name:");
         if (name == null || name.trim().isEmpty()) {
             return;
@@ -111,6 +112,7 @@ public class Start {
     }
 
     private void loadGame() {
+        ParentalControlsUI.checkAndEnforcePlayTimeRestriction();
         Object[] options = {"Save 1", "Save 2", "Save 3"};
         String selected = (String) JOptionPane.showInputDialog(
             frame,
