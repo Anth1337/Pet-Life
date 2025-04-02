@@ -23,11 +23,17 @@ public class PetSelecter extends JDialog {
     private JButton dogButton, catButton, dragonButton;
     private PetType petType = null;
 
+    /**
+    * Prompts the user to select a pet.
+    */
     public PetSelecter(JFrame parent) {
         super(parent, "Pet Life - Select Your Pet", true); // true = modal
         initialize();
     }
 
+    /**
+    * Initialize information about the pet
+    */
     private void initialize() {
         setSize(800, 600);
         setLayout(new BorderLayout());
@@ -91,6 +97,9 @@ public class PetSelecter extends JDialog {
         setLocationRelativeTo(null);
     }
 
+    /**
+    * Getter for pet type.
+    */
     public PetType getPetType() {
         return petType;
     }
