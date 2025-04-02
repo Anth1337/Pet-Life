@@ -218,7 +218,7 @@ public class Start {
         // Save button
         JButton saveButton = new JButton("Save Settings");
         saveButton.addActionListener(e -> {
-            settings.updateSettings(volumeSlider.getValue(), true, musicToggle.isSelected());
+            settings.updateSettings(volumeSlider.getValue(), musicToggle.isSelected());
             backgroundMusic.applySettings();
             settingsDialog.dispose();
         });

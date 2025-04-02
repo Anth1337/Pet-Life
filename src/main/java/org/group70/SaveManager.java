@@ -29,14 +29,14 @@ public class SaveManager {
         data.pet = pet;
         data.lastSaved = LocalDateTime.now().toString();
 
-        // Flatten inventory to simple map for serialization
+        // Inventory to simple map for serialization
         for (Map.Entry<Item, Integer> entry : inventory.getItems().entrySet()) {
             data.itemCounts.put(entry.getKey().toString(), entry.getValue());
         }
 
         String filename = "save" + slot + ".json";
         File file = new File(SAVE_DIR + filename);
-        file.getParentFile().mkdirs(); // Ensure directory exists
+        file.getParentFile().mkdirs(); 
 
         try (FileWriter writer = new FileWriter(file)) {
             gson.toJson(data, writer);
@@ -71,7 +71,7 @@ public class SaveManager {
                         }
                     }
                 }
-                data.pet.setInventory(inv);  // Reattach inventory to the pet
+                data.pet.setInventory(inv); 
             }
             return data;
             

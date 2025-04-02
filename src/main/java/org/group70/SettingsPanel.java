@@ -9,6 +9,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JSlider;
 import javax.swing.event.ChangeEvent;
+
 /**
  * @author Armin Hatamian
  */
@@ -16,7 +17,6 @@ public class SettingsPanel extends JPanel {
     private JLabel volumeLabel;
     private JLabel volumeValue;
     private JSlider volumeSlider;
-    private JCheckBox sfxCheckBox;
     private JCheckBox musicCheckBox;
     private JButton backButton;
     private Music music;
@@ -29,23 +29,20 @@ public class SettingsPanel extends JPanel {
         setLayout(null);
         setBackground(new Color(90, 90, 90));
 
-        sfxCheckBox = new JCheckBox("SFX", settings.isSfxOn());
-        sfxCheckBox.setBounds(150, 50, 100, 30);
-        sfxCheckBox.setBackground(new Color(90, 90, 90));
-        sfxCheckBox.setForeground(Color.WHITE);
-        sfxCheckBox.setFocusPainted(false);
-
         musicCheckBox = new JCheckBox("Music", settings.isMusicOn());
         musicCheckBox.setBounds(150, 100, 100, 30);
         musicCheckBox.setBackground(new Color(90, 90, 90));
         musicCheckBox.setForeground(Color.WHITE);
         musicCheckBox.setFocusPainted(false);
-        musicCheckBox.addActionListener(e -> {
+        musicCheckBox.addActionListener(new java.awt.event.ActionListener() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent event) {
             saveSettingsFromUI();
             if (musicCheckBox.isSelected()) {
                 music.startLoop();
             } else {
                 music.stop();
+            }
             }
         });
 
@@ -65,11 +62,14 @@ public class SettingsPanel extends JPanel {
         volumeValue.setForeground(Color.WHITE);
         volumeValue.setBounds(190, 230, 40, 20);
 
-        volumeSlider.addChangeListener((ChangeEvent e) -> {
+        volumeSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+            @Override
+            public void stateChanged(ChangeEvent event) {
             int vol = volumeSlider.getValue();
             volumeValue.setText(String.valueOf(vol));
             music.setVolume(vol);
             saveSettingsFromUI();
+            }
         });
 
         backButton = new JButton("Back");
@@ -78,13 +78,14 @@ public class SettingsPanel extends JPanel {
         backButton.setBackground(Color.DARK_GRAY);
         backButton.setForeground(Color.BLACK);
 
-        backButton.addActionListener(e -> {
-            saveSettingsFromUI();     // Save one last time
-            music.refresh();          // Apply saved changes
-            // If you're switching panels, call main menu or screen change here
+        backButton.addActionListener(new java.awt.event.ActionListener() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+            saveSettingsFromUI();
+            music.refresh();
+            }
         });
 
-        add(sfxCheckBox);
         add(musicCheckBox);
         add(volumeLabel);
         add(volumeSlider);
@@ -95,7 +96,6 @@ public class SettingsPanel extends JPanel {
     private void saveSettingsFromUI() {
         settings.updateSettings(
                 volumeSlider.getValue(),
-                sfxCheckBox.isSelected(),
                 musicCheckBox.isSelected()
         );
 

@@ -25,7 +25,7 @@ public class Music {
      * initialize the music.
      */
     public Music() {
-        settings = new Settings(new File("src\\main\\java\\org\\group70\\JsonFiles\\settings.json")); // reload
+        settings = new Settings(new File("src\\main\\java\\org\\group70\\JsonFiles\\settings.json")); 
         initializeMusic();
     }
 
@@ -34,7 +34,7 @@ public class Music {
      */
     private void initializeMusic() {
         try {
-            File musicFile = new File("src\\main\\java\\org\\group70\\game_theme.wav"); // or your path
+            File musicFile = new File("src/main/java/org/group70/game_theme.wav");
             AudioInputStream audioStream = AudioSystem.getAudioInputStream(musicFile);
             musicClip = AudioSystem.getClip();
             musicClip.open(audioStream);
@@ -43,10 +43,10 @@ public class Music {
                 volumeControl = (FloatControl) musicClip.getControl(FloatControl.Type.MASTER_GAIN);
             }
 
-            applySettings(); // ✅ call it AFTER everything is ready
+            applySettings(); 
 
         } catch (Exception e) {
-            System.err.println("Error loading music file: " + e.getMessage());
+            System.out.println("Error loading music file: " + e.getMessage());
         }
     }
 
@@ -54,9 +54,9 @@ public class Music {
      * Where the music settings are applied.
      */
     public void applySettings() {
-        settings = new Settings(new File("src\\main\\java\\org\\group70\\JsonFiles\\settings.json")); // reload
+        settings = new Settings(new File("src\\main\\java\\org\\group70\\JsonFiles\\settings.json")); 
 
-        setVolume(settings.volume); // always adjust volume
+        setVolume(settings.volume); 
 
         if (settings.isMusicOn()) {
             if (!isPlaying) {

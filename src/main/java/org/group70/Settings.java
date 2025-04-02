@@ -16,11 +16,9 @@ import com.google.gson.JsonObject;
  *     player can adjust the volume of sounds in the game.
  * </p>
  */
-
 public class Settings {
 
     public int volume;
-    public boolean sfx;
     public boolean music;
 
     private static final Gson gson = new Gson();
@@ -32,7 +30,6 @@ public class Settings {
     public Settings() {
         // The default setting values for Pet Life Game
         this.volume = 70;
-        this.sfx = true;
         this.music = true;
     }
 
@@ -41,15 +38,13 @@ public class Settings {
      * their own settings set previously. Also includes error handling.
      * @param file The file storing the settings information.
      */
-    public Settings (File file) {
+    public Settings(File file) {
         try (FileReader reader = new FileReader(file)) {
             JsonObject root = gson.fromJson(reader, JsonObject.class);
             JsonObject audio = root.getAsJsonObject("audioSettings");
 
             this.volume = audio.get("volume").getAsInt();
-            this.sfx = audio.get("sfxButton").getAsBoolean();
             this.music = audio.get("music").getAsBoolean();
-
         } catch (IOException | NullPointerException e) {
             new Settings();
         }
@@ -58,21 +53,16 @@ public class Settings {
     /**
      * Updates the user's settings as requested and stores them in a file.
      * @param volume The game's volume.
-     * @param sfxButton If sfx are on or not.
      * @param music If music is on or not.
      */
-    public void updateSettings(int volume, boolean sfxButton, boolean music) {
+    public void updateSettings(int volume, boolean music) {
         this.volume = volume;
-        this.sfx = sfxButton;
         this.music = music;
         saveToFile();
     }
 
     public boolean isMusicOn() {
         return music;
-    }
-    public boolean isSfxOn() {
-        return sfx;
     }
 
     /**
@@ -82,7 +72,6 @@ public class Settings {
         JsonObject audio = new JsonObject();
         audio.addProperty("volume", this.volume);
         audio.addProperty("music", this.music);
-        audio.addProperty("sfxButton", this.sfx);
 
         JsonObject root = new JsonObject();
         root.add("audioSettings", audio);
