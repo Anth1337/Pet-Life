@@ -34,7 +34,7 @@ All code is stored in the path 'src/main/java/org/group70/jsonfiles/'. Game info
 ### Settings Panel:
 - Toggle on and off background music
 - Adjust game volume
-- Settings are saved automatically to `settings.json`
+- Settings are saved using a save button to `settings.json` in the panel
 
 ## Passwords & Account Info
 - **Parental Controls default password:** `password`
