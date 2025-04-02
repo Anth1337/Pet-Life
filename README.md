@@ -7,29 +7,19 @@ Our game includes an arcade with three games, a save/load system, background mus
 
 ## Required Libraries & Tools
 - **Java Development Kit (JDK) 17+**
-- **Gson 2.10.1** — for reading/writing JSON files (`settings.json`, `parentalControls.json`, etc.)
+- **Gson 2.10.1** — for reading/writing JSON files (`settings.json`, `parentalControls.json`, `save1.json`, `save2.json`, `save3.json`)
 - **Swing** (built into Java) — for GUI development
 
-## Building the Software (from source)
-1. Make sure Java is installed:
-    
-    java -version
-    javac -version
-
-2. Install Gson:
-    - Download `gson-2.10.1.jar` from [https://github.com/google/gson](https://github.com/google/gson)
-    - Place it in a `libs/` folder in your project root
-    
-3. From your root directory, compile:
-    
-    javac -cp ".:libs/gson-2.10.1.jar" src/main/java/org/group70/*.java
+## Building the Software (from source):
+ EMPTY
     
 
 ## Running the Compiled Software
 
-java -cp ".:libs/gson-2.10.1.jar:src/main/java" org.group70.Main
+EMPTY
 
-This will open the main game window and start background music.
+## File Formatting
+All code is stored in the path 'src/main/java/org/group70/jsonfiles/'. Game information is stored in parental.json and settings.json while the saves are stored in save1.json, save2.json, and save3.json. Music for the game is stored at 'src/main/java/org/group70/game_theme.wav'.
 
 ## User Guide
 ### Main Menu Options:
@@ -42,10 +32,10 @@ This will open the main game window and start background music.
 ### Settings Panel:
 - Toggle on and off background music
 - Adjust game volume
-- Settings are saved automatically to `settings.json`
+- Settings are saved using a save button to `settings.json` in the panel
 
 ## Passwords & Account Info
-- **Parental Controls default password:** `Password`
+- **Parental Controls default password:** `password`
 
 ## Accessing Parental Controls
 - Navigate from Main Menu → Parental Controls
@@ -57,9 +47,24 @@ This will open the main game window and start background music.
 - There is three different save slots for this game.
 - Each one has it's own JSON file called `save1.json` , `save2.json` and `save3.json`
 
+## Keybinds
+- S to put the pet to sleep
+- F to feed the pet
+- G to give a gift to the pet
+- V to take the pet to the vet
+- P to play with the pet
+- E to Exercise with your pet
+- A to go to the arcade
+- Ctrl + P to pause the game
+- Ctrl + S to save the game
+- ESC to go to the main menu
 
-## Helpful Notes
-- All settings and data files are stored in the same folder as the `.java` files or in a structured `assets/` folder if we used it
-- Music file `game_theme.wav` should be placed next to `Music.java` for simplicity
-- Easy to customize and extend upon since designed using modular OOP principles
 
+## Image Sources
+https://www.dreamstime.com/illustration/cartoon-stone-texture.html
+https://www.vecteezy.com/free-vector/food-bowl-icon
+https://www.rawpixel.com/search/bomb%20cartoon?page=1&path=_topics&sort=curated
+https://www.flaticon.com/free-icon/gift_6664427
+
+## Music Source
+https://www.youtube.com/watch?v=HUCjaaQR6cs 

@@ -32,16 +32,19 @@ public class Start {
     private JFrame frame;
     private static Music backgroundMusic;
     private Settings settings;
-    private PetSelecter selectPet;
+    private PetSelector selectPet;
     private PetType type;
 
     /**
      * Constructor that initializes the game components.
      */
     public Start() {
-        // Load or create settings
-        File settingsFile = new File("src/main/java/org/group70/JsonFiles/settings.json");
-        settings = settingsFile.exists() ? new Settings(settingsFile) : new Settings();        
+        File settingsFile = new File("src\\main\\java\\org\\group70\\JsonFiles\\settings.json");
+        if (settingsFile.exists()) {
+            settings = new Settings(settingsFile);
+        } else {
+            settings = new Settings();
+        }
         createMainMenu();
     }
 
@@ -54,19 +57,16 @@ public class Start {
         frame.setSize(600, 400);
         frame.setLocationRelativeTo(null);
 
-        // Create main panel with vertical box layout
         JPanel mainPanel = new JPanel();
         mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
         mainPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
-        // Add title label
         JLabel titleLabel = new JLabel("Pet Life");
         titleLabel.setFont(new Font("Arial", Font.BOLD, 36));
         titleLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         mainPanel.add(titleLabel);
         mainPanel.add(Box.createRigidArea(new Dimension(0, 40)));
 
-        //Add Developer Title
         JPanel bottomPanel = new JPanel();
         bottomPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
         JLabel DeveloperLabel = new JLabel("Created by Team 70: Anthony, Campbell, Marcu, Ian, Armin CS2212 Winter 2025");
@@ -74,18 +74,20 @@ public class Start {
         bottomPanel.add(DeveloperLabel);
         frame.add(bottomPanel, BorderLayout.SOUTH);
 
-        // Create buttons
-        addMenuButton(mainPanel, "New Game", this::startNewGame);
-        addMenuButton(mainPanel, "Load Game", this::loadGame);
-        addMenuButton(mainPanel, "Tutorial", this::showTutorial);
-        addMenuButton(mainPanel, "Parental Controls", this::showParentalControls);
-        addMenuButton(mainPanel, "Settings", this::showSettings);
-        addMenuButton(mainPanel, "Exit", () -> System.exit(0));
+        addMenuButton(mainPanel,"New Game", this::startNewGame);
+        addMenuButton(mainPanel,"Load Game", this::loadGame);
+        addMenuButton(mainPanel,"Tutorial", this::showTutorial);
+        addMenuButton(mainPanel,"Parental Controls", this::showParentalControls);
+        addMenuButton(mainPanel,"Settings", this::showSettings);
+        addMenuButton(mainPanel,"Exit", () -> System.exit(0));
 
         frame.add(mainPanel);
         frame.setVisible(true);
     }
 
+    /**
+    * Adds a menu button
+    */
     private void addMenuButton(JPanel panel, String text, Runnable action) {
         JButton button = new JButton(text);
         button.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -96,12 +98,15 @@ public class Start {
         panel.add(Box.createRigidArea(new Dimension(0, 10)));
     }
 
+    /**
+    * The logic for starting a new game from the start menu.
+    */
     private void startNewGame() {
         ParentalControlsUI.checkAndEnforcePlayTimeRestriction();
         String name = JOptionPane.showInputDialog(frame, "Enter your pet's name:");
         if (name == null || name.trim().isEmpty()) return;
     
-        PetSelecter selectPet = new PetSelecter(frame);
+        PetSelector selectPet = new PetSelector(frame);
         selectPet.setVisible(true);
         type = selectPet.getPetType();
     
@@ -130,6 +135,9 @@ public class Start {
         }
     }
     
+    /**
+    * Popup for loading a game.
+    */
     private void loadGame() {
         ParentalControlsUI.checkAndEnforcePlayTimeRestriction();
         Object[] options = {"Save 1", "Save 2", "Save 3"};
@@ -156,6 +164,9 @@ public class Start {
         }
     }
     
+    /**
+    * The tutorial screen.
+    */
     private void showTutorial() {
         JOptionPane.showMessageDialog(frame,
             """
@@ -193,11 +204,17 @@ public class Start {
         );
     }
 
+    /**
+    * The logic to load the parental controls.
+    */
     private void showParentalControls() {
         ParentalControlsUI cotnrols = new ParentalControlsUI();
         frame.dispose();
     }
 
+    /**
+    * The logic to load the settings.
+    */
     private void showSettings() {
         JDialog settingsDialog = new JDialog(frame, "Settings", true);
         settingsDialog.setSize(300, 200);
@@ -206,16 +223,13 @@ public class Start {
         JPanel settingsPanel = new JPanel(new GridLayout(3, 1, 10, 10));
         settingsPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
-        // Volume slider
         JSlider volumeSlider = new JSlider(0, 100, settings.volume);
         volumeSlider.setMajorTickSpacing(20);
         volumeSlider.setPaintTicks(true);
         volumeSlider.setPaintLabels(true);
         
-        // Music toggle
         JCheckBox musicToggle = new JCheckBox("Background Music", settings.music);
         
-        // Save button
         JButton saveButton = new JButton("Save Settings");
         saveButton.addActionListener(e -> {
             settings.updateSettings(volumeSlider.getValue(), musicToggle.isSelected());
@@ -231,22 +245,20 @@ public class Start {
         settingsDialog.add(settingsPanel);
         settingsDialog.setVisible(true);
     }
+
     /**
      * Main method to start the game.
      * @param args Command line arguments (not used)
      */
     public static void main(String[] args) {
         ParentalControls.updateSessionCount();
-        // Set look and feel to system default
         try {
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
         } catch (Exception e) {
             e.printStackTrace();
         }
-        // Initialize background music
         backgroundMusic = new Music();
 
-        // Start the game on the Event Dispatch Thread
         SwingUtilities.invokeLater(() -> {
             new Start();
         });

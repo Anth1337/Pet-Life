@@ -227,7 +227,7 @@ public class Pet {
         if (health > maxHealth) health = maxHealth;
         
         // Decrease score when visiting vet
-        score -= 100;
+        score -= 500;
     }
 
     /**

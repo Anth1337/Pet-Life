@@ -18,7 +18,7 @@ import javax.swing.SwingConstants;
  * @author Marcu Andriuca
  */
 
-public class PetSelecter extends JDialog {
+public class PetSelector extends JDialog {
 
     private JButton dogButton, catButton, dragonButton;
     private PetType petType = null;
@@ -26,7 +26,7 @@ public class PetSelecter extends JDialog {
     /**
     * Prompts the user to select a pet.
     */
-    public PetSelecter(JFrame parent) {
+    public PetSelector(JFrame parent) {
         super(parent, "Pet Life - Select Your Pet", true); // true = modal
         initialize();
     }
