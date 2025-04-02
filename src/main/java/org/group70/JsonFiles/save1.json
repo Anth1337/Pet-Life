@@ -1,0 +1,1 @@
+{"pet":{"name":"TestPet","health":100,"maxHealth":100,"sleep":100,"maxSleep":100,"sleepDecayRate":0.0,"sleepAvailable":false,"hunger":100,"maxHunger":100,"hungerDecayRate":0.0,"happiness":100,"maxHappiness":100,"happinessDecayRate":0.0,"state":"NORMAL","vetAvailable":false,"playAvailable":false,"score":0},"inventory":{},"lastSaved":"2025-04-01T18:00:00"}

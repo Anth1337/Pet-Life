@@ -23,7 +23,7 @@ public class Settings {
     public boolean music;
 
     private static final Gson gson = new Gson();
-    private static final String SETTINGS_FILE_PATH = "src\\main\\java\\settings.json";
+    private static final String SETTINGS_FILE_PATH = "src\\main\\java\\org\\group70\\JsonFiles\\settings.json";
 
     /**
      * Default Constructor.

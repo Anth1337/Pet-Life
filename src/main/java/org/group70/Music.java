@@ -24,7 +24,7 @@ public class Music {
      * initialize the music.
      */
     public Music() {
-        settings = new Settings(new File("src\\main\\java\\settings.json")); // reload
+        settings = new Settings(new File("src\\main\\java\\org\\group70\\JsonFiles\\settings.json")); // reload
         initializeMusic();
     }
 
@@ -53,7 +53,7 @@ public class Music {
      * Where the music settings are applied.
      */
     public void applySettings() {
-        settings = new Settings(new File("src\\main\\java\\settings.json")); // reload
+        settings = new Settings(new File("src\\main\\java\\org\\group70\\JsonFiles\\settings.json")); // reload
 
         setVolume(settings.volume); // always adjust volume
 
