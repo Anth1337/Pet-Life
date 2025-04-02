@@ -13,6 +13,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
 /**
+ * @author Armin Hatamian
  * <p>
  *     This class acts as a manager for the different save files.
  * </p>
