@@ -7,22 +7,11 @@ Our game includes an arcade with three games, a save/load system, background mus
 
 ## Required Libraries & Tools
 - **Java Development Kit (JDK) 17+**
-- **Gson 2.10.1** — for reading/writing JSON files (`settings.json`, `parentalControls.json`, etc.)
+- **Gson 2.10.1** — for reading/writing JSON files (`settings.json`, `parentalControls.json`, `save1.json`, `save2.json`, `save3.json`)
 - **Swing** (built into Java) — for GUI development
 
-## Building the Software (from source)
-1. Make sure Java is installed:
-    
-    java -version
-    javac -version
-
-2. Install Gson:
-    - Download `gson-2.10.1.jar` from [https://github.com/google/gson](https://github.com/google/gson)
-    - Place it in a `libs/` folder in your project root
-    
-3. From your root directory, compile:
-    
-    javac -cp ".:libs/gson-2.10.1.jar" src/main/java/org/group70/*.java
+## Building the Software (from source):
+ EMPTY
     
 
 ## Running the Compiled Software
@@ -45,7 +34,7 @@ This will open the main game window and start background music.
 - Settings are saved automatically to `settings.json`
 
 ## Passwords & Account Info
-- **Parental Controls default password:** `Password`
+- **Parental Controls default password:** `password`
 
 ## Accessing Parental Controls
 - Navigate from Main Menu → Parental Controls
@@ -56,6 +45,9 @@ This will open the main game window and start background music.
 ## Save slots
 - There is three different save slots for this game.
 - Each one has it's own JSON file called `save1.json` , `save2.json` and `save3.json`
+
+## Keybinds
+- 
 
 
 ## Helpful Notes
