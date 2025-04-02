@@ -378,13 +378,9 @@ public class MainMenu extends JFrame implements KeyListener {
                 case SLEEPING:
                     // Increase sleep while sleeping
                     pet.setSleep(Math.min(pet.getMaxSleep(), pet.getSleep() + 5));
-                    // Only wake up if sleep is maxed AND it's been at least 5 seconds
-                    if (pet.getSleep() >= pet.getMaxSleep()) {
-                        // Don't automatically wake up - let the player wake up the pet manually
-                        // or let them stay asleep to maintain max sleep
-                        // pet.setState(Pet.PetState.NORMAL);
-                        // JOptionPane.showMessageDialog(this, pet.getName() + " has woken up!");
-                    }
+                    // Decay other stats while sleeping
+                    pet.setHunger(Math.max(0, (int)(pet.getHunger() - pet.getType().getHungerDecayRate())));
+                    pet.setHappiness(Math.max(0, (int)(pet.getHappiness() - pet.getType().getHappinessDecayRate())));
                     break;
                 case HUNGRY:
                     // Increased happiness decay and health loss while hungry
@@ -407,11 +403,9 @@ public class MainMenu extends JFrame implements KeyListener {
                     break;
                 case NORMAL:
                     // Normal stat decay
-                    if (pet.getState() != Pet.PetState.SLEEPING) {
-                        pet.setSleep(Math.max(0, (int)(pet.getSleep() - pet.getType().getSleepDecayRate())));
-                        pet.setHunger(Math.max(0, (int)(pet.getHunger() - pet.getType().getHungerDecayRate())));
-                        pet.setHappiness(Math.max(0, (int)(pet.getHappiness() - pet.getType().getHappinessDecayRate())));
-                    }
+                    pet.setSleep(Math.max(0, (int)(pet.getSleep() - pet.getType().getSleepDecayRate())));
+                    pet.setHunger(Math.max(0, (int)(pet.getHunger() - pet.getType().getHungerDecayRate())));
+                    pet.setHappiness(Math.max(0, (int)(pet.getHappiness() - pet.getType().getHappinessDecayRate())));
                     break;
             }
         }
