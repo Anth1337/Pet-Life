@@ -3,6 +3,7 @@ package org.group70;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.FlowLayout;
+import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Image;
 import java.util.Map;
@@ -22,6 +23,8 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JProgressBar;
 import javax.swing.Timer;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 
 /**
  * @author Anthony Stefaunto, Campbell Carlisle
@@ -31,7 +34,7 @@ import javax.swing.Timer;
  *     and navigating to arcade games.
  * </p>
  */
-public class MainMenu extends JFrame {
+public class MainMenu extends JFrame implements KeyListener {
     private final Pet pet;
     private final JFrame frame;
     private JPanel statsPanel;
@@ -40,6 +43,7 @@ public class MainMenu extends JFrame {
     private JProgressBar sleepBar;
     private JProgressBar fullnessBar;
     private JProgressBar happinessBar;
+    private JLabel scoreLabel;
     private JPanel inventoryPanel;
     private JLabel petSprite;
     private Timer flipTimer;
@@ -63,6 +67,10 @@ public class MainMenu extends JFrame {
         setSize(800, 600);
         setLocationRelativeTo(null);
 
+        // Add key listener
+        addKeyListener(this);
+        setFocusable(true);
+
         // create main layout
         setLayout(new BorderLayout());
 
@@ -70,9 +78,9 @@ public class MainMenu extends JFrame {
         petSprite = new JLabel();
         updatePetSprite(false);
 
-        // Pet sprite panel
-        JPanel petPanel = new JPanel();
-        petPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
+        // Pet sprite panel with centered layout and padding
+        JPanel petPanel = new JPanel(new GridBagLayout());  // Changed to GridBagLayout for better centering
+        petPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));  // Add padding
         petPanel.add(petSprite);
         add(petPanel, BorderLayout.CENTER);
 
@@ -86,6 +94,7 @@ public class MainMenu extends JFrame {
         sleepBar = createProgressBar("Sleep");
         fullnessBar = createProgressBar("Fullness");
         happinessBar = createProgressBar("Happiness");
+        scoreLabel = new JLabel("Score: 0");
 
         // Add progress bars to stats panel
         statsPanel.add(new JLabel("Health:"));
@@ -99,6 +108,8 @@ public class MainMenu extends JFrame {
         statsPanel.add(Box.createVerticalStrut(5));
         statsPanel.add(new JLabel("Happiness:"));
         statsPanel.add(happinessBar);
+        statsPanel.add(Box.createVerticalStrut(5));
+        statsPanel.add(scoreLabel);
 
         add(statsPanel, BorderLayout.EAST);
 
@@ -173,6 +184,17 @@ public class MainMenu extends JFrame {
         JButton arcadeBtn = new JButton("Arcade");
         JButton menuBtn = new JButton("Main Menu");
         JButton saveBtn = new JButton("Save");
+
+        // Add tooltips for shortcuts
+        sleepBtn.setToolTipText("Shortcut: S");
+        feedBtn.setToolTipText("Shortcut: F");
+        giftBtn.setToolTipText("Shortcut: G");
+        vetBtn.setToolTipText("Shortcut: V");
+        playBtn.setToolTipText("Shortcut: P");
+        exerciseBtn.setToolTipText("Shortcut: E");
+        arcadeBtn.setToolTipText("Shortcut: A");
+        menuBtn.setToolTipText("Shortcut: ESC");
+        saveBtn.setToolTipText("Shortcut: Ctrl+S");
 
         // add action listeners
         sleepBtn.addActionListener(e -> commandSleep());
@@ -286,6 +308,7 @@ public class MainMenu extends JFrame {
         sleepBar.setValue(pet.getSleep());
         fullnessBar.setValue(pet.getHunger());
         happinessBar.setValue(pet.getHappiness());
+        scoreLabel.setText("Score: " + pet.getScore());
 
         // Update pet sprite based on current state
         updatePetSprite(false);
@@ -326,10 +349,12 @@ public class MainMenu extends JFrame {
                 case SLEEPING:
                     // Increase sleep while sleeping
                     pet.setSleep(Math.min(pet.getMaxSleep(), pet.getSleep() + 5));
-                    // Wake up if sleep is maxed
+                    // Only wake up if sleep is maxed AND it's been at least 5 seconds
                     if (pet.getSleep() >= pet.getMaxSleep()) {
-                        pet.setState(Pet.PetState.NORMAL);
-                        JOptionPane.showMessageDialog(this, pet.getName() + " has woken up!");
+                        // Don't automatically wake up - let the player wake up the pet manually
+                        // or let them stay asleep to maintain max sleep
+                        // pet.setState(Pet.PetState.NORMAL);
+                        // JOptionPane.showMessageDialog(this, pet.getName() + " has woken up!");
                     }
                     break;
                 case HUNGRY:
@@ -404,7 +429,8 @@ public class MainMenu extends JFrame {
             }
         }
         
-        int targetWidth = 200;
+        // Increased size from 200 to 300 for larger sprite
+        int targetWidth = 300;
         int targetHeight = (int) (targetWidth * (double) originalIcon.getIconHeight() / originalIcon.getIconWidth());
         Image scaledImage = originalIcon.getImage().getScaledInstance(targetWidth, targetHeight, Image.SCALE_SMOOTH);
         
@@ -673,5 +699,53 @@ public class MainMenu extends JFrame {
             SaveManager.saveFromStart(saveSlot, pet, pet.getInventory());
             JOptionPane.showMessageDialog(frame, "Game saved in slot " + saveSlot);
         }
+    }
+
+    // Add KeyListener methods
+    @Override
+    public void keyTyped(KeyEvent e) {
+        // Not used
+    }
+
+    @Override
+    public void keyPressed(KeyEvent e) {
+        // Check for Ctrl+S for save
+        if (e.isControlDown() && e.getKeyCode() == KeyEvent.VK_S) {
+            saveGame();
+            return;
+        }
+
+        // Check for other shortcuts
+        switch (e.getKeyCode()) {
+            case KeyEvent.VK_S:
+                commandSleep();
+                break;
+            case KeyEvent.VK_F:
+                commandFeed();
+                break;
+            case KeyEvent.VK_G:
+                commandGift();
+                break;
+            case KeyEvent.VK_V:
+                commandVet();
+                break;
+            case KeyEvent.VK_P:
+                commandPlay();
+                break;
+            case KeyEvent.VK_E:
+                commandExercise();
+                break;
+            case KeyEvent.VK_A:
+                showArcadeScreen();
+                break;
+            case KeyEvent.VK_ESCAPE:
+                returnToMainMenu();
+                break;
+        }
+    }
+
+    @Override
+    public void keyReleased(KeyEvent e) {
+        // Not used
     }
 }

@@ -122,13 +122,17 @@ public class TwentyOne implements ArcadeController {
             if (dealerTotal > 21 || playerTotal > dealerTotal) {
                 resultLabel.setText("You win!");
                 // Add double the bet item
-                pet.getInventory().addItem(betItem, 2);
-                JOptionPane.showMessageDialog(gameFrame, "You won double your bet!");
+                if (betItem != null) {
+                    pet.getInventory().addItem(betItem, 2);
+                    JOptionPane.showMessageDialog(gameFrame, "You won double your bet!");
+                }
             } else if (playerTotal == dealerTotal) {
                 resultLabel.setText("Push! It's a tie!");
                 // Return the original bet
-                pet.getInventory().addItem(betItem, 1);
-                JOptionPane.showMessageDialog(gameFrame, "Your bet has been returned!");
+                if (betItem != null) {
+                    pet.getInventory().addItem(betItem, 1);
+                    JOptionPane.showMessageDialog(gameFrame, "Your bet has been returned!");
+                }
             } else {
                 resultLabel.setText("Dealer wins!");
                 JOptionPane.showMessageDialog(gameFrame, "You lost your bet!");

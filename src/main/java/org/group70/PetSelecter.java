@@ -50,7 +50,7 @@ public class PetSelecter extends JDialog {
             petType = PetType.DOG;
             dispose();
         });
-        JLabel dogLabel = new JLabel("TODO: Add stats for the pet", SwingConstants.CENTER);
+        JLabel dogLabel = new JLabel("<html><div style='width: 180px; text-align: center;'>A loyal companion with balanced stats!</div></html>", SwingConstants.CENTER);
         dogPanel.add(dogButton, BorderLayout.CENTER);
         dogPanel.add(dogLabel, BorderLayout.SOUTH);
 
@@ -63,7 +63,7 @@ public class PetSelecter extends JDialog {
             petType = PetType.CAT;
             dispose();
         });
-        JLabel catLabel = new JLabel("TODO: Add stats for the pet", SwingConstants.CENTER);
+        JLabel catLabel = new JLabel("<html><div style='width: 180px; text-align: center;'>A low-maintenance, yet engaging companion!</div></html>", SwingConstants.CENTER);
         catPanel.add(catButton, BorderLayout.CENTER);
         catPanel.add(catLabel, BorderLayout.SOUTH);
 
@@ -76,7 +76,7 @@ public class PetSelecter extends JDialog {
             petType = PetType.DRAGON;
             dispose();
         });
-        JLabel dragonLabel = new JLabel("TODO: Add stats for the pet", SwingConstants.CENTER);
+        JLabel dragonLabel = new JLabel("<html><div style='width: 180px; text-align: center;'>Ideal for experienced players who can handle a powerful, yet high-maintenance pet!</div></html>", SwingConstants.CENTER);
         dragonPanel.add(dragonButton, BorderLayout.CENTER);
         dragonPanel.add(dragonLabel, BorderLayout.SOUTH);
 

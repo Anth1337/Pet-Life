@@ -194,8 +194,10 @@ public class DiceGame implements ArcadeController {
                 if (playerWins >= ROUNDS_TO_WIN) {
                     resultLabel.setText("Congratulations! You've won the game!");
                     // Add double the bet item
-                    pet.getInventory().addItem(betItem, 2);
-                    JOptionPane.showMessageDialog(gameFrame, "You won double your bet!");
+                    if (betItem != null) {
+                        pet.getInventory().addItem(betItem, 2);
+                        JOptionPane.showMessageDialog(gameFrame, "You won double your bet!");
+                    }
                 } else {
                     resultLabel.setText("Game Over! Dealer wins the game!");
                     JOptionPane.showMessageDialog(gameFrame, "You lost your bet!");
