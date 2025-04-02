@@ -2,15 +2,17 @@ package org.group70;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.awt.GridBagLayout;
+import java.awt.GridLayout;
 import java.awt.Image;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 
 public class PetSelecter extends JDialog {
 
@@ -26,7 +28,7 @@ public class PetSelecter extends JDialog {
         setSize(800, 600);
         setLayout(new BorderLayout());
 
-        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 40, 40));
+        JPanel buttonPanel = new JPanel(new GridLayout(1, 3, 40, 10));
 
         ImageIcon dogIcon = new ImageIcon(new ImageIcon("src/main/java/org/group70/Textures/dog_normal.png")
                 .getImage().getScaledInstance(100, 80, Image.SCALE_SMOOTH));
@@ -35,36 +37,48 @@ public class PetSelecter extends JDialog {
         ImageIcon dragonIcon = new ImageIcon(new ImageIcon("src/main/java/org/group70/Textures/dragon_normal.png")
                 .getImage().getScaledInstance(100, 80, Image.SCALE_SMOOTH));
 
+        // Create Dog panel
+        JPanel dogPanel = new JPanel(new BorderLayout());
         dogButton = new JButton("Dog", dogIcon);
-        catButton = new JButton("Cat", catIcon);
-        dragonButton = new JButton("Dragon", dragonIcon);
-
         dogButton.setPreferredSize(new Dimension(200, 200));
-        catButton.setPreferredSize(new Dimension(200, 200));
-        dragonButton.setPreferredSize(new Dimension(200, 200));
-
         dogButton.setFocusable(false);
-        catButton.setFocusable(false);
-        dragonButton.setFocusable(false);
-
         dogButton.addActionListener(e -> {
             petType = PetType.DOG;
             dispose();
         });
+        JLabel dogLabel = new JLabel("TODO: Add stats for the pet", SwingConstants.CENTER);
+        dogPanel.add(dogButton, BorderLayout.CENTER);
+        dogPanel.add(dogLabel, BorderLayout.SOUTH);
 
+        // Create Cat panel
+        JPanel catPanel = new JPanel(new BorderLayout());
+        catButton = new JButton("Cat", catIcon);
+        catButton.setPreferredSize(new Dimension(200, 200));
+        catButton.setFocusable(false);
         catButton.addActionListener(e -> {
             petType = PetType.CAT;
             dispose();
         });
+        JLabel catLabel = new JLabel("TODO: Add stats for the pet", SwingConstants.CENTER);
+        catPanel.add(catButton, BorderLayout.CENTER);
+        catPanel.add(catLabel, BorderLayout.SOUTH);
 
+        // Create Dragon panel
+        JPanel dragonPanel = new JPanel(new BorderLayout());
+        dragonButton = new JButton("Dragon", dragonIcon);
+        dragonButton.setPreferredSize(new Dimension(200, 200));
+        dragonButton.setFocusable(false);
         dragonButton.addActionListener(e -> {
             petType = PetType.DRAGON;
             dispose();
         });
+        JLabel dragonLabel = new JLabel("TODO: Add stats for the pet", SwingConstants.CENTER);
+        dragonPanel.add(dragonButton, BorderLayout.CENTER);
+        dragonPanel.add(dragonLabel, BorderLayout.SOUTH);
 
-        buttonPanel.add(dogButton);
-        buttonPanel.add(catButton);
-        buttonPanel.add(dragonButton);
+        buttonPanel.add(dogPanel);
+        buttonPanel.add(catPanel);
+        buttonPanel.add(dragonPanel);
 
         JPanel wrapperPanel = new JPanel(new GridBagLayout());
         wrapperPanel.add(buttonPanel);
