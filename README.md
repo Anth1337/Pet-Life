@@ -20,6 +20,9 @@ java -cp ".:libs/gson-2.10.1.jar:src/main/java" org.group70.Main
 
 This will open the main game window and start background music.
 
+## File Formatting
+All code is stored in the path 'src/main/java/org/group70/jsonfiles/'. Game information is stored in parental.json and settings.json while the saves are stored in save1.json, save2.json, and save3.json. Music for the game is stored at 'src/main/java/org/group70/game_theme.wav'.
+
 ## User Guide
 ### Main Menu Options:
 - **New Game**: Start a new pet profile
@@ -47,7 +50,16 @@ This will open the main game window and start background music.
 - Each one has it's own JSON file called `save1.json` , `save2.json` and `save3.json`
 
 ## Keybinds
-- 
+- S to put the pet to sleep
+- F to feed the pet
+- G to give a gift to the pet
+- V to take the pet to the vet
+- P to play with the pet
+- E to Exercise with your pet
+- A to go to the arcade
+- Ctrl + P to pause the game
+- Ctrl + S to save the game
+- ESC to go to the main menu
 
 
 ## Helpful Notes
@@ -55,3 +67,8 @@ This will open the main game window and start background music.
 - Music file `game_theme.wav` should be placed next to `Music.java` for simplicity
 - Easy to customize and extend upon since designed using modular OOP principles
 
+## Image Sources
+https://www.dreamstime.com/illustration/cartoon-stone-texture.html
+https://www.vecteezy.com/free-vector/food-bowl-icon
+https://www.rawpixel.com/search/bomb%20cartoon?page=1&path=_topics&sort=curated
+https://www.flaticon.com/free-icon/gift_6664427
