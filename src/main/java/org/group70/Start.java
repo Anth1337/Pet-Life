@@ -98,20 +98,37 @@ public class Start {
     private void startNewGame() {
         ParentalControlsUI.checkAndEnforcePlayTimeRestriction();
         String name = JOptionPane.showInputDialog(frame, "Enter your pet's name:");
-        if (name == null || name.trim().isEmpty()) {
-            return;
-        }
+        if (name == null || name.trim().isEmpty()) return;
+    
         PetSelecter selectPet = new PetSelecter(frame);
-        selectPet.setVisible(true); // blocks until dialog is closed
+        selectPet.setVisible(true);
         type = selectPet.getPetType();
+    
         if (type != null) {
             Pet pet = new Pet(name, type);
-            saveGame();
-            MainMenu mainMenu = new MainMenu(pet);
+    
+            Object[] options = {"Save 1", "Save 2", "Save 3"};
+            String selected = (String) JOptionPane.showInputDialog(
+                frame,
+                "Choose a save slot to save your new game:",
+                "Save Game",
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                options,
+                options[0]
+            );
+    
+            if (selected != null) {
+                int saveSlot = Character.getNumericValue(selected.charAt(selected.length() - 1));
+                SaveManager.saveFromStart(saveSlot, pet, pet.getInventory());
+                JOptionPane.showMessageDialog(frame, "New game saved in slot " + saveSlot);
+            }
+    
+            new MainMenu(pet);
             frame.dispose();
         }
     }
-
+    
     private void loadGame() {
         ParentalControlsUI.checkAndEnforcePlayTimeRestriction();
         Object[] options = {"Save 1", "Save 2", "Save 3"};
@@ -124,33 +141,20 @@ public class Start {
             options,
             options[0]
         );
-
+    
         if (selected != null) {
             int saveSlot = Character.getNumericValue(selected.charAt(selected.length() - 1));
-            // TODO: Implement save loading logic
-            JOptionPane.showMessageDialog(frame, "Loading save " + saveSlot);
+            SaveManager.SaveData data = SaveManager.loadFromStart(saveSlot);
+    
+            if (data != null && data.pet != null) {
+                new MainMenu(data.pet);
+                frame.dispose();
+            } else {
+                JOptionPane.showMessageDialog(frame, "Save file not found or invalid.");
+            }
         }
     }
-
-    public void saveGame() {
-        Object[] options = {"Save 1", "Save 2", "Save 3"};
-        String selected = (String) JOptionPane.showInputDialog(
-            frame,
-            "Choose a save slot:",
-            "Save Game",
-            JOptionPane.QUESTION_MESSAGE,
-            null,
-            options,
-            options[0]
-        );
-
-        if (selected != null) {
-            int saveSlot = Character.getNumericValue(selected.charAt(selected.length() - 1));
-            // TODO: Implement save loading logic
-            JOptionPane.showMessageDialog(frame, "Saving game in save file" + saveSlot);
-        }
-    }
-
+    
     private void showTutorial() {
         JOptionPane.showMessageDialog(frame,
             """

@@ -643,6 +643,7 @@ public class MainMenu extends JFrame {
         dispose();
         new Start();
     }
+    
     private void saveGame() {
         Object[] options = {"Save 1", "Save 2", "Save 3"};
         String selected = (String) JOptionPane.showInputDialog(
@@ -654,11 +655,11 @@ public class MainMenu extends JFrame {
             options,
             options[0]
         );
-
+    
         if (selected != null) {
             int saveSlot = Character.getNumericValue(selected.charAt(selected.length() - 1));
-            // TODO: Implement save loading logic
-            JOptionPane.showMessageDialog(frame, "Saving game in save file" + saveSlot);
+            SaveManager.saveFromStart(saveSlot, pet, pet.getInventory());
+            JOptionPane.showMessageDialog(frame, "Game saved in slot " + saveSlot);
         }
     }
 }
