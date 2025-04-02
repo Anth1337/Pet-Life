@@ -32,7 +32,7 @@ public class Start {
     private JFrame frame;
     private static Music backgroundMusic;
     private Settings settings;
-    private PetSelecter selectPet;
+    private PetSelector selectPet;
     private PetType type;
 
     /**
@@ -105,7 +105,7 @@ public class Start {
         String name = JOptionPane.showInputDialog(frame, "Enter your pet's name:");
         if (name == null || name.trim().isEmpty()) return;
     
-        PetSelecter selectPet = new PetSelecter(frame);
+        PetSelector selectPet = new PetSelector(frame);
         selectPet.setVisible(true);
         type = selectPet.getPetType();
     
