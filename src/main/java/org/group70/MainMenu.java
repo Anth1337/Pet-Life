@@ -3,6 +3,7 @@ package org.group70;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.FlowLayout;
+import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Image;
 import java.util.Map;
@@ -70,9 +71,9 @@ public class MainMenu extends JFrame {
         petSprite = new JLabel();
         updatePetSprite(false);
 
-        // Pet sprite panel
-        JPanel petPanel = new JPanel();
-        petPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
+        // Pet sprite panel with centered layout and padding
+        JPanel petPanel = new JPanel(new GridBagLayout());  // Changed to GridBagLayout for better centering
+        petPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));  // Add padding
         petPanel.add(petSprite);
         add(petPanel, BorderLayout.CENTER);
 
@@ -404,7 +405,8 @@ public class MainMenu extends JFrame {
             }
         }
         
-        int targetWidth = 200;
+        // Increased size from 200 to 300 for larger sprite
+        int targetWidth = 300;
         int targetHeight = (int) (targetWidth * (double) originalIcon.getIconHeight() / originalIcon.getIconWidth());
         Image scaledImage = originalIcon.getImage().getScaledInstance(targetWidth, targetHeight, Image.SCALE_SMOOTH);
         
