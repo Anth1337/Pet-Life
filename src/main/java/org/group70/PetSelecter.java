@@ -47,7 +47,6 @@ public class PetSelecter extends JDialog {
         ImageIcon dragonIcon = new ImageIcon(new ImageIcon("src/main/java/org/group70/Textures/dragon_normal.png")
                 .getImage().getScaledInstance(100, 80, Image.SCALE_SMOOTH));
 
-        // Create Dog panel
         JPanel dogPanel = new JPanel(new BorderLayout());
         dogButton = new JButton("Dog", dogIcon);
         dogButton.setPreferredSize(new Dimension(200, 200));
@@ -60,7 +59,6 @@ public class PetSelecter extends JDialog {
         dogPanel.add(dogButton, BorderLayout.CENTER);
         dogPanel.add(dogLabel, BorderLayout.SOUTH);
 
-        // Create Cat panel
         JPanel catPanel = new JPanel(new BorderLayout());
         catButton = new JButton("Cat", catIcon);
         catButton.setPreferredSize(new Dimension(200, 200));
@@ -73,7 +71,6 @@ public class PetSelecter extends JDialog {
         catPanel.add(catButton, BorderLayout.CENTER);
         catPanel.add(catLabel, BorderLayout.SOUTH);
 
-        // Create Dragon panel
         JPanel dragonPanel = new JPanel(new BorderLayout());
         dragonButton = new JButton("Dragon", dragonIcon);
         dragonButton.setPreferredSize(new Dimension(200, 200));
