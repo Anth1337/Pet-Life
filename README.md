@@ -10,13 +10,12 @@ Our game includes an arcade with three games, a save/load system, background mus
 - **Gson 2.10.1** — for reading/writing JSON files (`settings.json`, `parentalControls.json`, `save1.json`, `save2.json`, `save3.json`)
 - **Swing** (built into Java) — for GUI development
 
-## Building the Software (from source):
- EMPTY
-    
-
 ## Running the Compiled Software
 
-EMPTY
+To run the program navigate to the main folder of the project called group70
+Run command "java -jar group70.jar" to run the program
+If you would like to run it from the source code just run Start.java
+This file is located in the relative path "src\main\java\org\group70\Start.java"
 
 ## File Formatting
 All code is stored in the path 'src/main/java/org/group70/jsonfiles/'. Game information is stored in parental.json and settings.json. Music for the game is stored at 'src/main/java/org/group70/game_theme.wav'.
@@ -35,7 +34,7 @@ All code is stored in the path 'src/main/java/org/group70/jsonfiles/'. Game info
 - Settings are saved using a save button to `settings.json` in the panel
 
 ## Passwords & Account Info
-- **Parental Controls default password:** `password`
+- **Parental Controls hardcoded password:** `password`
 
 ## Accessing Parental Controls
 - Navigate from Main Menu → Parental Controls
