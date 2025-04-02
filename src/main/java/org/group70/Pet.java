@@ -54,6 +54,7 @@ public class Pet {
      * @param name The name the user wants to call the pet.
      * @param type The type of pet from the PetType class.
      */
+
     public Pet(String name, PetType type) {
         this.name = name;
         this.type = type;
@@ -75,6 +76,38 @@ public class Pet {
         this.sleep = maxSleep;
         this.hunger = maxHunger;
         this.happiness = maxHappiness;
+
+        this.inventory = new Inventory();
+        vetAvailable = true;
+        playAvailable = true;
+        sleepAvailable = true;
+    }
+    /**
+     * Construcor for loading a pet from a save file
+     * @param name The name the user wants to call the pet.
+     * @param type The type of pet from the PetType class.
+     */
+    public Pet(String name, PetType type, int health, int hunger, int sleep, int happy, PetState state) {
+        this.name = name;
+        this.type = type;
+
+        // Set to initial state
+        this.state = state;
+
+        // Initialize pet type stats
+        this.maxHealth = type.getMaxHealth();
+        this.maxSleep = type.getMaxSleep();
+        this.maxHunger = type.getMaxHunger();
+        this.maxHappiness = type.getMaxHappiness();
+        this.sleepDecayRate = type.getSleepDecayRate();
+        this.hungerDecayRate = type.getHungerDecayRate();
+        this.happinessDecayRate = type.getHappinessDecayRate();
+
+        // Set current values to maximum values
+        this.health = health;
+        this.sleep = sleep;
+        this.hunger = hunger;
+        this.happiness = happy;
 
         this.inventory = new Inventory();
         vetAvailable = true;
