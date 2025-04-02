@@ -303,6 +303,24 @@ public class MainMenu extends JFrame implements KeyListener {
     }
 
     void updateStats() {
+        // If game is paused, only update visual elements without changing stats
+        if (paused) {
+            // Update progress bars
+            healthBar.setValue(pet.getHealth());
+            sleepBar.setValue(pet.getSleep());
+            fullnessBar.setValue(pet.getHunger());
+            happinessBar.setValue(pet.getHappiness());
+            scoreLabel.setText("Score: " + pet.getScore());
+
+            // Update pet sprite based on current state
+            updatePetSprite(false);
+
+            // Force revalidation and repainting of statsPanel
+            statsPanel.revalidate();
+            statsPanel.repaint();
+            return;
+        }
+
         //Tracks the mins played
         minsPlayed += 0.008;
         if (minsPlayed/1 >= 1){
@@ -717,14 +735,17 @@ public class MainMenu extends JFrame implements KeyListener {
     //Handels pause
     private void commandPause() {
         ParentalControlsUI.checkAndEnforcePlayTimeRestriction();
-        if (paused){
-            JOptionPane.showMessageDialog(frame, "Game is resumed");
+        if (paused) {
             paused = false;
-        } else if (!paused){
-            JOptionPane.showMessageDialog(frame, "Game is paused");
+            statsTimer.start();
+            flipTimer.start();
+            JOptionPane.showMessageDialog(frame, "Game is resumed");
+        } else {
             paused = true;
+            statsTimer.stop();
+            flipTimer.stop();
+            JOptionPane.showMessageDialog(frame, "Game is paused - All game activity is suspended");
         }
-        
     }
 
     // Add KeyListener methods
