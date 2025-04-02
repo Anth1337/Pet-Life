@@ -17,4 +17,4 @@ target/
 # OS
 .DS_Store
 #VSCode
-.vscode
+.vscode/
