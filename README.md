@@ -62,13 +62,11 @@ All code is stored in the path 'src/main/java/org/group70/jsonfiles/'. Game info
 - ESC to go to the main menu
 
 
-## Helpful Notes
-- All settings and data files are stored in the same folder as the `.java` files or in a structured `assets/` folder if we used it
-- Music file `game_theme.wav` should be placed next to `Music.java` for simplicity
-- Easy to customize and extend upon since designed using modular OOP principles
-
 ## Image Sources
 https://www.dreamstime.com/illustration/cartoon-stone-texture.html
 https://www.vecteezy.com/free-vector/food-bowl-icon
 https://www.rawpixel.com/search/bomb%20cartoon?page=1&path=_topics&sort=curated
 https://www.flaticon.com/free-icon/gift_6664427
+
+# Music Source
+https://www.youtube.com/watch?v=HUCjaaQR6cs 
