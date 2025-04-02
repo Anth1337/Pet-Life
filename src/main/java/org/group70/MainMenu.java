@@ -312,6 +312,8 @@ public class MainMenu extends JFrame implements KeyListener {
             happinessBar.setValue(pet.getHappiness());
             scoreLabel.setText("Score: " + pet.getScore());
 
+            updateProgressBarColors();
+
             // Update pet sprite based on current state
             updatePetSprite(false);
 
@@ -334,6 +336,8 @@ public class MainMenu extends JFrame implements KeyListener {
         fullnessBar.setValue(pet.getHunger());
         happinessBar.setValue(pet.getHappiness());
         scoreLabel.setText("Score: " + pet.getScore());
+
+        updateProgressBarColors();
 
         // Update pet sprite based on current state
         updatePetSprite(false);
@@ -797,5 +801,35 @@ public class MainMenu extends JFrame implements KeyListener {
     @Override
     public void keyReleased(KeyEvent e) {
         // Not used
+    }
+
+    private void updateProgressBarColors() {
+        // Health bar
+        if (pet.getHealth() <= pet.getMaxHealth() * 0.25) {
+            healthBar.setForeground(new java.awt.Color(255, 0, 0)); // Red
+        } else {
+            healthBar.setForeground(new java.awt.Color(0, 255, 0)); // Green
+        }
+
+        // Sleep bar
+        if (pet.getSleep() <= pet.getMaxSleep() * 0.25) {
+            sleepBar.setForeground(new java.awt.Color(255, 0, 0)); // Red
+        } else {
+            sleepBar.setForeground(new java.awt.Color(0, 0, 255)); // Blue
+        }
+
+        // Hunger bar
+        if (pet.getHunger() <= pet.getMaxHunger() * 0.25) {
+            fullnessBar.setForeground(new java.awt.Color(255, 0, 0)); // Red
+        } else {
+            fullnessBar.setForeground(new java.awt.Color(255, 165, 0)); // Orange
+        }
+
+        // Happiness bar
+        if (pet.getHappiness() <= pet.getMaxHappiness() * 0.25) {
+            happinessBar.setForeground(new java.awt.Color(255, 0, 0)); // Red
+        } else {
+            happinessBar.setForeground(new java.awt.Color(255, 215, 0)); // Gold
+        }
     }
 }
