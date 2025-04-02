@@ -11,10 +11,11 @@ import java.time.format.DateTimeFormatter;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.annotations.SerializedName;
+
 /**
  * @author Marcu Andriuca, Armin Hatamian, Ian Imrie
+ * This class acts as the logic for parental controls in Pet Life.
  */
-
 public class ParentalControls {
     public boolean playTimeRestrictionsEnabled;
     public String allowedPlayTime;
@@ -64,15 +65,24 @@ public class ParentalControls {
         }
     }
 
+    /**
+    * Check if the given password is correct.
+    */
     public boolean checkPassword(String input) {
         return input.equals(parentPassword);
     }
 
+    /**
+    * Change password.
+    */
     public void changePassword(String newPassword) {
         this.parentPassword = newPassword;
         saveToFile();
     }
 
+    /**
+    * Reset playtime.
+    */
     public void resetPlaytime() {
         statistics.totalMinutes = 0;
         statistics.averageMinutes = 0;
@@ -80,6 +90,9 @@ public class ParentalControls {
         saveToFile();
     }
 
+    /**
+    * Update playtime minutes about the current session.
+    */
     public static void updateSession(int sessionMinutes) {
         ParentalControls pc = loadInstance();
         pc.statistics.totalMinutes += sessionMinutes;
@@ -89,6 +102,9 @@ public class ParentalControls {
         pc.saveToFile();
     }
 
+    /**
+    * Update session count
+    */
     public static void updateSessionCount(){
         ParentalControls pc = loadInstance();
         pc.statistics.sessionCount++;
@@ -96,6 +112,9 @@ public class ParentalControls {
 
     }
 
+    /**
+    * Stat displays
+    */
     public void showStats() {
         System.out.println("Total Playtime: " + statistics.totalMinutes + " mins");
         System.out.println("Average Session: " + statistics.averageMinutes + " mins");
