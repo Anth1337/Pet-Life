@@ -44,6 +44,7 @@ public class MainMenu extends JFrame {
     private Timer flipTimer;
     private boolean isFlipped = false;
     private JButton[] commandButtons;
+    private double minsPlayed = 0;
 
     /**
      * Constructor. Initialize the pet and JPanels.
@@ -261,6 +262,13 @@ public class MainMenu extends JFrame {
     }
 
     void updateStats() {
+        //Tracks the mins played
+        minsPlayed += 0.008;
+        System.out.println(minsPlayed);
+        if (minsPlayed/1 >= 1){
+            ParentalControls.updateSession(1);
+            minsPlayed -= 1;
+        }
         // Update progress bars
         healthBar.setValue(pet.getHealth());
         sleepBar.setValue(pet.getSleep());

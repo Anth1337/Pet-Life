@@ -214,6 +214,7 @@ public class Start {
      * @param args Command line arguments (not used)
      */
     public static void main(String[] args) {
+        ParentalControls.updateSessionCount();
         // Set look and feel to system default
         try {
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());

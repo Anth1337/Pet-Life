@@ -77,12 +77,20 @@ public class ParentalControls {
         saveToFile();
     }
 
-    public void updateSession(int sessionMinutes) {
-        statistics.totalMinutes += sessionMinutes;
-        statistics.sessionCount++;
-        statistics.averageMinutes = statistics.totalMinutes / statistics.sessionCount;
-        lastSaved = LocalDateTime.now().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME);
-        saveToFile();
+    public static void updateSession(int sessionMinutes) {
+        ParentalControls pc = loadInstance();
+        pc.statistics.totalMinutes += sessionMinutes;
+        pc.statistics.sessionCount++;
+        pc.statistics.averageMinutes = pc.statistics.totalMinutes / pc.statistics.sessionCount;
+        pc.lastSaved = LocalDateTime.now().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME);
+        pc.saveToFile();
+    }
+
+    public static void updateSessionCount(){
+        ParentalControls pc = loadInstance();
+        pc.statistics.sessionCount++;
+        pc.saveToFile();
+
     }
 
     public void showStats() {
