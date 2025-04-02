@@ -14,6 +14,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 /**
+ * @author Campbell Carlisle, Marcu Andriuca
  * <p>
  * This class represents the arcade screen where players can choose different
  * minigames to play with their pet. Each game provides opportunities to win

@@ -8,6 +8,7 @@ import javax.sound.sampled.Clip;
 import javax.sound.sampled.FloatControl;
 
 /**
+ * @author Armin Hatamian
  * <p>
  *     This class incorporates the music for Pet Life
  * </p>

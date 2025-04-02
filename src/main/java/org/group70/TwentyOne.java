@@ -1,22 +1,27 @@
 package org.group70;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.awt.Component;
+import java.awt.FlowLayout;
+import java.awt.Image;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.stream.Collectors;
 
 import javax.swing.BoxLayout;
+import javax.swing.DefaultListCellRenderer;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JList;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import java.awt.*;
-import javax.swing.*;
-import javax.swing.DefaultListCellRenderer;
 
 
 /**
+ * @author Campbell Carlisle
  * This class represents a blackjack-style minigame in which the player can win items for their pet.
  */
 public class TwentyOne implements ArcadeController {

@@ -1,6 +1,10 @@
 package org.group70;
 
 import java.util.Random;
+/**
+ * @author Marcu Andriuca 
+ * 
+ */
 
 public class DigSquare {
 

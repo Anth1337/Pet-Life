@@ -1,10 +1,17 @@
 package org.group70;
 
-import javax.swing.*;
-import java.awt.*;
-import javax.swing.event.ChangeEvent;
+import java.awt.Color;
 import java.io.File;
 
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JSlider;
+import javax.swing.event.ChangeEvent;
+/**
+ * @author Armin Hatamian
+ */
 public class SettingsPanel extends JPanel {
     private JLabel volumeLabel;
     private JLabel volumeValue;

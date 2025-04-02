@@ -14,6 +14,10 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
+/**
+ * @author Marcu Andriuca
+ */
+
 public class PetSelecter extends JDialog {
 
     private JButton dogButton, catButton, dragonButton;

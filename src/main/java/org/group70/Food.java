@@ -1,6 +1,7 @@
 package org.group70;
 
 /**
+ * @author Anthony Stefanuto
  * Implementation of the item interface, used to restore a pet's hunger and health
  * <p>
  * Food does not affect happiness. View {@link Gift} class for happiness restoration items.

@@ -11,6 +11,9 @@ import java.time.format.DateTimeFormatter;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.annotations.SerializedName;
+/**
+ * @author Marcu Andriuca, Armin Hatamian, Ian Imrie
+ */
 
 public class ParentalControls {
     public boolean playTimeRestrictionsEnabled;
