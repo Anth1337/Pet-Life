@@ -19,7 +19,7 @@ Our game includes an arcade with three games, a save/load system, background mus
 EMPTY
 
 ## File Formatting
-All code is stored in the path 'src/main/java/org/group70/jsonfiles/'. Game information is stored in parental.json and settings.json while the saves are stored in save1.json, save2.json, and save3.json. Music for the game is stored at 'src/main/java/org/group70/game_theme.wav'.
+All code is stored in the path 'src/main/java/org/group70/jsonfiles/'. Game information is stored in parental.json and settings.json. Music for the game is stored at 'src/main/java/org/group70/game_theme.wav'.
 
 ## User Guide
 ### Main Menu Options:
