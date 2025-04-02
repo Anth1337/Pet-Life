@@ -10,6 +10,7 @@ import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 
 /**
+ * @author Armin Hatamian
  * <p>
  *     This class represents the settings for PetLife where the
  *     player can adjust the volume of sounds in the game.

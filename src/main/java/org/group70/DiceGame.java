@@ -1,7 +1,5 @@
 package org.group70;
 
-import java.awt.Component;
-import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
@@ -9,9 +7,9 @@ import java.awt.event.ActionListener;
 import java.util.Random;
 import javax.swing.*;
 import java.awt.*;
-import javax.swing.DefaultListCellRenderer;
 
 /**
+ * @author Campbell Carlisle
  * <p>
  *     This class represents a game the user can play with their pet in which the
  *     player rolls two dice against a dealer (random) dice roll and the winner is whomever

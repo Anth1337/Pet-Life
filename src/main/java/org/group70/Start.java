@@ -24,6 +24,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
 /**
+ * @author Anthony Stefaunto, Campbell Carlisle, Marcu Andriuca
  * The main entry point for the Pet Life game.
  * This class creates the initial menu and handles game initialization.
  */

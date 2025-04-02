@@ -24,6 +24,7 @@ import javax.swing.JProgressBar;
 import javax.swing.Timer;
 
 /**
+ * @author Anthony Stefaunto, Campbell Carlisle
  * <p>
  *     This class represents the main menu or main gameplay screen. This essentially where
  *     all user actions to the pet are controlled, including feeding, restoring the pets health,
@@ -264,7 +265,6 @@ public class MainMenu extends JFrame {
     void updateStats() {
         //Tracks the mins played
         minsPlayed += 0.008;
-        System.out.println(minsPlayed);
         if (minsPlayed/1 >= 1){
             ParentalControls.updateSession(1);
             minsPlayed -= 1;

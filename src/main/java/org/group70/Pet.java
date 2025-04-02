@@ -1,6 +1,7 @@
 package org.group70;
 
 /**
+ * @author Marcu Andriuca, Campbell Carlisle, Anthony Stefaunto
  * Stores the attributes of the virtual pet.
  * <p>
  * This class operates on the attributes using various methods.

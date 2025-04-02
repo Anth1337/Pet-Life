@@ -1,6 +1,7 @@
 package org.group70;
 
 /**
+ * @author Campbell Carlisle
  * This is a modular interface for managing minigames.
  */
 public interface ArcadeController {

@@ -11,6 +11,7 @@ import java.util.List;
 import javax.swing.*;
 
 /**
+ * @author Marcu Andriuca, Armin Hatamian, Ian Imrie
  * A simple Parental Controls UI that:
  * 1. Lets the parent view/edit time restrictions (playTimeRestrictionsEnabled and allowedPlayTime).
  * 2. Lets the parent view/reset the game statistics.

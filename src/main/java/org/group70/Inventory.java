@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
+ * @author Anthony Stefaunto
  * <p>
  *     This class represents the pet's inventory. It utilizes a hash map as a data structure
  *     to efficiently store and retrieve the multiple data items (food and gifts) that the pet will use.

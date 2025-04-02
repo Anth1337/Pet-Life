@@ -16,7 +16,12 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
-
+/**
+ * @author Marcu Andriuca
+ * 
+ * 
+ * 
+ */
 public final class DigGame implements ArcadeController {
     private JFrame frame;
     private JPanel topPanel;
