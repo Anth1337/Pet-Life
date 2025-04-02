@@ -167,8 +167,9 @@ public class Start {
                - Making sure it gets enough sleep
                - Playing games and giving gifts
                - Taking it to the vet when needed
-            3. Play arcade games to earn rewards
-            4. Use parental controls to manage playtime
+            3. Make sure your pets stats dont drop too low or they may get upset at you
+            4. Play arcade games to earn rewards
+            5. Use parental controls to manage playtime, revive pets, and check playtime statistics
             
             Have fun!
             """,
