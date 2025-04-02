@@ -1,0 +1,41 @@
+{
+  "pet": {
+    "name": "w",
+    "type": "CAT",
+    "inventory": {
+      "items": {
+        "Gift[name\u003dBell, happinessRestore\u003d20]": 3,
+        "Food[name\u003dPremium Food, healthRestore\u003d3, hungerRestore\u003d40]": 2,
+        "Food[name\u003dTreat, healthRestore\u003d1, hungerRestore\u003d10]": 10,
+        "Food[name\u003dBasic Food, healthRestore\u003d0, hungerRestore\u003d20]": 5,
+        "Gift[name\u003dPlush Toy, happinessRestore\u003d25]": 2,
+        "Gift[name\u003dBall, happinessRestore\u003d15]": 3
+      }
+    },
+    "health": 95,
+    "maxHealth": 95,
+    "sleep": 100,
+    "maxSleep": 100,
+    "sleepDecayRate": 0.8,
+    "sleepAvailable": true,
+    "hunger": 90,
+    "maxHunger": 90,
+    "hungerDecayRate": 1.0,
+    "happiness": 90,
+    "maxHappiness": 90,
+    "happinessDecayRate": 0.8,
+    "state": "NORMAL",
+    "vetAvailable": true,
+    "playAvailable": true,
+    "score": 0
+  },
+  "itemCounts": {
+    "Food[name\u003dPremium Food, healthRestore\u003d3, hungerRestore\u003d40]": 2,
+    "Gift[name\u003dBell, happinessRestore\u003d20]": 3,
+    "Food[name\u003dBasic Food, healthRestore\u003d0, hungerRestore\u003d20]": 5,
+    "Food[name\u003dTreat, healthRestore\u003d1, hungerRestore\u003d10]": 10,
+    "Gift[name\u003dPlush Toy, happinessRestore\u003d25]": 2,
+    "Gift[name\u003dBall, happinessRestore\u003d15]": 3
+  },
+  "lastSaved": "2025-04-02T02:28:07.484689800"
+}
