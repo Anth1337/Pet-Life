@@ -6,6 +6,8 @@ import java.awt.FlowLayout;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Image;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 import java.util.Map;
 
 import javax.swing.BorderFactory;
@@ -23,8 +25,6 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JProgressBar;
 import javax.swing.Timer;
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
 
 /**
  * @author Anthony Stefaunto, Campbell Carlisle
@@ -50,6 +50,7 @@ public class MainMenu extends JFrame implements KeyListener {
     private boolean isFlipped = false;
     private JButton[] commandButtons;
     private double minsPlayed = 0;
+    private Boolean paused = false;
 
     /**
      * Constructor. Initialize the pet and JPanels.
@@ -183,6 +184,7 @@ public class MainMenu extends JFrame implements KeyListener {
         JButton exerciseBtn = new JButton("Exercise");
         JButton arcadeBtn = new JButton("Arcade");
         JButton menuBtn = new JButton("Main Menu");
+        JButton pauseBtn = new JButton("Pause");
         JButton saveBtn = new JButton("Save");
 
         // Add tooltips for shortcuts
@@ -194,6 +196,7 @@ public class MainMenu extends JFrame implements KeyListener {
         exerciseBtn.setToolTipText("Shortcut: E");
         arcadeBtn.setToolTipText("Shortcut: A");
         menuBtn.setToolTipText("Shortcut: ESC");
+        pauseBtn.setToolTipText("Shortcut: Ctrl+P");
         saveBtn.setToolTipText("Shortcut: Ctrl+S");
 
         // add action listeners
@@ -205,6 +208,7 @@ public class MainMenu extends JFrame implements KeyListener {
         exerciseBtn.addActionListener(e -> commandExercise());
         arcadeBtn.addActionListener(e -> showArcadeScreen());
         menuBtn.addActionListener(e -> returnToMainMenu());
+        pauseBtn.addActionListener(e -> commandPause());
         saveBtn.addActionListener(e -> saveGame());
 
         //remove focusable from each button
@@ -216,11 +220,13 @@ public class MainMenu extends JFrame implements KeyListener {
         exerciseBtn.setFocusable(false);
         arcadeBtn.setFocusable(false);
         menuBtn.setFocusable(false);
+        pauseBtn.setFocusable(false);
         saveBtn.setFocusable(false);
 
 
         // add buttons to panel
         buttonPanel.add(saveBtn);
+        buttonPanel.add(pauseBtn);
         buttonPanel.add(sleepBtn);
         buttonPanel.add(feedBtn);
         buttonPanel.add(giftBtn);
@@ -239,7 +245,7 @@ public class MainMenu extends JFrame implements KeyListener {
 
         // Store buttons for state management
         this.commandButtons = new JButton[] {
-            sleepBtn, feedBtn, giftBtn, vetBtn, playBtn, exerciseBtn, arcadeBtn
+            sleepBtn, feedBtn, giftBtn, vetBtn, playBtn, exerciseBtn, arcadeBtn, pauseBtn
         };
 
         return panel;
@@ -407,6 +413,11 @@ public class MainMenu extends JFrame implements KeyListener {
             for (JButton button : commandButtons) {
                 String text = button.getText();
                 button.setEnabled(text.equals("Play") || text.equals("Give Gift"));
+            }
+        } else if(paused){
+            for (JButton button : commandButtons) {
+                String text = button.getText();
+                button.setEnabled(text.equals("Pause"));
             }
         } else {
             // Normal state - enable all buttons
@@ -701,6 +712,19 @@ public class MainMenu extends JFrame implements KeyListener {
         }
     }
 
+    //Handels pause
+    private void commandPause() {
+        ParentalControlsUI.checkAndEnforcePlayTimeRestriction();
+        if (paused){
+            JOptionPane.showMessageDialog(frame, "Game is resumed");
+            paused = false;
+        } else if (!paused){
+            JOptionPane.showMessageDialog(frame, "Game is paused");
+            paused = true;
+        }
+        
+    }
+
     // Add KeyListener methods
     @Override
     public void keyTyped(KeyEvent e) {
@@ -712,6 +736,9 @@ public class MainMenu extends JFrame implements KeyListener {
         // Check for Ctrl+S for save
         if (e.isControlDown() && e.getKeyCode() == KeyEvent.VK_S) {
             saveGame();
+            return;
+        } else if (e.isControlDown() && e.getKeyCode() == KeyEvent.VK_P) {
+            commandPause();
             return;
         }
 
