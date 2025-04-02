@@ -31,6 +31,8 @@ public class Start {
     private JFrame frame;
     private static Music backgroundMusic;
     private Settings settings;
+    private PetSelecter selectPet;
+    private PetType type;
 
     /**
      * Constructor that initializes the game components.
@@ -97,18 +99,9 @@ public class Start {
         if (name == null || name.trim().isEmpty()) {
             return;
         }
-
-        Object[] options = PetType.values();
-        PetType type = (PetType) JOptionPane.showInputDialog(
-            frame,
-            "Choose your pet type:",
-            "New Pet",
-            JOptionPane.QUESTION_MESSAGE,
-            null,
-            options,
-            options[0]
-        );
-
+        PetSelecter selectPet = new PetSelecter(frame);
+        selectPet.setVisible(true); // blocks until dialog is closed
+        type = selectPet.getPetType();
         if (type != null) {
             Pet pet = new Pet(name, type);
             saveGame();
