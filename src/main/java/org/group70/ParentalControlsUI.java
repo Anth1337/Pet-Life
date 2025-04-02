@@ -1,14 +1,30 @@
 package org.group70;
 
-import java.io.*;
-import java.awt.*;
+import java.awt.CardLayout;
+import java.awt.Font;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.GridLayout;
+import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
-import javax.swing.*;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JPasswordField;
+import javax.swing.JTextField;
+import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 
 /**
  * @author Marcu Andriuca, Armin Hatamian, Ian Imrie
@@ -63,11 +79,11 @@ public class ParentalControlsUI {
         mainPanel = new JPanel(cardLayout);
 
         // Add screens to the CardLayout
-        mainPanel.add(createPasswordScreen(),  "PasswordScreen");
-        mainPanel.add(createMainMenu(),         "MainMenu");
-        mainPanel.add(createLimitationsPanel(), "Limitations");
-        mainPanel.add(createStatisticsPanel(),  "Statistics");
-        mainPanel.add(createRevivePetPanel(),   "RevivePet");
+        mainPanel.add(createPasswordScreen(),"PasswordScreen");
+        mainPanel.add(createMainMenu(),"MainMenu");
+        mainPanel.add(createLimitationsPanel(),"Limitations");
+        mainPanel.add(createStatisticsPanel(), "Statistics");
+        mainPanel.add(createRevivePetPanel(), "RevivePet");
 
         frame.add(mainPanel);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -91,7 +107,6 @@ public class ParentalControlsUI {
         try {
             String[] parts = allowed.split("-");
             if (parts.length != 2) {
-                // If there's any format issue, default to allow
                 return true;
             }
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm");
@@ -99,15 +114,12 @@ public class ParentalControlsUI {
             LocalTime end   = LocalTime.parse(parts[1], formatter);
             LocalTime now   = LocalTime.now();
 
-            // If allowed period spans midnight:
             if (end.isBefore(start)) {
                 return !now.isBefore(start) || !now.isAfter(end);
             } else {
-                return (now.equals(start) || now.isAfter(start))
-                    && (now.equals(end)   || now.isBefore(end));
+                return (now.equals(start) || now.isAfter(start)) && (now.equals(end)   || now.isBefore(end));
             }
         } catch (Exception e) {
-            // If any exception occurs, default to allow
             return true;
         }
     }
@@ -118,12 +130,7 @@ public class ParentalControlsUI {
      */
     public static void checkAndEnforcePlayTimeRestriction() {
         if (!isWithinAllowedTimeStatic()) {
-            JOptionPane.showMessageDialog(
-                null,
-                "Your allowed play time has expired. Please log in to Parental Controls to adjust settings. Closing game",
-                "Play Time Restricted",
-                JOptionPane.WARNING_MESSAGE
-            );
+            JOptionPane.showMessageDialog(null,"Your allowed play time has expired. Please log in to Parental Controls to adjust settings. Closing game","Play Time Restricted",JOptionPane.WARNING_MESSAGE);
             System.exit(0);
         }
     }
@@ -152,7 +159,6 @@ public class ParentalControlsUI {
         loginButton.addActionListener(e -> {
             String input = new String(passwordField.getPassword());
             if (parentalControls.checkPassword(input)) {
-                // If correct, show the main menu
                 cardLayout.show(mainPanel, "MainMenu");
             } else {
                 JOptionPane.showMessageDialog(
@@ -167,8 +173,7 @@ public class ParentalControlsUI {
         gbc.gridy++;
         JButton backButton = new JButton("Back");
         panel.add(backButton, gbc);
-        backButton.addActionListener(e -> {
-            frame.dispose();
+        backButton.addActionListener(e -> {frame.dispose();
             SwingUtilities.invokeLater(() -> new Start());
         });
 
@@ -187,8 +192,8 @@ public class ParentalControlsUI {
         JButton exitButton        = new JButton("Back to Main Menu");
 
         limitationsButton.addActionListener(e -> cardLayout.show(mainPanel, "Limitations"));
-        statisticsButton.addActionListener(e  -> cardLayout.show(mainPanel, "Statistics"));
-        revivePetButton.addActionListener(e   -> cardLayout.show(mainPanel, "RevivePet"));
+        statisticsButton.addActionListener(e -> cardLayout.show(mainPanel, "Statistics"));
+        revivePetButton.addActionListener(e -> cardLayout.show(mainPanel, "RevivePet"));
         exitButton.addActionListener(e -> {
             frame.dispose();
             SwingUtilities.invokeLater(() -> new Start());
@@ -233,7 +238,7 @@ public class ParentalControlsUI {
         gbc.gridwidth = 2;
         panel.add(titleLabel, gbc);
 
-        // Checkbox for enabling/disabling restrictions
+        // Checkbox for enabling or disabling restrictions
         enableRestrictionsCheckbox = new JCheckBox("Enable Playtime Restrictions");
         enableRestrictionsCheckbox.setSelected(parentalControls.playTimeRestrictionsEnabled);
         gbc.gridy++;
@@ -296,12 +301,7 @@ public class ParentalControlsUI {
             // Save the updated values to file
             parentalControls.saveToFile();
 
-            JOptionPane.showMessageDialog(
-                frame,
-                "Limitations saved successfully!",
-                "Success",
-                JOptionPane.INFORMATION_MESSAGE
-            );
+            JOptionPane.showMessageDialog(frame,"Limitations saved successfully!","Success",JOptionPane.INFORMATION_MESSAGE);
             cardLayout.show(mainPanel, "MainMenu");
         });
 
@@ -333,9 +333,9 @@ public class ParentalControlsUI {
         gbc.gridwidth = 1;
         gbc.gridy++;
 
-        totalPlaytimeLabel   = new JLabel("Total Playtime: " + parentalControls.statistics.totalMinutes + " mins");
-        averageSessionLabel  = new JLabel("Average Session: " + parentalControls.statistics.averageMinutes + " mins");
-        sessionCountLabel    = new JLabel("Session Count: " + parentalControls.statistics.sessionCount);
+        totalPlaytimeLabel = new JLabel("Total Playtime: " + parentalControls.statistics.totalMinutes + " mins");
+        averageSessionLabel = new JLabel("Average Session: " + parentalControls.statistics.averageMinutes + " mins");
+        sessionCountLabel = new JLabel("Session Count: " + parentalControls.statistics.sessionCount);
 
         panel.add(totalPlaytimeLabel, gbc);
 
@@ -357,12 +357,7 @@ public class ParentalControlsUI {
                 averageSessionLabel.setText("Average Session: " + parentalControls.statistics.averageMinutes + " mins");
                 sessionCountLabel.setText("Session Count: " + parentalControls.statistics.sessionCount);
 
-                JOptionPane.showMessageDialog(
-                    frame,
-                    "Statistics reset to 0",
-                    "Info",
-                    JOptionPane.INFORMATION_MESSAGE
-                );
+                JOptionPane.showMessageDialog(frame,"Statistics reset to 0","Info",JOptionPane.INFORMATION_MESSAGE);
             }
         });
 
@@ -414,27 +409,12 @@ public class ParentalControlsUI {
                     int slot = Integer.parseInt(slotField.getText().trim());
                     boolean success = parentalControls.revivePet(slot);
                     if (success) {
-                        JOptionPane.showMessageDialog(
-                            frame,
-                            "Pet in save " + slot + " revived successfully!",
-                            "Success",
-                            JOptionPane.INFORMATION_MESSAGE
-                        );
+                        JOptionPane.showMessageDialog(frame,"Pet in save " + slot + " revived successfully!","Success",JOptionPane.INFORMATION_MESSAGE);
                     } else {
-                        JOptionPane.showMessageDialog(
-                            frame,
-                            "Failed to revive pet in save " + slot + ". It may already be alive.",
-                            "Error",
-                            JOptionPane.ERROR_MESSAGE
-                        );
+                        JOptionPane.showMessageDialog(frame,"Failed to revive pet in save " + slot + ". It may already be alive.","Error",JOptionPane.ERROR_MESSAGE);
                     }
                 } catch (NumberFormatException ex) {
-                    JOptionPane.showMessageDialog(
-                        frame,
-                        "Invalid slot number. Please enter an integer (1, 2, or 3).",
-                        "Error",
-                        JOptionPane.ERROR_MESSAGE
-                    );
+                    JOptionPane.showMessageDialog(frame,"Invalid slot number. Please enter an integer (1, 2, or 3).","Error",JOptionPane.ERROR_MESSAGE);
                 }
             }
         });

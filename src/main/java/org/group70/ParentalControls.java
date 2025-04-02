@@ -38,11 +38,6 @@ public class ParentalControls {
         public int sessionCount;
     }
 
-    // Default constructor does not load from file to avoid recursion.
-    public ParentalControls() {
-        // Leave fields uninitialized here.
-    }
-
     /**
      * Static factory method to load ParentalControls from the JSON file.
      * If the file cannot be read, returns a new instance with default values.

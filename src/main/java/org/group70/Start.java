@@ -41,7 +41,11 @@ public class Start {
     public Start() {
         // Load or create settings
         File settingsFile = new File("src/main/java/org/group70/JsonFiles/settings.json");
-        settings = settingsFile.exists() ? new Settings(settingsFile) : new Settings();        
+        if (settingsFile.exists()) {
+            settings = new Settings(settingsFile);
+        } else {
+            settings = new Settings();
+        }
         createMainMenu();
     }
 
@@ -75,12 +79,12 @@ public class Start {
         frame.add(bottomPanel, BorderLayout.SOUTH);
 
         // Create buttons
-        addMenuButton(mainPanel, "New Game", this::startNewGame);
-        addMenuButton(mainPanel, "Load Game", this::loadGame);
-        addMenuButton(mainPanel, "Tutorial", this::showTutorial);
-        addMenuButton(mainPanel, "Parental Controls", this::showParentalControls);
-        addMenuButton(mainPanel, "Settings", this::showSettings);
-        addMenuButton(mainPanel, "Exit", () -> System.exit(0));
+        addMenuButton(mainPanel,"New Game", this::startNewGame);
+        addMenuButton(mainPanel,"Load Game", this::loadGame);
+        addMenuButton(mainPanel,"Tutorial", this::showTutorial);
+        addMenuButton(mainPanel,"Parental Controls", this::showParentalControls);
+        addMenuButton(mainPanel,"Settings", this::showSettings);
+        addMenuButton(mainPanel,"Exit", () -> System.exit(0));
 
         frame.add(mainPanel);
         frame.setVisible(true);
