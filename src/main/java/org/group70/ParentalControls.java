@@ -1,21 +1,26 @@
 package org.group70;
 
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.Reader;
+import java.io.Writer;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.annotations.SerializedName;
 
-import java.io.*;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-
 public class ParentalControls {
     public boolean playTimeRestrictionsEnabled;
-    public String allowedPlayTime; 
+    public String allowedPlayTime;
     public String parentPassword;
     public Statistics statistics;
     public String lastSaved;
 
-    private static final String FILE_PATH = "parentalControls.json";
+    // Path to the JSON file. (Adjust as needed.)
+    private static final String FILE_PATH = "src\\main\\java\\org\\group70\\JsonFiles\\parentalControls.json";
     private static final Gson gson = new Gson();
 
     // Nested statistics class to match JSON structure
@@ -29,8 +34,31 @@ public class ParentalControls {
         public int sessionCount;
     }
 
+    // Default constructor does not load from file to avoid recursion.
     public ParentalControls() {
-        loadFromFile();
+        // Leave fields uninitialized here.
+    }
+
+    /**
+     * Static factory method to load ParentalControls from the JSON file.
+     * If the file cannot be read, returns a new instance with default values.
+     */
+    public static ParentalControls loadInstance() {
+        try (Reader reader = new FileReader(FILE_PATH)) {
+            return gson.fromJson(reader, ParentalControls.class);
+        } catch (IOException e) {
+            // Initialize with default values if the file doesn't exist.
+            ParentalControls pc = new ParentalControls();
+            pc.playTimeRestrictionsEnabled = false;
+            pc.allowedPlayTime = "00:00-23:59";
+            pc.parentPassword = "password";
+            pc.statistics = new Statistics();
+            pc.statistics.totalMinutes = 0;
+            pc.statistics.averageMinutes = 0;
+            pc.statistics.sessionCount = 0;
+            pc.lastSaved = LocalDateTime.now().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME);
+            return pc;
+        }
     }
 
     public boolean checkPassword(String input) {
@@ -63,25 +91,39 @@ public class ParentalControls {
         System.out.println("Sessions Played: " + statistics.sessionCount);
     }
 
+    /**
+     * Revives the pet in the specified save slot.
+     * Loads the save file (e.g. "save1.json"), converts the "pet" JSON object into a Pet instance,
+     * checks if the pet's state is DEAD (only revives if so), then writes the updated pet data back.
+     *
+     * @param saveSlot the save slot number (e.g. 1, 2, or 3)
+     * @return true if the pet was revived; false otherwise.
+     */
     public boolean revivePet(int saveSlot) {
-        String filePath = "save" + saveSlot + ".json";
-
+        String filePath = "src\\main\\java\\org\\group70\\JsonFiles\\save" + saveSlot + ".json";
         try (Reader reader = new FileReader(filePath)) {
             JsonObject save = gson.fromJson(reader, JsonObject.class);
-
-            save.addProperty("ParentalReviveFlag", true);
-
-            JsonObject pet = save.getAsJsonObject("pet");
-            pet.addProperty("health", 100);
-            pet.addProperty("sleep", 100);
-            pet.addProperty("fullness", 100);
-            pet.addProperty("happiness", 100);
-            pet.addProperty("state", "Normal");
-
+            JsonObject petJson = save.getAsJsonObject("pet");
+            
+            // Convert petJson into a Pet instance (ensure Pet.java is in the same package)
+            Pet pet = gson.fromJson(petJson, Pet.class);
+            
+            // Only revive if the pet is dead.
+            if (pet.getState() != Pet.PetState.DEAD) {
+                System.out.println("Pet in save slot " + saveSlot + " is not dead; cannot revive.");
+                return false;
+            }
+            
+            // Call the revivePet() method in Pet.java
+            pet.revivePet();
+            
+            // Update the JSON and save to file
+            JsonObject updatedPetJson = gson.toJsonTree(pet).getAsJsonObject();
+            save.add("pet", updatedPetJson);
+            
             try (Writer writer = new FileWriter(filePath)) {
                 gson.toJson(save, writer);
             }
-
             return true;
         } catch (IOException e) {
             e.printStackTrace();
@@ -89,27 +131,10 @@ public class ParentalControls {
         }
     }
 
-    private void loadFromFile() {
-        try (Reader reader = new FileReader(FILE_PATH)) {
-            ParentalControls loaded = gson.fromJson(reader, ParentalControls.class);
-            this.playTimeRestrictionsEnabled = loaded.playTimeRestrictionsEnabled;
-            this.allowedPlayTime = loaded.allowedPlayTime;
-            this.parentPassword = loaded.parentPassword;
-            this.statistics = loaded.statistics;
-            this.lastSaved = loaded.lastSaved;
-        } catch (IOException e) {
-            playTimeRestrictionsEnabled = false;
-            allowedPlayTime = "00:00-23:59";
-            parentPassword = "hardcodedPassword";
-            statistics = new Statistics();
-            statistics.totalMinutes = 0;
-            statistics.averageMinutes = 0;
-            statistics.sessionCount = 0;
-            lastSaved = LocalDateTime.now().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME);
-        }
-    }
-
-    private void saveToFile() {
+    /**
+     * Saves this instance to the JSON file.
+     */
+    public void saveToFile() {
         try (Writer writer = new FileWriter(FILE_PATH)) {
             gson.toJson(this, writer);
         } catch (IOException e) {
