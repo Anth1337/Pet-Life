@@ -309,6 +309,7 @@ public class MainMenu extends JFrame implements KeyListener {
             ParentalControls.updateSession(1);
             minsPlayed -= 1;
         }
+        pet.updateScore(1);
         // Update progress bars
         healthBar.setValue(pet.getHealth());
         sleepBar.setValue(pet.getSleep());
@@ -657,6 +658,7 @@ public class MainMenu extends JFrame implements KeyListener {
             ((Timer)e.getSource()).stop();
         });
         playTimer.start();
+        pet.updateScore(100);
         JOptionPane.showMessageDialog(this, pet.getName() + " is happy you played with him!");        
     }
 
@@ -665,7 +667,7 @@ public class MainMenu extends JFrame implements KeyListener {
         if (pet.getState() == Pet.PetState.DEAD) {
             return;
         }
-        
+        pet.updateScore(100);
         pet.exercise();
         JOptionPane.showMessageDialog(this, pet.getName() + " got some exercise!");
     }

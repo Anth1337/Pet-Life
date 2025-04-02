@@ -15,7 +15,7 @@ public class Pet {
     private transient Inventory inventory;
 
 
-    // Health Stats
+    // Health Stats 
     private int health;
     private int maxHealth;
 
@@ -169,6 +169,7 @@ public class Pet {
             setState(PetState.SLEEPING);
             sleep = Math.min(maxSleep, sleep + 20);
             sleepAvailable = false;
+            score += 50;
         }
     }
 
@@ -208,16 +209,10 @@ public class Pet {
         if (happiness > maxHappiness) happiness = maxHappiness;
 
         // Increase score when using items
-        score++;
+        score += 100;
 
         updateState();
     }
-
-    /*
-    public void play() {
-
-    }
-     */
 
     /**
      * Takes the pet for a walk.
@@ -238,7 +233,7 @@ public class Pet {
         if(health > maxHealth) health = maxHealth;
 
         // Increase score when exercising
-        score++;
+        score += 50;
     }
 
     /**
@@ -250,7 +245,7 @@ public class Pet {
         if (health > maxHealth) health = maxHealth;
         
         // Decrease score when visiting vet
-        score = Math.max(0, score - 1);
+        score -= 100;
     }
 
     /**
@@ -332,6 +327,10 @@ public class Pet {
 
     public void setScore(int score) {
         this.score = score;
+    }
+
+    public void updateScore(int score) {
+        this.score += score;
     }
 
     public void setInventory(Inventory inventory) {
