@@ -3,12 +3,14 @@ package org.group70;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.Random;
 
+import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -174,11 +176,12 @@ public final class DigGame implements ArcadeController {
         bottomLeftWrapper.add(gridPanel);
         centerPanel.add(bottomLeftWrapper, BorderLayout.WEST);
 
-        // Add pet sprite panel to the right side
+        // Add pet sprite panel to the right side with improved centering
         if (pet != null) {
-            JPanel petPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+            JPanel petPanel = new JPanel(new GridBagLayout());  // Changed to GridBagLayout
+            petPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));  // Add padding
             ImageIcon originalIcon = new ImageIcon(getClass().getResource(pet.getSpritePath()));
-            int targetWidth = 150;
+            int targetWidth = 250;  // Increased from 150 to 250
             int targetHeight = (int) (targetWidth * (double) originalIcon.getIconHeight() / originalIcon.getIconWidth());
             Image scaledImage = originalIcon.getImage().getScaledInstance(targetWidth, targetHeight, Image.SCALE_SMOOTH);
             JLabel petSprite = new JLabel(new ImageIcon(scaledImage));

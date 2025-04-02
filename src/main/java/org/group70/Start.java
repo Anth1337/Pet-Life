@@ -163,6 +163,7 @@ public class Start {
             
             1. Create or load a pet
             2. Keep your pet healthy by:
+<<<<<<< HEAD
                - Feeding it regularly
                - Making sure it gets enough sleep
                - Playing games and giving gifts
@@ -170,6 +171,28 @@ public class Start {
             3. Make sure your pets stats dont drop too low or they may get upset at you
             4. Play arcade games to earn rewards
             5. Use parental controls to manage playtime, revive pets, and check playtime statistics
+=======
+               - Feeding it regularly (F)
+               - Making sure it gets enough sleep (S)
+               - Playing games (P) and giving gifts (G)
+               - Taking it to the vet (V) when needed
+               - Exercising (E) to maintain health
+            3. Play arcade games (A) to earn rewards
+            4. Use parental controls to manage playtime
+            5. Save your game (Ctrl+S) regularly
+            6. Return to main menu (ESC) anytime
+            
+            Keyboard Shortcuts:
+            - S: Sleep
+            - F: Feed
+            - G: Give Gift
+            - V: Vet
+            - P: Play
+            - E: Exercise
+            - A: Arcade
+            - Ctrl+S: Save Game
+            - ESC: Main Menu
+>>>>>>> 3d8449ca443c08a7ec1c9ac45e67ffd3e6698581
             
             Have fun!
             """,
