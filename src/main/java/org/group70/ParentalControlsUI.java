@@ -240,6 +240,11 @@ public class ParentalControlsUI {
         gbc.gridwidth = 2;
         panel.add(enableRestrictionsCheckbox, gbc);
 
+        //Instruction label
+        gbc.gridy++;
+        JLabel instructionLabel = new JLabel("Please select the allowed playtime", SwingConstants.CENTER);
+        panel.add(instructionLabel, gbc);
+
         // Panel for time selection dropdowns
         JPanel timePanel = new JPanel(new GridLayout(1, 4, 10, 10));
         String[] timeOptions = generateTimeOptions();
