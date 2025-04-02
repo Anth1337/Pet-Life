@@ -117,7 +117,6 @@ public class ParentalControlsUI {
      * If it's outside the allowed time, we pop up a warning and send the user to the password screen.
      */
     public static void checkAndEnforcePlayTimeRestriction() {
-        // If it's not within allowed time, show a popup and direct to the password screen
         if (!isWithinAllowedTimeStatic()) {
             JOptionPane.showMessageDialog(
                 null,
