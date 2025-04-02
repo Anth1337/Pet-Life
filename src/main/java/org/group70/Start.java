@@ -40,7 +40,7 @@ public class Start {
      */
     public Start() {
         // Load or create settings
-        File settingsFile = new File("settings.json");
+        File settingsFile = new File("src/main/java/org/group70/JsonFiles/settings.json");
         settings = settingsFile.exists() ? new Settings(settingsFile) : new Settings();        
         createMainMenu();
     }

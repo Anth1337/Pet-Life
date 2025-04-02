@@ -24,7 +24,7 @@ public class SettingsPanel extends JPanel {
 
     public SettingsPanel(Music music) {
         this.music = music;
-        this.settings = new Settings(new File("org/group70/settings.json")); // reload settings
+        this.settings = new Settings(new File("src/main/java/org/group70/JsonFiles/settings.json"));
 
         setLayout(null);
         setBackground(new Color(90, 90, 90));
