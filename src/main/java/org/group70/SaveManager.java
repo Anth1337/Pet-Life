@@ -49,20 +49,21 @@ public class SaveManager {
 
         try (FileReader reader = new FileReader(file)) {
             SaveData data = gson.fromJson(reader, SaveData.class);
+
             if (data != null && data.pet != null) {
                 Inventory inv = new Inventory();
-                for (Map.Entry<String, Integer> entry : data.itemCounts.entrySet()) {
-                    Item item = resolveItem(entry.getKey());
-                    if (item != null) {
-                        inv.addItem(item, entry.getValue());
+                if (data.itemCounts != null) {
+                    for (Map.Entry<String, Integer> entry : data.itemCounts.entrySet()) {
+                        Item item = resolveItem(entry.getKey());
+                        if (item != null) {
+                            inv.addItem(item, entry.getValue());
+                        }
                     }
                 }
-                data.pet.getInventory().getItems().clear();
-                for (Map.Entry<Item, Integer> entry : inv.getItems().entrySet()) {
-                    data.pet.getInventory().addItem(entry.getKey(), entry.getValue());
-                }
+                data.pet.setInventory(inv);  // Reattach inventory to the pet
             }
             return data;
+            
         } catch (IOException e) {
             System.err.println("[Load Error] Unable to read from file: " + filename);
             e.printStackTrace();

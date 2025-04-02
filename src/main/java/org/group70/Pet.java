@@ -12,7 +12,8 @@ public class Pet {
     // Basic Stats
     private String name;
     private PetType type;
-    private final Inventory inventory;
+    private transient Inventory inventory;
+
 
     // Health Stats
     private int health;
@@ -352,6 +353,11 @@ public class Pet {
     public void setScore(int score) {
         this.score = score;
     }
+
+    public void setInventory(Inventory inventory) {
+        this.inventory = inventory;
+    }
+    
 
     public void setHappiness(int happiness) {
         this.happiness = happiness;
