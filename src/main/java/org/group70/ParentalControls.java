@@ -111,7 +111,7 @@ public class ParentalControls {
      * @return true if the pet was revived; false otherwise.
      */
     public boolean revivePet(int saveSlot) {
-        String filePath = "src\\main\\java\\org\\group70\\JsonFiles\\save" + saveSlot + ".json";
+        String filePath = "src\\main\\java\\org\\group70\\JsonFiles\\saves\\save" + saveSlot + ".json";
         try (Reader reader = new FileReader(filePath)) {
             JsonObject save = gson.fromJson(reader, JsonObject.class);
             JsonObject petJson = save.getAsJsonObject("pet");
