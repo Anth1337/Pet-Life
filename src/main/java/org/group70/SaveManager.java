@@ -91,14 +91,10 @@ public class SaveManager {
 
     public static void saveFromStart(int slot, Pet pet, Inventory inventory) {
         saveGame(slot, pet, inventory);
-        System.out.println("[SaveManager] Game saved to slot " + slot);
     }
 
     public static SaveData loadFromStart(int slot) {
         SaveData data = loadGame(slot);
-        if (data != null) {
-            System.out.println("[SaveManager] Game loaded from slot " + slot);
-        }
         return data;
     }
 }

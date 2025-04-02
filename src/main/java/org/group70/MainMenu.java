@@ -185,6 +185,18 @@ public class MainMenu extends JFrame {
         menuBtn.addActionListener(e -> returnToMainMenu());
         saveBtn.addActionListener(e -> saveGame());
 
+        //remove focusable from each button
+        sleepBtn.setFocusable(false);
+        feedBtn.setFocusable(false);
+        giftBtn.setFocusable(false);
+        vetBtn.setFocusable(false);
+        playBtn.setFocusable(false);
+        exerciseBtn.setFocusable(false);
+        arcadeBtn.setFocusable(false);
+        menuBtn.setFocusable(false);
+        saveBtn.setFocusable(false);
+
+
         // add buttons to panel
         buttonPanel.add(saveBtn);
         buttonPanel.add(sleepBtn);

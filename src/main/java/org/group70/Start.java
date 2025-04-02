@@ -91,6 +91,7 @@ public class Start {
         button.setAlignmentX(Component.CENTER_ALIGNMENT);
         button.setMaximumSize(new Dimension(200, 40));
         button.addActionListener((ActionEvent e) -> action.run());
+        button.setFocusable(false);
         panel.add(button);
         panel.add(Box.createRigidArea(new Dimension(0, 10)));
     }
