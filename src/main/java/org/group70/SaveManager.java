@@ -12,10 +12,18 @@ import java.util.Map;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
+/**
+ * <p>
+ *     This class acts as a manager for the different save files.
+ * </p>
+ */
 public class SaveManager {
     private static final String SAVE_DIR = "src/main/java/org/group70/JsonFiles/saves/";
     private static final Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
+    /**
+    * Saves an existing save file
+    */
     public static void saveGame(int slot, Pet pet, Inventory inventory) {
         SaveData data = new SaveData();
         data.pet = pet;
@@ -38,6 +46,9 @@ public class SaveManager {
         }
     }
 
+    /**
+    * Loads an existing save file.
+    */
     public static SaveData loadGame(int slot) {
         String filename = "save" + slot + ".json";
         File file = new File(SAVE_DIR + filename);
@@ -71,6 +82,9 @@ public class SaveManager {
         }
     }
 
+    /**
+    * Correctly categorizes items.
+    */
     private static Item resolveItem(String key) {
         return switch (key) {
             case "Food:Basic Food" -> new Food("Basic Food", 0, 20);
@@ -83,16 +97,25 @@ public class SaveManager {
         };
     }
 
+    /**
+    * Saves additional data about the file.
+    */
     public static class SaveData {
         public Pet pet;
         public Map<String, Integer> itemCounts = new HashMap<>();
         public String lastSaved;
     }
 
+    /**
+    * Save a new file being created.
+    */
     public static void saveFromStart(int slot, Pet pet, Inventory inventory) {
         saveGame(slot, pet, inventory);
     }
 
+    /**
+    * Loads the game from a new file.
+    */
     public static SaveData loadFromStart(int slot) {
         SaveData data = loadGame(slot);
         return data;
