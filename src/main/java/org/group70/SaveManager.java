@@ -22,9 +22,13 @@ public class SaveManager {
     private static final String SAVE_DIR = "src/main/java/org/group70/JsonFiles/saves/";
     private static final Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
-    /**
-    * Saves an existing save file
-    */
+     /**
+     * Saves an existing save file.
+     *
+     * @param slot The save slot number (1, 2, or 3).
+     * @param pet The current pet instance to save.
+     * @param inventory The inventory associated with the pet.
+     */
     public static void saveGame(int slot, Pet pet, Inventory inventory) {
         SaveData data = new SaveData();
         data.pet = pet;
@@ -47,9 +51,12 @@ public class SaveManager {
         }
     }
 
-    /**
-    * Loads an existing save file.
-    */
+     /**
+     * Loads an existing save file.
+     *
+     * @param slot The save slot number (1, 2, or 3).
+     * @return The loaded {@code SaveData} object, or {@code null} if the file does not exist or cannot be read.
+     */
     public static SaveData loadGame(int slot) {
         String filename = "save" + slot + ".json";
         File file = new File(SAVE_DIR + filename);
@@ -84,8 +91,11 @@ public class SaveManager {
     }
 
     /**
-    * Correctly categorizes items.
-    */
+     * Correctly categorizes items.
+     *
+     * @param key The string key representing an item.
+     * @return The corresponding {@code Item}, or {@code null} if unknown.
+     */
     private static Item resolveItem(String key) {
         return switch (key) {
             case "Food:Basic Food" -> new Food("Basic Food", 0, 20);
@@ -98,25 +108,35 @@ public class SaveManager {
         };
     }
 
-    /**
-    * Saves additional data about the file.
-    */
+     /**
+     * Loads an existing save file.
+     *
+     * @param slot The save slot number (1, 2, or 3).
+     * @return The loaded {@code SaveData} object, or {@code null} if the file does not exist or cannot be read.
+     */
     public static class SaveData {
         public Pet pet;
         public Map<String, Integer> itemCounts = new HashMap<>();
         public String lastSaved;
     }
 
-    /**
-    * Save a new file being created.
-    */
+      /**
+     * Save a new file being created.
+     *
+     * @param slot The save slot number (1, 2, or 3).
+     * @param pet The newly created pet.
+     * @param inventory The starting inventory for the pet.
+     */
     public static void saveFromStart(int slot, Pet pet, Inventory inventory) {
         saveGame(slot, pet, inventory);
     }
 
-    /**
-    * Loads the game from a new file.
-    */
+     /**
+     * Loads the game from a new file.
+     *
+     * @param slot The save slot number (1, 2, or 3).
+     * @return The loaded {@code SaveData} object, or {@code null} if the file does not exist or cannot be read.
+     */
     public static SaveData loadFromStart(int slot) {
         SaveData data = loadGame(slot);
         return data;
