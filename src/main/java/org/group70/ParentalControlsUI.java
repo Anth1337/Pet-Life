@@ -79,11 +79,11 @@ public class ParentalControlsUI {
         mainPanel = new JPanel(cardLayout);
 
         // Add screens to the CardLayout
-        mainPanel.add(createPasswordScreen(),  "PasswordScreen");
-        mainPanel.add(createMainMenu(),         "MainMenu");
-        mainPanel.add(createLimitationsPanel(), "Limitations");
-        mainPanel.add(createStatisticsPanel(),  "Statistics");
-        mainPanel.add(createRevivePetPanel(),   "RevivePet");
+        mainPanel.add(createPasswordScreen(),"PasswordScreen");
+        mainPanel.add(createMainMenu(),"MainMenu");
+        mainPanel.add(createLimitationsPanel(),"Limitations");
+        mainPanel.add(createStatisticsPanel(), "Statistics");
+        mainPanel.add(createRevivePetPanel(), "RevivePet");
 
         frame.add(mainPanel);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
