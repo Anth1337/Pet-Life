@@ -23,6 +23,8 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JProgressBar;
 import javax.swing.Timer;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 
 /**
  * @author Anthony Stefaunto, Campbell Carlisle
@@ -32,7 +34,7 @@ import javax.swing.Timer;
  *     and navigating to arcade games.
  * </p>
  */
-public class MainMenu extends JFrame {
+public class MainMenu extends JFrame implements KeyListener {
     private final Pet pet;
     private final JFrame frame;
     private JPanel statsPanel;
@@ -64,6 +66,10 @@ public class MainMenu extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(800, 600);
         setLocationRelativeTo(null);
+
+        // Add key listener
+        addKeyListener(this);
+        setFocusable(true);
 
         // create main layout
         setLayout(new BorderLayout());
@@ -178,6 +184,17 @@ public class MainMenu extends JFrame {
         JButton arcadeBtn = new JButton("Arcade");
         JButton menuBtn = new JButton("Main Menu");
         JButton saveBtn = new JButton("Save");
+
+        // Add tooltips for shortcuts
+        sleepBtn.setToolTipText("Shortcut: S");
+        feedBtn.setToolTipText("Shortcut: F");
+        giftBtn.setToolTipText("Shortcut: G");
+        vetBtn.setToolTipText("Shortcut: V");
+        playBtn.setToolTipText("Shortcut: P");
+        exerciseBtn.setToolTipText("Shortcut: E");
+        arcadeBtn.setToolTipText("Shortcut: A");
+        menuBtn.setToolTipText("Shortcut: ESC");
+        saveBtn.setToolTipText("Shortcut: Ctrl+S");
 
         // add action listeners
         sleepBtn.addActionListener(e -> commandSleep());
@@ -682,5 +699,53 @@ public class MainMenu extends JFrame {
             SaveManager.saveFromStart(saveSlot, pet, pet.getInventory());
             JOptionPane.showMessageDialog(frame, "Game saved in slot " + saveSlot);
         }
+    }
+
+    // Add KeyListener methods
+    @Override
+    public void keyTyped(KeyEvent e) {
+        // Not used
+    }
+
+    @Override
+    public void keyPressed(KeyEvent e) {
+        // Check for Ctrl+S for save
+        if (e.isControlDown() && e.getKeyCode() == KeyEvent.VK_S) {
+            saveGame();
+            return;
+        }
+
+        // Check for other shortcuts
+        switch (e.getKeyCode()) {
+            case KeyEvent.VK_S:
+                commandSleep();
+                break;
+            case KeyEvent.VK_F:
+                commandFeed();
+                break;
+            case KeyEvent.VK_G:
+                commandGift();
+                break;
+            case KeyEvent.VK_V:
+                commandVet();
+                break;
+            case KeyEvent.VK_P:
+                commandPlay();
+                break;
+            case KeyEvent.VK_E:
+                commandExercise();
+                break;
+            case KeyEvent.VK_A:
+                showArcadeScreen();
+                break;
+            case KeyEvent.VK_ESCAPE:
+                returnToMainMenu();
+                break;
+        }
+    }
+
+    @Override
+    public void keyReleased(KeyEvent e) {
+        // Not used
     }
 }
