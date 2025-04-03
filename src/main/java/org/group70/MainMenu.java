@@ -29,12 +29,13 @@ import javax.swing.Timer;
 /**
  * @author Anthony Stefaunto, Campbell Carlisle
  * <p>
- *     This class represents the main menu or main gameplay screen. This essentially where
- *     all user actions to the pet are controlled, including feeding, restoring the pets health,
- *     and navigating to arcade games.
+ * This class represents the main menu or main gameplay screen. This essentially
+ * where all user actions to the pet are controlled, including feeding,
+ * restoring the pets health, and navigating to arcade games.
  * </p>
  */
 public class MainMenu extends JFrame implements KeyListener {
+
     private final Pet pet;
     private final JFrame frame;
     private JPanel statsPanel;
@@ -54,6 +55,7 @@ public class MainMenu extends JFrame implements KeyListener {
 
     /**
      * Constructor. Initialize the pet and JPanels.
+     *
      * @param pet The user's pet.
      */
     public MainMenu(Pet pet) {
@@ -62,42 +64,59 @@ public class MainMenu extends JFrame implements KeyListener {
         initialize();
     }
 
+    /**
+     * Intialzies the Jframe and the logic of the code
+     */
     private void initialize() {
         setTitle("Pet Life - " + pet.getName() + " the " + pet.getType());
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(800, 600);
         setLocationRelativeTo(null);
 
-        // Add key listener
+        /**
+         * Add key listener
+         */
         addKeyListener(this);
         setFocusable(true);
 
-        // create main layout
+        /**
+         * create main layout
+         */
         setLayout(new BorderLayout());
 
-        // Initialize petSprite first
+        /**
+         * Initialize petSprite first
+         */
         petSprite = new JLabel();
         updatePetSprite(false);
 
-        // Pet sprite panel with centered layout and padding
-        JPanel petPanel = new JPanel(new GridBagLayout());  // Changed to GridBagLayout for better centering
-        petPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));  // Add padding
+        /**
+         * Pet sprite panel with centered layout and padding
+         */
+        JPanel petPanel = new JPanel(new GridBagLayout());
+        petPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
         petPanel.add(petSprite);
         add(petPanel, BorderLayout.CENTER);
 
-        // Stats panel
+        /**
+         * Stats panel
+         */
         statsPanel = new JPanel();
         statsPanel.setLayout(new BoxLayout(statsPanel, BoxLayout.Y_AXIS));
         statsPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        // Initialize progress bars
+        /**
+         * Initialize progress bars
+         */
         healthBar = createProgressBar("Health");
         sleepBar = createProgressBar("Sleep");
         fullnessBar = createProgressBar("Fullness");
         happinessBar = createProgressBar("Happiness");
         scoreLabel = new JLabel("Score: 0");
 
-        // Add progress bars to stats panel
+        /**
+         * Add progress bars to stats panel
+         */
         statsPanel.add(new JLabel("Health:"));
         statsPanel.add(healthBar);
         statsPanel.add(Box.createVerticalStrut(5));
@@ -114,28 +133,32 @@ public class MainMenu extends JFrame implements KeyListener {
 
         add(statsPanel, BorderLayout.EAST);
 
-        // commands panel (bottom)
+        /**
+         * commands panel (bottom)
+         */
         JPanel commandsPanel = createCommandsPanel();
         add(commandsPanel, BorderLayout.SOUTH);
 
-        // start timer to update stats
+        /**
+         * start timer to update stats
+         */
         statsTimer = new Timer(2000, e -> updateStats());
         statsTimer.start();
 
-        // Start flip animation timer
+        /**
+         * Start flip animation timer
+         */
         flipTimer = new Timer(5000, e -> {
             isFlipped = true;
             updatePetSprite(true);
-            // Reset flip after 1 second
             new Timer(1000, ev -> {
                 isFlipped = false;
                 updatePetSprite(false);
-                ((Timer)ev.getSource()).stop();
+                ((Timer) ev.getSource()).stop();
             }).start();
         });
         flipTimer.start();
 
-        // Make the window visible
         setVisible(true);
     }
 
@@ -170,6 +193,9 @@ public class MainMenu extends JFrame implements KeyListener {
         return bar;
     }
 
+    /**
+     * creates the panel that will contain the comands
+     */
     private JPanel createCommandsPanel() {
         JPanel panel = new JPanel(new BorderLayout());
 
@@ -187,7 +213,9 @@ public class MainMenu extends JFrame implements KeyListener {
         JButton pauseBtn = new JButton("Pause");
         JButton saveBtn = new JButton("Save");
 
-        // Add tooltips for shortcuts
+        /**
+         * Add tooltips for shortcuts
+         */
         sleepBtn.setToolTipText("Shortcut: S");
         feedBtn.setToolTipText("Shortcut: F");
         giftBtn.setToolTipText("Shortcut: G");
@@ -199,7 +227,9 @@ public class MainMenu extends JFrame implements KeyListener {
         pauseBtn.setToolTipText("Shortcut: Ctrl+P");
         saveBtn.setToolTipText("Shortcut: Ctrl+S");
 
-        // add action listeners
+        /**
+         * add action listeners
+         */
         sleepBtn.addActionListener(e -> commandSleep());
         feedBtn.addActionListener(e -> commandFeed());
         giftBtn.addActionListener(e -> commandGift());
@@ -211,7 +241,9 @@ public class MainMenu extends JFrame implements KeyListener {
         pauseBtn.addActionListener(e -> commandPause());
         saveBtn.addActionListener(e -> saveGame());
 
-        //remove focusable from each button
+        /**
+         * remove focusable from each button
+         */
         sleepBtn.setFocusable(false);
         feedBtn.setFocusable(false);
         giftBtn.setFocusable(false);
@@ -223,8 +255,9 @@ public class MainMenu extends JFrame implements KeyListener {
         pauseBtn.setFocusable(false);
         saveBtn.setFocusable(false);
 
-
-        // add buttons to panel
+        /**
+         * add buttons to panel
+         */
         buttonPanel.add(saveBtn);
         buttonPanel.add(pauseBtn);
         buttonPanel.add(sleepBtn);
@@ -238,19 +271,26 @@ public class MainMenu extends JFrame implements KeyListener {
 
         panel.add(buttonPanel, BorderLayout.CENTER);
 
-        // create inventory panel
+        /**
+         * create inventory panel
+         */
         inventoryPanel = new JPanel();
         updateInventoryDisplay();
         panel.add(inventoryPanel, BorderLayout.NORTH);
 
-        // Store buttons for state management
-        this.commandButtons = new JButton[] {
+        /**
+         * Store buttons for state management
+         */
+        this.commandButtons = new JButton[]{
             sleepBtn, feedBtn, giftBtn, vetBtn, playBtn, exerciseBtn, arcadeBtn, pauseBtn
         };
 
         return panel;
     }
 
+    /**
+     * Updates the inventory to show the correct amount of items
+     */
     public void updateInventoryDisplay() {
         inventoryPanel.removeAll();
         inventoryPanel.setBorder(BorderFactory.createTitledBorder("Inventory"));
@@ -271,8 +311,8 @@ public class MainMenu extends JFrame implements KeyListener {
         Map<Item, Integer> items = pet.getInventory().getItems();
         for (Map.Entry<Item, Integer> entry : items.entrySet()) {
             Item item = entry.getKey();
-            if ((type.equals("food") && item instanceof Food) ||
-                    (type.equals("gift") && item instanceof Gift)) {
+            if ((type.equals("food") && item instanceof Food)
+                    || (type.equals("gift") && item instanceof Gift)) {
 
                 JPanel itemPanel = new JPanel();
                 itemPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
@@ -302,10 +342,17 @@ public class MainMenu extends JFrame implements KeyListener {
         dialog.setVisible(true);
     }
 
+    /**
+     * updates the stats of the pet
+     */
     void updateStats() {
-        // If game is paused, only update visual elements without changing stats
+        /**
+         * If game is paused, only update visual elements without changing stats
+         */
         if (paused) {
-            // Update progress bars
+            /**
+             * Update progress bars
+             */
             healthBar.setValue(pet.getHealth());
             sleepBar.setValue(pet.getSleep());
             fullnessBar.setValue(pet.getHunger());
@@ -314,23 +361,31 @@ public class MainMenu extends JFrame implements KeyListener {
 
             updateProgressBarColors();
 
-            // Update pet sprite based on current state
+            /**
+             * Update pet sprite based on current state
+             */
             updatePetSprite(false);
 
-            // Force revalidation and repainting of statsPanel
+            /**
+             * Force revalidation and repainting of statsPanel
+             */
             statsPanel.revalidate();
             statsPanel.repaint();
             return;
         }
 
-        //Tracks the mins played
+        /**
+         * Tracks the mins played
+         */
         minsPlayed += 0.008;
-        if (minsPlayed/1 >= 1){
+        if (minsPlayed / 1 >= 1) {
             ParentalControls.updateSession(1);
             minsPlayed -= 1;
         }
         pet.updateScore(1);
-        // Update progress bars
+        /**
+         * Update progress bars
+         */
         healthBar.setValue(pet.getHealth());
         sleepBar.setValue(pet.getSleep());
         fullnessBar.setValue(pet.getHunger());
@@ -339,105 +394,155 @@ public class MainMenu extends JFrame implements KeyListener {
 
         updateProgressBarColors();
 
-        // Update pet sprite based on current state
+        /**
+         * Update pet sprite based on current state
+         */
         updatePetSprite(false);
 
-        // Force revalidation and repainting of statsPanel so visual updates occur immediately
+        /**
+         * Force revalidation and repainting of statsPanel so visual updates
+         * occur immediately
+         */
         statsPanel.revalidate();
         statsPanel.repaint();
 
-        // Handle state transitions and stat updates
+        /**
+         * Handle state transitions and stat updates
+         */
         if (pet.getState() != Pet.PetState.DEAD) {
-            // Handle sleep state
+            /**
+             * Handle sleep state
+             */
             if (pet.getSleep() <= 0 && pet.getState() != Pet.PetState.SLEEPING) {
                 pet.setState(Pet.PetState.SLEEPING);
-                pet.setHealth(Math.max(0, pet.getHealth() - 20)); // Health penalty for sleep deprivation
+                /**
+                 * Health penalty for sleep deprivation
+                 */
+                pet.setHealth(Math.max(0, pet.getHealth() - 20));
                 JOptionPane.showMessageDialog(this, pet.getName() + " is too tired and has fallen asleep!");
             }
 
-            // Handle hungry state
+            /**
+             * Handle hungry state
+             */
             if (pet.getHunger() <= 0 && pet.getState() != Pet.PetState.HUNGRY) {
                 pet.setState(Pet.PetState.HUNGRY);
                 JOptionPane.showMessageDialog(this, pet.getName() + " is hungry!");
             }
 
-            // Handle angry state
+            /**
+             * Handle angry state
+             */
             if (pet.getHappiness() <= 0 && pet.getState() != Pet.PetState.ANGRY) {
                 pet.setState(Pet.PetState.ANGRY);
                 JOptionPane.showMessageDialog(this, pet.getName() + " is angry!");
             }
 
-            // Handle death state
+            /**
+             * Handle death state
+             */
             if (pet.getHealth() <= 0) {
                 pet.setState(Pet.PetState.DEAD);
                 JOptionPane.showMessageDialog(this, pet.getName() + " has died! Game Over!");
             }
 
-            // Update stats based on current state
+            /**
+             * Update stats based on current state
+             */
             switch (pet.getState()) {
                 case SLEEPING:
-                    // Increase sleep while sleeping
+                    /**
+                     * Increase sleep while sleeping
+                     */
                     pet.setSleep(Math.min(pet.getMaxSleep(), pet.getSleep() + 5));
-                    // Decay other stats while sleeping
-                    pet.setHunger(Math.max(0, (int)(pet.getHunger() - pet.getType().getHungerDecayRate())));
-                    pet.setHappiness(Math.max(0, (int)(pet.getHappiness() - pet.getType().getHappinessDecayRate())));
+                    /**
+                     * Decay other stats while sleeping
+                     */
+                    pet.setHunger(Math.max(0, (int) (pet.getHunger() - pet.getType().getHungerDecayRate())));
+                    pet.setHappiness(Math.max(0, (int) (pet.getHappiness() - pet.getType().getHappinessDecayRate())));
                     break;
                 case HUNGRY:
-                    // Increased happiness decay and health loss while hungry
-                    pet.setHappiness(Math.max(0, (int)(pet.getHappiness() - pet.getType().getHappinessDecayRate() * 2)));
+                    /**
+                     * Increased happiness decay and health loss while hungry
+                     */
+                    pet.setHappiness(Math.max(0, (int) (pet.getHappiness() - pet.getType().getHappinessDecayRate() * 2)));
                     pet.setHealth(Math.max(0, pet.getHealth() - 5));
-                    // Exit hungry state if hunger is above 0
+                    /**
+                     * Exit hungry state if hunger is above 0
+                     */
                     if (pet.getHunger() > 0) {
                         pet.setState(Pet.PetState.NORMAL);
                         JOptionPane.showMessageDialog(this, pet.getName() + " is no longer hungry!");
                     }
                     break;
                 case ANGRY:
-                    // Increased health loss while angry
+                    /**
+                     * Increased health loss while angry
+                     */
                     pet.setHealth(Math.max(0, pet.getHealth() - 3));
-                    // Exit angry state if happiness is above half max
+                    /**
+                     * Exit angry state if happiness is above half max
+                     */
                     if (pet.getHappiness() >= pet.getMaxHappiness() / 2) {
                         pet.setState(Pet.PetState.NORMAL);
                         JOptionPane.showMessageDialog(this, pet.getName() + " is no longer angry!");
                     }
                     break;
                 case NORMAL:
-                    // Normal stat decay
-                    pet.setSleep(Math.max(0, (int)(pet.getSleep() - pet.getType().getSleepDecayRate())));
-                    pet.setHunger(Math.max(0, (int)(pet.getHunger() - pet.getType().getHungerDecayRate())));
-                    pet.setHappiness(Math.max(0, (int)(pet.getHappiness() - pet.getType().getHappinessDecayRate())));
+                    /**
+                     * Normal stat decay
+                     */
+                    pet.setSleep(Math.max(0, (int) (pet.getSleep() - pet.getType().getSleepDecayRate())));
+                    pet.setHunger(Math.max(0, (int) (pet.getHunger() - pet.getType().getHungerDecayRate())));
+                    pet.setHappiness(Math.max(0, (int) (pet.getHappiness() - pet.getType().getHappinessDecayRate())));
                     break;
             }
         }
 
-        // Update button states based on current pet state
+        /**
+         * Update button states based on current pet state
+         */
         updateButtonStates();
     }
 
+    /**
+     * updates the button states
+     */
     private void updateButtonStates() {
         if (pet.getState() == Pet.PetState.DEAD) {
-            // When pet is dead, only enable save and main menu buttons
+            /**
+             * When pet is dead, only enable save and main menu buttons
+             */
             for (JButton button : commandButtons) {
                 button.setEnabled(false);
             }
         } else if (pet.getState() == Pet.PetState.SLEEPING) {
-            // When pet is sleeping, only enable sleep button
+            /**
+             * When pet is sleeping, only enable sleep button
+             */
             for (JButton button : commandButtons) {
                 button.setEnabled(button.getText().equals("Sleep"));
             }
         } else if (pet.getState() == Pet.PetState.ANGRY) {
-            // When pet is angry, only enable happiness-increasing commands
+            /**
+             * When pet is angry, only enable happiness-increasing commands
+             */
             for (JButton button : commandButtons) {
                 String text = button.getText();
                 button.setEnabled(text.equals("Play") || text.equals("Give Gift"));
             }
-        } else if(paused){
+        } else if (paused) {
+            /**
+             * When pet is sleeping, only enable pause button
+             */
             for (JButton button : commandButtons) {
                 String text = button.getText();
                 button.setEnabled(text.equals("Pause"));
             }
         } else {
-            // Normal state - enable all buttons
+            /**
+             * Normal state - enable all buttons
+             */
             for (JButton button : commandButtons) {
                 button.setEnabled(true);
             }
@@ -447,8 +552,10 @@ public class MainMenu extends JFrame implements KeyListener {
     private void updatePetSprite(boolean flipped) {
         String spritePath = pet.getSpritePath();
         ImageIcon originalIcon = new ImageIcon(getClass().getResource(spritePath));
-        
-        // Wait for the image to load
+
+        /**
+         * Wait for the image to load
+         */
         while (originalIcon.getImageLoadStatus() != java.awt.MediaTracker.COMPLETE) {
             try {
                 Thread.sleep(10);
@@ -456,13 +563,10 @@ public class MainMenu extends JFrame implements KeyListener {
                 break;
             }
         }
-        
-        // Increased size from 200 to 300 for larger sprite
         int targetWidth = 300;
         int targetHeight = (int) (targetWidth * (double) originalIcon.getIconHeight() / originalIcon.getIconWidth());
         Image scaledImage = originalIcon.getImage().getScaledInstance(targetWidth, targetHeight, Image.SCALE_SMOOTH);
-        
-        // Wait for the scaled image to load
+
         java.awt.MediaTracker tracker = new java.awt.MediaTracker(this);
         tracker.addImage(scaledImage, 0);
         try {
@@ -470,16 +574,23 @@ public class MainMenu extends JFrame implements KeyListener {
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
-        
+
         if (flipped) {
             scaledImage = flipImage(scaledImage);
         }
-        
+
         petSprite.setIcon(new ImageIcon(scaledImage));
     }
 
+    /**
+     * Handles the movement of the image
+     *
+     * @param image is the image that will be loaded
+     */
     private Image flipImage(Image image) {
-        // Ensure image is loaded
+        /**
+         * Ensure image is loaded
+         */
         java.awt.MediaTracker tracker = new java.awt.MediaTracker(this);
         tracker.addImage(image, 0);
         try {
@@ -487,28 +598,33 @@ public class MainMenu extends JFrame implements KeyListener {
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
-        
+
         int width = image.getWidth(null);
         int height = image.getHeight(null);
-        
+
         if (width <= 0 || height <= 0) {
-            return image; // Return original image if dimensions are invalid
+            /**
+             * Return original image if dimensions are invalid
+             */
+            return image;
         }
-        
+
         java.awt.image.BufferedImage bufferedImage = new java.awt.image.BufferedImage(
-            width, 
-            height, 
-            java.awt.image.BufferedImage.TYPE_INT_ARGB
+                width,
+                height,
+                java.awt.image.BufferedImage.TYPE_INT_ARGB
         );
-        
+
         java.awt.Graphics2D g = bufferedImage.createGraphics();
         g.drawImage(image, width, 0, -width, height, null);
         g.dispose();
-        
+
         return bufferedImage;
     }
 
-    // command methods
+    /**
+     * command methods
+     */
     private void commandSleep() {
         ParentalControlsUI.checkAndEnforcePlayTimeRestriction();
         if (pet.getState() == Pet.PetState.DEAD) {
@@ -526,23 +642,30 @@ public class MainMenu extends JFrame implements KeyListener {
         }
     }
 
+    /**
+     * Handles the feed command
+     */
     private void commandFeed() {
         ParentalControlsUI.checkAndEnforcePlayTimeRestriction();
         if (pet.getState() == Pet.PetState.DEAD) {
             return;
         }
-        
-        // Filter only food items
+
+        /**
+         * Filter only food items
+         */
         Object[] foodItems = pet.getInventory().getItems().keySet().stream()
                 .filter(item -> item instanceof Food)
                 .toArray();
-                
+
         if (foodItems.length == 0) {
             JOptionPane.showMessageDialog(frame, "No food available!");
             return;
         }
 
-        // Create a custom list cell renderer for food items
+        /**
+         * Create a custom list cell renderer for food items
+         */
         DefaultListCellRenderer renderer = new DefaultListCellRenderer() {
             @Override
             public Component getListCellRendererComponent(JList<?> list, Object value,
@@ -581,23 +704,30 @@ public class MainMenu extends JFrame implements KeyListener {
         }
     }
 
+    /**
+     * Handles the gift command
+     */
     private void commandGift() {
         ParentalControlsUI.checkAndEnforcePlayTimeRestriction();
         if (pet.getState() == Pet.PetState.DEAD) {
             return;
         }
-        
-        // Filter only gift items
+
+        /**
+         * Filter only gift items
+         */
         Object[] giftItems = pet.getInventory().getItems().keySet().stream()
                 .filter(item -> item instanceof Gift)
                 .toArray();
-                
+
         if (giftItems.length == 0) {
             JOptionPane.showMessageDialog(frame, "No gifts available!");
             return;
         }
 
-        // Create a custom list cell renderer for gift items
+        /**
+         * Create a custom list cell renderer for gift items
+         */
         DefaultListCellRenderer renderer = new DefaultListCellRenderer() {
             @Override
             public Component getListCellRendererComponent(JList<?> list, Object value,
@@ -635,29 +765,37 @@ public class MainMenu extends JFrame implements KeyListener {
         }
     }
 
+    /**
+     * Handles the vet command
+     */
     private void commandVet() {
         ParentalControlsUI.checkAndEnforcePlayTimeRestriction();
         if (pet.getState() == Pet.PetState.DEAD) {
             return;
         }
-        
+
         if (!pet.vetAvailable) {
             JOptionPane.showMessageDialog(this, "The vet is not available right now. Try again later!");
             return;
         }
-        
+
         pet.takeToVet();
         pet.vetAvailable = false;
         JOptionPane.showMessageDialog(this, pet.getName() + " has been treated by the vet!");
-        
-        // Start a timer to make vet available again after 5 minutes
+
+        /**
+         * Start a timer to make vet available again after 5 minutes
+         */
         Timer vetTimer = new Timer(300000, e -> {
             pet.vetAvailable = true;
-            ((Timer)e.getSource()).stop();
+            ((Timer) e.getSource()).stop();
         });
         vetTimer.start();
     }
 
+    /**
+     * Handles the play command
+     */
     private void commandPlay() {
         ParentalControlsUI.checkAndEnforcePlayTimeRestriction();
         if (pet.getState() == Pet.PetState.DEAD) {
@@ -667,17 +805,20 @@ public class MainMenu extends JFrame implements KeyListener {
             JOptionPane.showMessageDialog(this, pet.getName() + " is to tired to play right now try again later!");
             return;
         }
-        pet.setHappiness(pet.getHappiness()+30);
+        pet.setHappiness(pet.getHappiness() + 30);
         pet.playAvailable = false;
         Timer playTimer = new Timer(300000, e -> {
             pet.vetAvailable = true;
-            ((Timer)e.getSource()).stop();
+            ((Timer) e.getSource()).stop();
         });
         playTimer.start();
         pet.updateScore(100);
-        JOptionPane.showMessageDialog(this, pet.getName() + " is happy you played with him!");        
+        JOptionPane.showMessageDialog(this, pet.getName() + " is happy you played with him!");
     }
 
+    /**
+     * Handles the exersice command
+     */
     private void commandExercise() {
         ParentalControlsUI.checkAndEnforcePlayTimeRestriction();
         if (pet.getState() == Pet.PetState.DEAD) {
@@ -688,41 +829,58 @@ public class MainMenu extends JFrame implements KeyListener {
         JOptionPane.showMessageDialog(this, pet.getName() + " got some exercise!");
     }
 
+    /**
+     * Pulls up the arcade screen
+     */
     private void showArcadeScreen() {
         ParentalControlsUI.checkAndEnforcePlayTimeRestriction();
-        // Stop the timers to prevent updates while arcade is open
+        /**
+         * Stop the timers to prevent updates while arcade is open
+         */
         statsTimer.stop();
         flipTimer.stop();
-        
-        // Hide the main menu
+
+        /**
+         * Hide the main menu
+         */
         setVisible(false);
-        
-        // Create and show the arcade
+
+        /**
+         * Create and show the arcade
+         */
         new Arcade(pet, this);
-        
-        // When arcade is closed, restart timers and show main menu
+
+        /**
+         * When arcade is closed, restart timers and show main menu
+         */
         statsTimer.start();
         flipTimer.start();
     }
 
+    /**
+     * handles returning to the main menu
+     */
     private void returnToMainMenu() {
         statsTimer.stop();
         dispose();
         new Start();
     }
-    
+
+    /**
+     * handles saving the game
+     */
     private void saveGame() {
         Object[] options = {"Save 1", "Save 2", "Save 3"};
         String selected = (String) JOptionPane.showInputDialog(
-            frame,
-            "Choose a save slot:",
-            "Save Game",
-            JOptionPane.QUESTION_MESSAGE,
-            null,
-            options,
-            options[0]
+                frame,
+                "Choose a save slot:",
+                "Save Game",
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                options,
+                options[0]
         );
-    
+
         if (selected != null) {
             int saveSlot = Character.getNumericValue(selected.charAt(selected.length() - 1));
             SaveManager.saveFromStart(saveSlot, pet, pet.getInventory());
@@ -730,18 +888,22 @@ public class MainMenu extends JFrame implements KeyListener {
         }
     }
 
-    //Handels pause
+    /**
+     * Handels pause
+     */
     private void commandPause() {
         ParentalControlsUI.checkAndEnforcePlayTimeRestriction();
         if (paused) {
             paused = false;
             statsTimer.start();
             flipTimer.start();
+            updateButtonStates();
             JOptionPane.showMessageDialog(frame, "Game is resumed");
         } else {
             paused = true;
             statsTimer.stop();
             flipTimer.stop();
+            updateButtonStates();
             JOptionPane.showMessageDialog(frame, "Game is paused - All game activity is suspended");
         }
     }
@@ -754,7 +916,9 @@ public class MainMenu extends JFrame implements KeyListener {
 
     @Override
     public void keyPressed(KeyEvent e) {
-        // Check for Ctrl+S for save
+        /**
+         * Check for Ctrl+S for save
+         */
         if (e.isControlDown() && e.getKeyCode() == KeyEvent.VK_S) {
             saveGame();
             return;
@@ -763,7 +927,9 @@ public class MainMenu extends JFrame implements KeyListener {
             return;
         }
 
-        // Check for other shortcuts
+        /**
+         * Check for other shortcuts
+         */
         switch (e.getKeyCode()) {
             case KeyEvent.VK_S:
                 commandSleep();
@@ -798,28 +964,36 @@ public class MainMenu extends JFrame implements KeyListener {
     }
 
     private void updateProgressBarColors() {
-        // Health bar
+        /**
+         * Health bar
+         */
         if (pet.getHealth() <= pet.getMaxHealth() * 0.25) {
             healthBar.setForeground(new java.awt.Color(255, 0, 0)); // Red
         } else {
             healthBar.setForeground(new java.awt.Color(0, 255, 0)); // Green
         }
 
-        // Sleep bar
+        /**
+         * Sleep bar
+         */
         if (pet.getSleep() <= pet.getMaxSleep() * 0.25) {
             sleepBar.setForeground(new java.awt.Color(255, 0, 0)); // Red
         } else {
             sleepBar.setForeground(new java.awt.Color(0, 0, 255)); // Blue
         }
 
-        // Hunger bar
+        /**
+         * Hunger bar
+         */
         if (pet.getHunger() <= pet.getMaxHunger() * 0.25) {
             fullnessBar.setForeground(new java.awt.Color(255, 0, 0)); // Red
         } else {
             fullnessBar.setForeground(new java.awt.Color(255, 165, 0)); // Orange
         }
 
-        // Happiness bar
+        /**
+         * Happiness bar
+         */
         if (pet.getHappiness() <= pet.getMaxHappiness() * 0.25) {
             happinessBar.setForeground(new java.awt.Color(255, 0, 0)); // Red
         } else {

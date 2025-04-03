@@ -6,11 +6,13 @@ import java.util.Map;
 /**
  * @author Anthony Stefaunto
  * <p>
- *     This class represents the pet's inventory. It utilizes a hash map as a data structure
- *     to efficiently store and retrieve the multiple data items (food and gifts) that the pet will use.
+ * This class represents the pet's inventory. It utilizes a hash map as a data
+ * structure to efficiently store and retrieve the multiple data items (food and
+ * gifts) that the pet will use.
  * </p>
  */
 public class Inventory {
+
     private final Map<Item, Integer> items; // Where the integer is the quantity of the item
 
     /**
@@ -37,6 +39,7 @@ public class Inventory {
 
     /**
      * Add an item to the pet's inventory.
+     *
      * @param item The item to be added.
      * @param quantity The quantity of the item to be added.
      */
@@ -46,6 +49,7 @@ public class Inventory {
 
     /**
      * Consumes an item if it is available to the pet.
+     *
      * @param item The item to be used.
      * @return true if the item is available to use, false otherwise.
      */

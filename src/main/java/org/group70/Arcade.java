@@ -45,13 +45,17 @@ public class Arcade {
      * Initialize and display the arcade interface.
      */
     private void initialize() {
-        // Initialize JFrame
+        /**
+         * Initialize JFrame
+         */
         frame.setTitle("Pet Life - Arcade");
         frame.setSize(800, 500);
         frame.setLocationRelativeTo(null);
         frame.setLayout(new BorderLayout());
 
-        // Back button
+        /**
+         * Back button
+         */
         JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         JButton back = new JButton("Back to Main Menu");
         topPanel.add(back);
@@ -62,7 +66,9 @@ public class Arcade {
         });
         frame.add(topPanel, BorderLayout.NORTH);
 
-        // Handle window close (X button) like back button
+        /**
+         * Handle window close (X button) like back button
+         */
         frame.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosing(WindowEvent e) {
@@ -71,12 +77,16 @@ public class Arcade {
             }
         });
 
-        // Create game buttons
+        /**
+         * Create game buttons
+         */
         JButton twentyOne = createGameButton(new TwentyOne());
         JButton digGame = createGameButton(new DigGame());
         JButton dice = createGameButton(new DiceGame());
 
-        // Center panel
+        /**
+         * Center panel
+         */
         JPanel centerPanel = new JPanel();
         centerPanel.setLayout(new BoxLayout(centerPanel, BoxLayout.X_AXIS));
         centerPanel.setBorder(BorderFactory.createEmptyBorder(50, 30, 50, 30));

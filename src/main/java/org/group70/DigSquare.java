@@ -1,9 +1,10 @@
 package org.group70;
 
 import java.util.Random;
+
 /**
- * @author Marcu Andriuca 
- * 
+ * @author Marcu Andriuca This program is the assigns a value to each sqaure in
+ * the DigGame
  */
 
 public class DigSquare {
@@ -13,9 +14,12 @@ public class DigSquare {
     public Gift gift;
     private int roll;
 
-    public DigSquare(int value){
+    /**
+     * initalizes the DigSquare
+     */
+    public DigSquare(int value) {
         Random rand = new Random();
-        switch (value){
+        switch (value) {
             case 1:
                 label = "Empty";
                 break;
@@ -42,20 +46,29 @@ public class DigSquare {
                 }
                 break;
             case 4:
-                label = "Bomb"; 
-                break;           
+                label = "Bomb";
+                break;
         }
     }
 
-    public Food getFood(){
+    /**
+     * returns the food item
+     */
+    public Food getFood() {
         return food;
     }
 
-    public Gift getGift(){
+    /**
+     * returns the gift item
+     */
+    public Gift getGift() {
         return gift;
     }
 
-    public String getLabel(){
+    /**
+     * returns the label of the DigSquare
+     */
+    public String getLabel() {
         return label;
     }
 }
