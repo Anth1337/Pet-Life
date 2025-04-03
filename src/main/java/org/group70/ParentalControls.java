@@ -23,11 +23,10 @@ public class ParentalControls {
     public Statistics statistics;
     public String lastSaved;
 
-    // Path to the JSON file. (Adjust as needed.)
+    // Path to the JSON file
     private static final String FILE_PATH = "src\\main\\java\\org\\group70\\JsonFiles\\parentalControls.json";
     private static final Gson gson = new Gson();
 
-    // Nested statistics class to match JSON structure
     public static class Statistics {
         @SerializedName("totalPlayTimeMinutes")
         public int totalMinutes;
@@ -130,7 +129,6 @@ public class ParentalControls {
             JsonObject save = gson.fromJson(reader, JsonObject.class);
             JsonObject petJson = save.getAsJsonObject("pet");
             
-            // Convert petJson into a Pet instance (ensure Pet.java is in the same package)
             Pet pet = gson.fromJson(petJson, Pet.class);
             
             // Only revive if the pet is dead.
@@ -142,7 +140,6 @@ public class ParentalControls {
             // Call the revivePet() method in Pet.java
             pet.revivePet();
             
-            // Update the JSON and save to file
             JsonObject updatedPetJson = gson.toJsonTree(pet).getAsJsonObject();
             save.add("pet", updatedPetJson);
             
