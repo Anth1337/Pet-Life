@@ -23,7 +23,7 @@ public class ParentalControls {
     public Statistics statistics;
     public String lastSaved;
 
-    // Path to the JSON file
+    /** Path to the JSON file */
     private static final String FILE_PATH = "src\\main\\java\\org\\group70\\JsonFiles\\parentalControls.json";
     private static final Gson gson = new Gson();
 
@@ -45,7 +45,7 @@ public class ParentalControls {
         try (Reader reader = new FileReader(FILE_PATH)) {
             return gson.fromJson(reader, ParentalControls.class);
         } catch (IOException e) {
-            // Initialize with default values if the file doesn't exist.
+            /**  Initialize with default values if the file doesn't exist. */
             ParentalControls pc = new ParentalControls();
             pc.playTimeRestrictionsEnabled = false;
             pc.allowedPlayTime = "00:00-23:59";
@@ -137,7 +137,7 @@ public class ParentalControls {
                 return false;
             }
             
-            // Call the revivePet() method in Pet.java
+            /**  Call the revivePet() method in Pet.java */
             pet.revivePet();
             
             JsonObject updatedPetJson = gson.toJsonTree(pet).getAsJsonObject();

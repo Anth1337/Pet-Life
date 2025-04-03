@@ -36,29 +36,24 @@ import javax.swing.SwingUtilities;
  */
 public class ParentalControlsUI {
 
-    // Store a single static reference so we can switch screens without extra parameters
     private static ParentalControlsUI instance;
 
     private JFrame frame;
     private CardLayout cardLayout;
     private JPanel mainPanel;
 
-    // Reference to the ParentalControls model (reads/writes JSON)
     private ParentalControls parentalControls;
 
-    // UI components for "Limitations" panel
     private JCheckBox enableRestrictionsCheckbox;
     private JComboBox<String> startTimeComboBox;
     private JComboBox<String> endTimeComboBox;
     private JButton saveLimitationsButton;
 
-    // UI components for "Statistics" panel
     private JLabel totalPlaytimeLabel;
     private JLabel averageSessionLabel;
     private JLabel sessionCountLabel;
     private JButton resetStatsButton;
 
-    // UI components for "Revive Pet" panel
     private JTextField slotField;
     private JButton reviveButton;
 
@@ -68,17 +63,17 @@ public class ParentalControlsUI {
      * to call it from other classes at specific points in the game.
      */
     public ParentalControlsUI() {
-        // Keep a static reference to this instance
+        /** Keep a static reference to this instance */
         instance = this;
 
-        // Load JSON data into the model using the static factory method.
+        /** Load JSON data into the model using the static factory method */
         parentalControls = ParentalControls.loadInstance();
 
         frame = new JFrame("Parental Controls");
         cardLayout = new CardLayout();
         mainPanel = new JPanel(cardLayout);
 
-        // Add screens to the CardLayout
+        /**  Add screens */
         mainPanel.add(createPasswordScreen(),"PasswordScreen");
         mainPanel.add(createMainMenu(),"MainMenu");
         mainPanel.add(createLimitationsPanel(),"Limitations");
@@ -161,12 +156,7 @@ public class ParentalControlsUI {
             if (parentalControls.checkPassword(input)) {
                 cardLayout.show(mainPanel, "MainMenu");
             } else {
-                JOptionPane.showMessageDialog(
-                    frame,
-                    "Incorrect Password",
-                    "Error",
-                    JOptionPane.ERROR_MESSAGE
-                );
+                JOptionPane.showMessageDialog(frame,"Incorrect Password", "Error",JOptionPane.ERROR_MESSAGE);
             }
         });
 
@@ -230,7 +220,7 @@ public class ParentalControlsUI {
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(10, 10, 10, 10);
 
-        // Title label
+        /** Title label */
         JLabel titleLabel = new JLabel("Limitations Settings", SwingConstants.CENTER);
         titleLabel.setFont(titleLabel.getFont().deriveFont(Font.BOLD, 16f));
         gbc.gridx = 0;
@@ -238,31 +228,31 @@ public class ParentalControlsUI {
         gbc.gridwidth = 2;
         panel.add(titleLabel, gbc);
 
-        // Checkbox for enabling or disabling restrictions
+        /**  Checkbox for enabling or disabling restrictions */
         enableRestrictionsCheckbox = new JCheckBox("Enable Playtime Restrictions");
         enableRestrictionsCheckbox.setSelected(parentalControls.playTimeRestrictionsEnabled);
         gbc.gridy++;
         gbc.gridwidth = 2;
         panel.add(enableRestrictionsCheckbox, gbc);
 
-        //Instruction label
+        /** Instruction label */
         gbc.gridy++;
         JLabel instructionLabel = new JLabel("Please select the allowed playtime", SwingConstants.CENTER);
         panel.add(instructionLabel, gbc);
 
-        // Panel for time selection dropdowns
+        /** Panel for time selection dropdowns */
         JPanel timePanel = new JPanel(new GridLayout(1, 4, 10, 10));
         String[] timeOptions = generateTimeOptions();
 
-        // Start time dropdown
+        /** Start time dropdown */
         JLabel startLabel = new JLabel("Start Time:");
         startTimeComboBox = new JComboBox<>(timeOptions);
 
-        // End time dropdown
+        /**  End time dropdown */
         JLabel endLabel = new JLabel("End Time:");
         endTimeComboBox = new JComboBox<>(timeOptions);
 
-        // Set default values based on parentalControls.allowedPlayTime (expected "HH:MM-HH:MM")
+        /** Set default values based on parentalControls.allowedPlayTime */
         String[] allowedTimes = parentalControls.allowedPlayTime.split("-");
         if (allowedTimes.length == 2) {
             startTimeComboBox.setSelectedItem(allowedTimes[0]);
@@ -282,30 +272,28 @@ public class ParentalControlsUI {
         gbc.gridwidth = 2;
         panel.add(timePanel, gbc);
 
-        // Save Changes button
+        /**  Save Changes button */
         gbc.gridy++;
         saveLimitationsButton = new JButton("Save Changes");
         panel.add(saveLimitationsButton, gbc);
 
         saveLimitationsButton.addActionListener(e -> {
-            // Assign the selected values from the dropdowns to local variables
             boolean enabled = enableRestrictionsCheckbox.isSelected();
             String selectedStartTime = (String) startTimeComboBox.getSelectedItem();
             String selectedEndTime   = (String) endTimeComboBox.getSelectedItem();
             
-            // Combine the start and end times into the allowedPlayTime variable
             String combinedTime = selectedStartTime + "-" + selectedEndTime;
             parentalControls.playTimeRestrictionsEnabled = enabled;
             parentalControls.allowedPlayTime = combinedTime;
             
-            // Save the updated values to file
+            /**  Save the updated values to file */
             parentalControls.saveToFile();
 
             JOptionPane.showMessageDialog(frame,"Limitations saved successfully!","Success",JOptionPane.INFORMATION_MESSAGE);
             cardLayout.show(mainPanel, "MainMenu");
         });
 
-        // Back button
+        /** Back button */
         gbc.gridy++;
         JButton backButton = new JButton("Back");
         panel.add(backButton, gbc);
@@ -345,7 +333,7 @@ public class ParentalControlsUI {
         gbc.gridy++;
         panel.add(sessionCountLabel, gbc);
 
-        // Reset statistics button
+        /** Reset statistics button */
         gbc.gridy++;
         resetStatsButton = new JButton("Reset Statistics");
         panel.add(resetStatsButton, gbc);
@@ -361,7 +349,7 @@ public class ParentalControlsUI {
             }
         });
 
-        // Back button
+        /**  Back button */
         gbc.gridy++;
         gbc.gridwidth = 2;
         JButton backButton = new JButton("Back");

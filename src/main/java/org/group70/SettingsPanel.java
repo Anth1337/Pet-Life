@@ -12,12 +12,12 @@ import javax.swing.event.ChangeEvent;
 
 /**
  * <p>
- * The {@code SettingsPanel} class provides a UI panel that allows the user to adjust
+ * The SettingsPanel class provides a UI panel that allows the user to adjust
  * game audio settings such as music toggle and volume level.
  * </p>
  *
  * <p>
- * Changes made in the UI are immediately saved to {@code settings.json} and 
+ * Changes made in the UI are immediately saved to settings.json and 
  * reflected in the game's background music.
  * </p>
  *
@@ -35,9 +35,9 @@ public class SettingsPanel extends JPanel {
 
     /**
      * Constructs the settings panel with initialized UI components for volume
-     * and music toggling, and binds them to the {@code music} logic.
+     * and music toggling, and binds them to the music logic.
      *
-     * @param music The {@link Music} object that handles background music control.
+     * @param music The Music object that handles background music control.
      */
     public SettingsPanel(Music music) {
         this.music = music;
@@ -109,7 +109,7 @@ public class SettingsPanel extends JPanel {
         add(volumeValue);
         add(backButton);
     }
-    
+
     /**
      * Retrieves the current values from the slider and checkbox,
      * updates the settings, and saves them to file. Also refreshes the
