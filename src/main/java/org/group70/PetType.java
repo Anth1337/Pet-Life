@@ -9,6 +9,18 @@ package org.group70;
  * </p>
  */
 
+/**
+ * Defines the different types of pets available in the game.
+ * Each type has unique attributes that affect gameplay such as health, happiness, hunger, sleep,
+ * and the respective decay rates of those stats over time.
+ *
+ * The current available pet types are:
+ * <ul>
+ *     <li>{@link #DOG} - A balanced pet with moderate health and sleep capacity.</li>
+ *     <li>{@link #CAT} - A happier and more playful pet, but with slightly lower stamina.</li>
+ *     <li>{@link #DRAGON} - Pet with strong stats and slower happiness decay, but higher sleep drain.</li>
+ * </ul>
+ */
 public enum PetType {
 
     DOG("Dog", 85, 100, 100, 95, 0.4, 1.2, 0.6),
@@ -48,6 +60,8 @@ public enum PetType {
     }
 
     /**
+     * Name of pet
+     *
      * @return The name of the type of pet.
      */
     public String getName() {

@@ -177,6 +177,8 @@ public class Pet {
     }
 
     /**
+     * Checks if Pet can sleep.
+     *
      * @return Whether the pet can sleep right now.
      */
     public boolean isSleepAvailable() {
@@ -338,9 +340,7 @@ public class Pet {
         return score;
     }
 
-    public void setScore(int score) {
-        this.score = score;
-    }
+    public void setScore(int score) {this.score = score;}
 
     public void updateScore(int score) {
         this.score += score;

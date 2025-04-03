@@ -25,6 +25,8 @@ public class PetSelector extends JDialog {
 
     /**
     * Prompts the user to select a pet.
+     *
+     * @param parent Gets parent JFrame
     */
     public PetSelector(JFrame parent) {
         super(parent, "Pet Life - Select Your Pet", true); // true = modal
@@ -96,6 +98,8 @@ public class PetSelector extends JDialog {
 
     /**
     * Getter for pet type.
+     *
+     * @return pet type
     */
     public PetType getPetType() {
         return petType;

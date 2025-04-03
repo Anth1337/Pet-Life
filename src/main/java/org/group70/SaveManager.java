@@ -108,11 +108,8 @@ public class SaveManager {
         };
     }
 
-     /**
-     * Loads an existing save file.
-     *
-     * @param slot The save slot number (1, 2, or 3).
-     * @return The loaded aveData object, or null if the file does not exist or cannot be read.
+    /**
+     * Stores the essential information related to the game's save functionality.
      */
     public static class SaveData {
         public Pet pet;
