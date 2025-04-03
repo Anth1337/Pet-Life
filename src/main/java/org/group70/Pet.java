@@ -1,18 +1,18 @@
 package org.group70;
 
 /**
- * @author Marcu Andriuca, Campbell Carlisle, Anthony Stefaunto
- * Stores the attributes of the virtual pet.
+ * @author Marcu Andriuca, Campbell Carlisle, Anthony Stefaunto Stores the
+ * attributes of the virtual pet.
  * <p>
- * This class operates on the attributes using various methods.
- * Pet actions can be invoked by calling on these methods.
+ * This class operates on the attributes using various methods. Pet actions can
+ * be invoked by calling on these methods.
  * </p>
  */
 public class Pet {
+
     private String name;
     private PetType type;
     private transient Inventory inventory;
-
 
     private int health;
     private int maxHealth;
@@ -45,10 +45,10 @@ public class Pet {
 
     /**
      * Default Constructor. Create a new pet from start menu.
+     *
      * @param name The name the user wants to call the pet.
      * @param type The type of pet from the PetType class.
      */
-
     public Pet(String name, PetType type) {
         this.name = name;
         this.type = type;
@@ -80,13 +80,19 @@ public class Pet {
     private void updateState() {
         final int basePenalty = 10;
         int countZero = 0;
-        if (sleep <= 0) countZero++;
-        if (hunger <= 0) countZero++;
-        if (happiness <= 0) countZero++;
+        if (sleep <= 0) {
+            countZero++;
+        }
+        if (hunger <= 0) {
+            countZero++;
+        }
+        if (happiness <= 0) {
+            countZero++;
+        }
 
         int penalty = basePenalty;
         if (countZero > 1) {
-            penalty = basePenalty * 2;  // double penalty if more than one stat is zero
+            penalty = basePenalty * 2;
         }
 
         if (health <= 0) {
@@ -137,6 +143,7 @@ public class Pet {
 
     /**
      * Changes the state of the pet.
+     *
      * @param newState The pet state to be changed to.
      */
     public void setState(PetState newState) {
@@ -164,7 +171,7 @@ public class Pet {
             // Start cooldown timer
             new javax.swing.Timer(300000, e -> {
                 sleepAvailable = true;
-                ((javax.swing.Timer)e.getSource()).stop();
+                ((javax.swing.Timer) e.getSource()).stop();
             }).start();
         }
     }
@@ -178,6 +185,7 @@ public class Pet {
 
     /**
      * Gives an item to the pet, increasing one or various stats.
+     *
      * @param item The type of item(food or gift).
      */
     public void useItem(Item item) {
@@ -186,9 +194,15 @@ public class Pet {
         hunger += item.hungerRestore();
         happiness += item.happinessRestore();
 
-        if (health > maxHealth) health = maxHealth;
-        if (hunger > maxHunger) hunger = maxHunger;
-        if (happiness > maxHappiness) happiness = maxHappiness;
+        if (health > maxHealth) {
+            health = maxHealth;
+        }
+        if (hunger > maxHunger) {
+            hunger = maxHunger;
+        }
+        if (happiness > maxHappiness) {
+            happiness = maxHappiness;
+        }
 
         // Increase score when using items
         score += 100;
@@ -206,15 +220,23 @@ public class Pet {
         final int healthGain = 10;
 
         sleep -= sleepCost;
-        if(sleep < 0) sleep = 0;
+        if (sleep < 0) {
+            sleep = 0;
+        }
 
         hunger -= hungerCost;
-        if(hunger < 0) hunger = 0;
+        if (hunger < 0) {
+            hunger = 0;
+        }
 
         health += healthGain;
-        if(health > maxHealth) health = maxHealth;
+        if (health > maxHealth) {
+            health = maxHealth;
+        }
 
-        // Increase score when exercising
+        /**
+         * Increase score when exercising
+         */
         score += 50;
     }
 
@@ -224,9 +246,13 @@ public class Pet {
     public void takeToVet() {
         final int healValue = 50;
         health += healValue;
-        if (health > maxHealth) health = maxHealth;
-        
-        // Decrease score when visiting vet
+        if (health > maxHealth) {
+            health = maxHealth;
+        }
+
+        /**
+         * Decrease score when visiting vet
+         */
         score -= 500;
     }
 
@@ -243,6 +269,7 @@ public class Pet {
 
     /**
      * Sets the pet's health to a new value.
+     *
      * @param health The new health value.
      */
     public void setHealth(int health) {
@@ -251,9 +278,10 @@ public class Pet {
     }
 
     /**
-    *  Getters and Setters
-    *  @return The desired info.
-    */
+     * Getters and Setters
+     *
+     * @return The desired info.
+     */
     public String getName() {
         return name;
     }
@@ -321,22 +349,22 @@ public class Pet {
     public void setInventory(Inventory inventory) {
         this.inventory = inventory;
     }
-    
 
     public void setHappiness(int happiness) {
         this.happiness = happiness;
     }
 
-    public void setSleep(int sleep) { 
-        this.sleep = sleep; 
+    public void setSleep(int sleep) {
+        this.sleep = sleep;
     }
 
-    public void setHunger(int hunger) { 
-        this.hunger = hunger; 
+    public void setHunger(int hunger) {
+        this.hunger = hunger;
     }
 
     /**
      * Gets the sprite path for the current pet state and type.
+     *
      * @return The path to the sprite image.
      */
     public String getSpritePath() {

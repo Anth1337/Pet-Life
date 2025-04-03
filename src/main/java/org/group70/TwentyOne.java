@@ -19,12 +19,12 @@ import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
-
 /**
- * @author Campbell Carlisle
- * This class represents a blackjack-style minigame in which the player can win items for their pet.
+ * @author Campbell Carlisle This class represents a blackjack-style minigame in
+ * which the player can win items for their pet.
  */
 public class TwentyOne implements ArcadeController {
+
     private final JFrame gameFrame;
     private final Random random = new Random();
     private ArrayList<Integer> playerHand;
@@ -59,8 +59,10 @@ public class TwentyOne implements ArcadeController {
     /**
      * Run the minigame logic.
      * <p>
-     *     Click a series of buttons to trigger specific actions such as stand, hit, or exit.
+     * Click a series of buttons to trigger specific actions such as stand, hit,
+     * or exit.
      * </p>
+     *
      * @param pet The player's pet.
      */
     @Override
@@ -109,7 +111,9 @@ public class TwentyOne implements ArcadeController {
             hitButton.setEnabled(false);
             standButton.setEnabled(false);
 
-            // Dealer's turn
+            /**
+             * Dealer's turn
+             */
             while (getHandTotal(dealerHand) < 17) {
                 dealerHand.add(drawCard());
             }
@@ -121,14 +125,18 @@ public class TwentyOne implements ArcadeController {
 
             if (dealerTotal > 21 || playerTotal > dealerTotal) {
                 resultLabel.setText("You win!");
-                // Add double the bet item
+                /**
+                 * Add double the bet item
+                 */
                 if (betItem != null) {
                     pet.getInventory().addItem(betItem, 2);
                     JOptionPane.showMessageDialog(gameFrame, "You won double your bet!");
                 }
             } else if (playerTotal == dealerTotal) {
                 resultLabel.setText("Push! It's a tie!");
-                // Return the original bet
+                /**
+                 * Return the original bet
+                 */
                 if (betItem != null) {
                     pet.getInventory().addItem(betItem, 1);
                     JOptionPane.showMessageDialog(gameFrame, "Your bet has been returned!");
@@ -169,6 +177,7 @@ public class TwentyOne implements ArcadeController {
 
     /**
      * Draw a random card.
+     *
      * @return The card drawn.
      */
     private int drawCard() {
@@ -177,6 +186,7 @@ public class TwentyOne implements ArcadeController {
 
     /**
      * Calculates the hand total.
+     *
      * @param hand The current hand.
      * @return The integer total of the current hand.
      */
@@ -200,17 +210,21 @@ public class TwentyOne implements ArcadeController {
         dialog.setLayout(new BoxLayout(dialog.getContentPane(), BoxLayout.Y_AXIS));
         dialog.setSize(300, 200);
 
-        // Filter only food and gift items
+        /**
+         * Filter only food and gift items
+         */
         Object[] betItems = pet.getInventory().getItems().keySet().stream()
                 .filter(item -> item instanceof Food || item instanceof Gift)
                 .toArray();
-                
+
         if (betItems.length == 0) {
             JOptionPane.showMessageDialog(gameFrame, "No items available to bet!");
             return;
         }
 
-        // Create a custom list cell renderer for items
+        /**
+         * Create a custom list cell renderer for items
+         */
         DefaultListCellRenderer renderer = new DefaultListCellRenderer() {
             @Override
             public Component getListCellRendererComponent(JList<?> list, Object value,

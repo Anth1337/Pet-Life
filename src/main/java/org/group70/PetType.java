@@ -54,7 +54,7 @@ public enum PetType {
         return name;
     }
 
-    // Rest of Getters
+    /** Rest of Getters */
     public int getMaxHealth() {
         return maxHealth;
     }
