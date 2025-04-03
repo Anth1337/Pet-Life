@@ -13,7 +13,7 @@ Our game includes an arcade with three games, a save/load system, background mus
 ## Running the Compiled Software
 
 To run the program navigate to the main folder of the project called group70
-Run command "java -jar group70.jar" to run the program
+Run command "java -jar BuiltGamePetLife.jar" to run the program
 If you would like to run it from the source code just run Start.java
 This file is located in the relative path "src\main\java\org\group70\Start.java"
 
