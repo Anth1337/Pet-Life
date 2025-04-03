@@ -28,7 +28,7 @@ public class Settings {
      * Default Constructor.
      */
     public Settings() {
-        // The default setting values for Pet Life Game
+        /**  The default setting values for Pet Life Game */
         this.volume = 70;
         this.music = true;
     }

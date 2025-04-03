@@ -34,7 +34,7 @@ public class SaveManager {
         data.pet = pet;
         data.lastSaved = LocalDateTime.now().toString();
 
-        // Inventory to simple map for serialization
+        /**  Inventory to simple map for serialization */
         for (Map.Entry<Item, Integer> entry : inventory.getItems().entrySet()) {
             data.itemCounts.put(entry.getKey().toString(), entry.getValue());
         }
@@ -55,7 +55,7 @@ public class SaveManager {
      * Loads an existing save file.
      *
      * @param slot The save slot number (1, 2, or 3).
-     * @return The loaded {@code SaveData} object, or {@code null} if the file does not exist or cannot be read.
+     * @return The loaded SaveData object, or null if the file does not exist or cannot be read.
      */
     public static SaveData loadGame(int slot) {
         String filename = "save" + slot + ".json";
@@ -94,7 +94,7 @@ public class SaveManager {
      * Correctly categorizes items.
      *
      * @param key The string key representing an item.
-     * @return The corresponding {@code Item}, or {@code null} if unknown.
+     * @return The corresponding Item, or null if unknown.
      */
     private static Item resolveItem(String key) {
         return switch (key) {
@@ -112,7 +112,7 @@ public class SaveManager {
      * Loads an existing save file.
      *
      * @param slot The save slot number (1, 2, or 3).
-     * @return The loaded {@code SaveData} object, or {@code null} if the file does not exist or cannot be read.
+     * @return The loaded aveData object, or null if the file does not exist or cannot be read.
      */
     public static class SaveData {
         public Pet pet;
@@ -135,7 +135,7 @@ public class SaveManager {
      * Loads the game from a new file.
      *
      * @param slot The save slot number (1, 2, or 3).
-     * @return The loaded {@code SaveData} object, or {@code null} if the file does not exist or cannot be read.
+     * @return The loaded SaveData object, or null if the file does not exist or cannot be read.
      */
     public static SaveData loadFromStart(int slot) {
         SaveData data = loadGame(slot);
